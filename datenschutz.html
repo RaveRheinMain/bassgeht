@@ -7,7 +7,7 @@
   <title>Datenschutz – bassgeht Rhein-Main</title>
   <meta name="theme-color" content="#0e0c12">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23e4ff1a' stroke='%23000' stroke-width='6'/%3E%3Cellipse cx='35' cy='38' rx='6' ry='11'/%3E%3Cellipse cx='65' cy='38' rx='6' ry='11'/%3E%3Cpath d='M24 58 Q50 86 76 58' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/style.css?v=2026-12-12-lower">
+  <link rel="stylesheet" href="assets/style.css?v=2026-12-14-form">
 </head>
 <body>
   <header class="masthead legal-head">
@@ -41,7 +41,8 @@
           <p><strong>Kurz gesagt:</strong></p>
           <ul>
             <li>Keine Cookies, kein Tracking, keine Analyse-Tools, keine Werbung.</li>
-            <li>Keine Formulare, kein Login, keine Kommentare.</li>
+            <li>Kein Login, keine Kommentare.</li>
+            <li>Das Formular „Event melden“ fragt weder Name noch E-Mail ab. Was du einträgst, wird auf GitHub öffentlich. Der Spamschutz von Cloudflare lädt erst, wenn du auf „Abschicken“ drückst.</li>
             <li>Schriften liegen auf diesem Server, nichts wird von Google geladen.</li>
             <li>Der Hoster GitHub speichert aus Sicherheitsgründen deine IP-Adresse.</li>
           </ul>
@@ -67,10 +68,22 @@
         <p>Bei jedem Event gibt es Links zur Quelle (z. B. Club-Webseite, Facebook, Instagram, Resident Advisor), zum Ticket-Shop und zu Google Maps. Es sind normale Links. Nichts davon ist in diese Seite eingebettet, und es fließen keine Daten an diese Dienste, solange du nicht klickst.</p>
         <p>Erst wenn du einen Link öffnest, verbindet sich dein Browser mit dem jeweiligen Anbieter. Der erfährt dann unter anderem deine IP-Adresse und in der Regel, dass du von dieser Seite kommst. Ab da gilt die Datenschutzerklärung des jeweiligen Anbieters, auf die wir keinen Einfluss haben.</p>
 
-        <h2>6. Wenn du uns schreibst</h2>
+        <h2>6. Formular „Event melden“ und „Fehler melden“</h2>
+        <p>Über den runden „+ Event“-Button und den Button „Fehler melden“ bei jedem Event kannst du uns ein Event vorschlagen oder eine Korrektur schicken. So läuft das ab:</p>
+        <ul>
+          <li><strong>Weiterleitung über Cloudflare:</strong> Wenn du auf „Abschicken“ drückst, gehen deine Angaben an ein kleines Programm bei Cloudflare (Cloudflare Workers). Es prüft die Angaben und gibt sie an GitHub weiter. Deine IP-Adresse wird dabei nicht weitergegeben. Damit niemand das Formular massenhaft benutzt, hält das Programm deine IP-Adresse höchstens eine Stunde lang im Arbeitsspeicher, um Einsendungen zu zählen. Gespeichert oder protokolliert wird sie von uns nicht.</li>
+          <li><strong>Öffentlich auf GitHub:</strong> Aus deinen Angaben wird ein Änderungsvorschlag („Pull Request“) im öffentlichen Repository dieser Seite auf GitHub (siehe Abschnitt 2). Dort prüfen wir ihn. Der Vorschlag ist für alle sichtbar, auch wenn wir ihn ablehnen. Bitte trag deshalb keine personenbezogenen Daten ein, also keine Namen von Privatpersonen, Telefonnummern oder E-Mail-Adressen. Wir fragen nicht nach deinem Namen oder deiner E-Mail-Adresse.</li>
+          <li><strong>Spamschutz mit Cloudflare Turnstile:</strong> Erst wenn du auf „Abschicken“ drückst, lädt dein Browser Cloudflare Turnstile. Turnstile prüft, ob ein Mensch das Formular schickt. Laut Cloudflare werden dafür unter anderem deine IP-Adresse, die Browserkennung (User-Agent), technische Merkmale der Verbindung und die Adresse dieser Seite verarbeitet. Dafür ist Cloudflare als Auftragsverarbeiter tätig. Zur Verbesserung seiner Bot-Erkennung verwendet Cloudflare diese Daten nach eigenen Angaben auch in eigener Verantwortung. Mehr dazu im <a href="https://www.cloudflare.com/de-de/turnstile-privacy-policy/" target="_blank" rel="noopener">Datenschutzhinweis zu Turnstile</a>. Wer das Formular nicht abschickt, hat mit Cloudflare nichts zu tun.</li>
+          <li><strong>Nichts auf deinem Gerät:</strong> Das Formular speichert nichts in deinem Browser. Was du eingetippt hast, bleibt nur bis zum Neuladen der Seite erhalten.</li>
+        </ul>
+        <p>Anbieter ist die Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Dabei können Daten in die USA übermittelt werden. Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert, für das der Angemessenheitsbeschluss der EU-Kommission gilt (Art. 45 DSGVO). Siehe auch die <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
+        <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist, Hinweise auf Events und Fehler entgegenzunehmen und das Formular vor Spam zu schützen. Der Zugriff von Turnstile auf Informationen deines Browsers ist unbedingt erforderlich, damit das Abschicken, das du selbst auslöst, funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+        <p>Wenn ein Vorschlag von dir wieder verschwinden soll, schreib uns. Wir schließen ihn dann. Ganz löschen kann einen Pull Request nur GitHub selbst. Wir helfen dir, das bei GitHub zu beantragen.</p>
+
+        <h2>7. Wenn du uns schreibst</h2>
         <p>Wenn du uns eine E-Mail schickst, verwenden wir deine Adresse und deine Nachricht nur, um dein Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. f DSGVO, bei Korrekturen zu einem Event auch lit. b). Wir löschen die Mail, wenn sie erledigt ist und nichts anderes dagegen spricht. Bitte beachte, dass E-Mails unverschlüsselt übertragen werden können.</p>
 
-        <h2>7. Deine Rechte</h2>
+        <h2>8. Deine Rechte</h2>
         <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f (Art. 21). Schreib uns dazu einfach eine Mail.</p>
         <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der Behörde an deinem Wohnort.</p>
 
@@ -85,7 +98,8 @@
           <p><strong>In short:</strong></p>
           <ul>
             <li>No cookies, no tracking, no analytics, no ads.</li>
-            <li>No forms, no login, no comments.</li>
+            <li>No login, no comments.</li>
+            <li>The "submit an event" form asks for no name or email. What you enter becomes public on GitHub. Cloudflare's spam check only loads when you press "Send".</li>
             <li>Fonts are stored on this server; nothing is loaded from Google.</li>
             <li>Our host GitHub stores your IP address for security reasons.</li>
           </ul>
@@ -111,10 +125,22 @@
         <p>Each event links to its source (e.g. a club website, Facebook, Instagram, Resident Advisor), to a ticket shop and to Google Maps. These are ordinary links. Nothing from these services is embedded in this site, and no data goes to them unless you click.</p>
         <p>Only when you open a link does your browser connect to that provider, which then learns your IP address and usually that you came from this site. From then on, that provider's privacy policy applies, which we have no influence over.</p>
 
-        <h2>6. If you email us</h2>
+        <h2>6. The "submit an event" and "suggest a fix" forms</h2>
+        <p>With the round "+ Event" button and the "Suggest a fix" button on every event, you can send us an event or a correction. This is what happens:</p>
+        <ul>
+          <li><strong>Passed on via Cloudflare:</strong> When you press "Send", your entry goes to a small program at Cloudflare (Cloudflare Workers). It checks the entry and passes it on to GitHub. Your IP address is not passed on. To stop anyone from using the form in bulk, the program keeps your IP address in memory for at most one hour to count entries. We do not store or log it.</li>
+          <li><strong>Public on GitHub:</strong> Your entry becomes a change proposal ("pull request") in this site's public repository on GitHub (see section 2), where we review it. The proposal is visible to anyone, even if we turn it down. So please do not enter any personal data, such as names of private people, phone numbers or email addresses. We do not ask for your name or email address.</li>
+          <li><strong>Spam protection with Cloudflare Turnstile:</strong> Only when you press "Send" does your browser load Cloudflare Turnstile, which checks that a human is sending the form. According to Cloudflare, this processes, among other things, your IP address, your browser identifier (user agent), technical details of the connection and the address of this site. Cloudflare acts as our processor for this. According to Cloudflare, it also uses this data under its own responsibility to improve its bot detection. See the <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile privacy addendum</a>. If you do not send the form, nothing goes to Cloudflare.</li>
+          <li><strong>Nothing on your device:</strong> The form stores nothing in your browser. What you typed is only kept until you reload the page.</li>
+        </ul>
+        <p>The provider is Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Data may be transferred to the USA. Cloudflare is certified under the EU-U.S. Data Privacy Framework, which is covered by the European Commission's adequacy decision (Art. 45 GDPR). See also <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.</p>
+        <p>The legal basis is Art. 6 (1) (f) GDPR. Our legitimate interest is to receive tips about events and mistakes and to protect the form from spam. Turnstile's access to information in your browser is strictly necessary for sending the form, which you start yourself (§ 25 (2) no. 2 TDDDG).</p>
+        <p>If you want a proposal of yours to disappear, write to us and we will close it. Only GitHub itself can delete a pull request completely; we will help you ask GitHub to do so.</p>
+
+        <h2>7. If you email us</h2>
         <p>If you send us an email, we only use your address and message to deal with your request (Art. 6 (1) (f) GDPR, and (b) for corrections to an event). We delete the email once the matter is settled, unless there is a reason to keep it. Please note that email may be sent unencrypted.</p>
 
-        <h2>7. Your rights</h2>
+        <h2>8. Your rights</h2>
         <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on Art. 6 (1) (f) (Art. 21). Just send us an email.</p>
         <p>You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the one where you live.</p>
 
@@ -131,6 +157,6 @@
     </p>
   </footer>
 
-  <script src="assets/legal.js?v=2026-12-12-lower" defer></script>
+  <script src="assets/legal.js?v=2026-12-14-form" defer></script>
 </body>
 </html>

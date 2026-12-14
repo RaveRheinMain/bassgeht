@@ -1,0 +1,18 @@
+# Only needed if you deploy the Worker from the command line (npx wrangler deploy).
+# The usual way is the Cloudflare dashboard: see README → Event form.
+name = "bassgeht-form"
+main = "bassgeht-submit.mjs"
+compatibility_date = "2026-12-01"
+
+# No request logs: they would contain the visitors' IP addresses (see datenschutz.html, section 6).
+[observability]
+enabled = false
+
+[vars]
+GITHUB_REPO = "RaveRheinMain/rave-kalender"
+SITE_URL = "https://bassgeht.de"
+ALLOWED_ORIGINS = "https://bassgeht.de,https://www.bassgeht.de"
+
+# Secrets, set once with:
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put TURNSTILE_SECRET

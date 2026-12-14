@@ -13,7 +13,8 @@
      7. Detail view
      8. Footer
      9. Impressum and privacy pages
-    10. Less motion
+    10. Event form ("+ Event" sticker, form, "Fehler melden")
+    11. Less motion
 
    Colours for each genre are set in assets/app.js (GENRE_INFO).
    After changing this file, raise the ?v= tag in all three
@@ -1095,7 +1096,279 @@ html[lang="en"] [data-l="de"] { display: none !important; }
 
 .legal-sheet .legal-meta { margin-top: 22px; font-size: 12px; color: #555; }
 
-/* ---------- 10. Less motion for people who ask for it ---------- */
+/* ---------- 10. Event form ---------- */
+/* The round "+ Event" sticker bottom right, the form it opens and the
+   "Fehler melden" button in an event. Run by assets/form.js; hidden
+   until the form is set up (see index.html). */
+
+.fab {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transform: rotate(-12deg);
+  filter: drop-shadow(4px 4px 0 var(--pink)) drop-shadow(0 8px 14px rgba(0, 0, 0, .55));
+  transition: transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab[hidden] { display: none; }
+.fab-burst {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--acid);
+  stroke: #000;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.fab-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-top: 2px;
+  font-family: var(--f-block);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.fab-plus {
+  font-family: var(--f-display);
+  font-size: 38px;
+  line-height: .78;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fab:hover { transform: rotate(0deg) scale(1.08); }
+}
+.fab:active { transform: rotate(-4deg) scale(.94); }
+.fab:focus-visible { outline: 3px solid var(--acid); outline-offset: 2px; border-radius: 50%; }
+@media (min-width: 760px) {
+  .fab { right: 26px; bottom: 26px; width: 100px; height: 100px; }
+  .fab-text { font-size: 13px; }
+  .fab-plus { font-size: 48px; }
+}
+/* phones: out of the way while the filters are open */
+@media (max-width: 759px) {
+  body:has(.controls.is-open) .fab { display: none; }
+}
+/* room for the sticker at the end of the page, so it never covers the last links */
+body.has-form .site-foot { padding-bottom: 120px; }
+
+/* "✎ Fehler melden" in an opened event */
+.btn-fix span { font-family: var(--f-body); font-size: 14px; line-height: 1; }
+
+/* the form: a sheet of paper, like the Impressum */
+.form-sheet { --c: var(--paper); width: min(720px, calc(100vw - 24px)); }
+.form-sheet :focus-visible { outline-color: var(--pink); }
+.form-sheet h2 { margin-top: 8px; }
+
+.form-kicker {
+  display: inline-block;
+  margin: 0;
+  font-family: var(--f-block);
+  font-size: 11px;
+  text-transform: uppercase;
+  background: #000;
+  color: var(--acid);
+  padding: 5px 9px 4px;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.form-about { margin: 0 0 6px; font-size: 14px; }
+.form-intro { margin: 0 0 4px; font-size: 14px; max-width: 58ch; }
+
+.form-group {
+  min-width: 0;
+  margin: 22px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 3px solid #000;
+}
+.form-group legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 0;
+  font-family: var(--f-display);
+  font-size: 24px;
+  line-height: 1;
+  text-transform: uppercase;
+  background: var(--paper);
+}
+.form-num {
+  font-family: var(--f-block);
+  font-size: 11px;
+  background: #000;
+  color: var(--paper);
+  padding: 5px 6px 4px;
+}
+.form-group-first { border-top: 3px solid #000; margin-top: 16px; padding-top: 14px; }
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 14px;
+  min-width: 0;
+}
+.form-field > label,
+.form-label {
+  font-family: var(--f-block);
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.req { text-decoration: none; color: #c2006a; }
+.form-hint { margin: -2px 0 0; font-size: 12px; line-height: 1.4; color: #4a4456; }
+.form-group > .form-hint { margin: -6px 0 6px; }
+
+.form-sheet input[type="text"],
+.form-sheet input[type="url"],
+.form-sheet input[type="date"],
+.form-sheet input[type="time"],
+.form-sheet textarea {
+  width: 100%;
+  min-width: 0;
+  font: 700 16px/1.35 var(--f-body); /* 16px: phones do not zoom in */
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #000;
+  padding: 9px 10px;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-sheet input[type="date"],
+.form-sheet input[type="time"] { min-height: 49px; } /* iOS draws empty date fields flat */
+.form-sheet textarea { resize: vertical; min-height: 4.4em; }
+.form-sheet input::placeholder,
+.form-sheet textarea::placeholder { color: #8a8494; }
+.form-sheet input:focus-visible,
+.form-sheet textarea:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.form-sheet [aria-invalid="true"]:is(input, textarea) { border-color: #c2006a; box-shadow: 3px 3px 0 #c2006a; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.form-row .f-date { grid-column: 1 / -1; }
+@media (min-width: 560px) {
+  .form-row-when { grid-template-columns: 1.6fr 1fr 1fr; }
+  .form-row .f-date { grid-column: auto; }
+}
+
+/* city and genre choices: the filter chips, as radio buttons and checkboxes */
+.form-chips { padding: 2px 0 4px; }
+.form-chips .chip { position: relative; display: inline-flex; align-items: center; }
+.form-chips .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.form-chips .chip:has(input:checked) {
+  background: var(--c);
+  color: var(--ink);
+  border-color: #000;
+  box-shadow: 3px 3px 0 #000;
+  transform: rotate(0deg);
+}
+.form-chips .chip:has(input:checked)::before { content: "✓"; margin-right: 6px; font-family: var(--f-body); font-weight: 700; }
+.form-chips .chip:has(input:focus-visible) { outline: 3px solid var(--pink); outline-offset: 3px; }
+.form-chips[aria-invalid="true"] .chip:not(:has(input:checked)) { border-style: dashed; }
+
+.field-error {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  background: #000;
+  color: var(--acid);
+  padding: 4px 8px;
+}
+.field-error::before { content: "✕ "; color: var(--pink); }
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.form-check input { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: #000; }
+.form-fields[hidden] { display: none; }
+
+/* field for bots: far off screen, never seen by people */
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+.form-public {
+  margin: 24px 0 14px;
+  padding: 10px 12px;
+  border: 2px dashed #000;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.form-public p { margin: 0 0 6px; }
+.form-public p:last-child { margin: 0; }
+.form-public a { font-weight: 700; }
+
+.form-status { margin: 0 0 12px; min-height: 0; font-weight: 700; font-size: 14px; }
+.form-status:empty { display: none; }
+.form-status.is-error { background: #000; color: var(--acid); padding: 8px 10px; }
+.form-status.is-error::before { content: "✕ "; color: var(--pink); }
+
+.form-submit {
+  display: block;
+  width: 100%;
+  font-family: var(--f-block);
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--acid);
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0 var(--pink);
+  padding: 15px 18px 14px;
+  cursor: pointer;
+  transform: rotate(-.6deg);
+}
+@media (min-width: 560px) { .form-submit { width: auto; min-width: 280px; } }
+.form-submit:hover { background: #000; color: var(--acid); }
+.form-submit:active { transform: translate(2px, 2px) rotate(-.6deg); box-shadow: 3px 3px 0 var(--pink); }
+.form-submit[disabled] { cursor: progress; background: var(--paper); color: var(--ink); }
+
+.ts-box:empty { display: none; }
+.ts-box { padding: 0 20px 20px; }
+
+/* "Danke!" after sending */
+.form-done { text-align: center; padding: 26px 0 8px; }
+.form-done p { max-width: 46ch; margin: 0 auto 14px; font-size: 15px; }
+.form-done .done-sticker {
+  display: inline-block;
+  margin: 0 0 22px !important;
+  font-family: var(--f-display);
+  font-size: clamp(64px, 18vw, 110px);
+  line-height: .9;
+  text-transform: uppercase;
+  background: var(--acid);
+  border: 4px solid #000;
+  padding: 10px 22px 4px;
+  transform: rotate(-6deg);
+  box-shadow: 7px 7px 0 var(--pink);
+}
+.done-sticker:focus { outline: none; }
+.form-done-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.form-done-actions .reset { color: var(--ink); }
+
+/* ---------- 11. Less motion for people who ask for it ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1103,4 +1376,5 @@ html[lang="en"] [data-l="de"] { display: none !important; }
     transition: none !important;
   }
   .flyer, .flyer:hover, .flyer:focus-within { transform: none; }
+  .fab:hover, .fab:active { transform: rotate(-12deg); }
 }

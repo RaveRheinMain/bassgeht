@@ -24,7 +24,11 @@
   <link rel="preload" href="assets/fonts/rubik-mono-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=2026-12-12-lower">
+  <link rel="stylesheet" href="assets/style.css?v=2026-12-14-form">
+  <!-- Event form ("Event melden" / "Fehler melden"), see README → Event form.
+       Address of the Cloudflare Worker and the Turnstile site key. While one is empty, the form buttons do not show. -->
+  <meta name="bassgeht-form-endpoint" content="">
+  <meta name="bassgeht-turnstile-sitekey" content="">
 </head>
 <body>
   <a class="skip-link" href="#events" data-i18n="skip">Zu den Events springen</a>
@@ -136,8 +140,20 @@
     <div class="detail-inner" id="detail-inner"></div>
   </dialog>
 
+  <!-- "Event melden": the round sticker bottom right, and the form it opens (both run by assets/form.js, hidden until the form is set up) -->
+  <button type="button" class="fab" id="fab" hidden aria-haspopup="dialog" aria-label="Event melden" data-i18n-label="fabLabel">
+    <svg class="fab-burst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0 1.0 57.0 10.1 66.8 4.0 70.2 14.9 81.5 12.5 81.0 24.0 92.4 25.5 88.1 36.1 98.3 41.5 90.5 50.0 98.3 58.5 88.1 63.9 92.4 74.5 81.0 76.0 81.5 87.5 70.3 85.1 66.8 96.0 57.0 89.9 50.0 99.0 43.0 89.9 33.2 96.0 29.7 85.1 18.5 87.5 19.0 76.0 7.6 74.5 11.9 63.9 1.7 58.5 9.5 50.0 1.7 41.5 11.9 36.1 7.6 25.5 19.0 24.0 18.5 12.5 29.8 14.9 33.2 4.0 43.0 10.1"/></svg>
+    <span class="fab-text" aria-hidden="true"><span class="fab-plus">+</span>Event</span>
+  </button>
+  <dialog class="detail form-sheet" id="form-sheet" aria-labelledby="form-title">
+    <div class="detail-inner" id="form-inner"></div>
+    <!-- the spam check (Cloudflare Turnstile) appears here only if it needs a click -->
+    <div class="ts-box" id="ts-box"></div>
+  </dialog>
+
   <noscript><p class="noscript">Diese Seite braucht JavaScript, um die Events anzuzeigen. / This site needs JavaScript to show events.</p></noscript>
 
-  <script src="assets/app.js?v=2026-12-12-lower" defer></script>
+  <script src="assets/app.js?v=2026-12-14-form" defer></script>
+  <script src="assets/form.js?v=2026-12-14-form" defer></script>
 </body>
 </html>

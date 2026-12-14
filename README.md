@@ -12,6 +12,7 @@
 - **Filters** for genre, city, date (today, weekend, 7 days or a date range) and club, plus a free-text search for names, clubs and DJs. Every filter shows how many events it would find and hides options that would find nothing.
 - **Shareable links:** the filters and the open event live in the address bar, so any view can be sent to friends.
 - **Detail view** with the full line-up, entry price, a map link and a link to the club's or organizer's own page.
+- **Event form:** visitors can send a missing event with the round **+ Event** sticker, or a correction with **✎ Fehler melden** in any event. Each entry arrives as a pull request; nothing goes live without a merge. See [Event form](#event-form).
 - **German and English**, remembered on the device.
 - **Built for phones first:** the filters fold away behind one button, and the back button closes an open event.
 - **Private by design:** no cookies, no tracking, no ads, and the fonts are served from this repository, so no visitor data goes to Google.
@@ -109,6 +110,42 @@ A new genre gets a name made from its id (`deep-house` becomes "Deep House") and
 
 Pick light, bright colours so the black text on the flyers stays readable.
 
+## Event form
+
+Visitors can send a missing night with the round **+ Event** sticker (bottom right), and a correction or cancellation with **✎ Fehler melden** in any opened event. Every entry arrives as a **pull request** against `data/events.json`. Nothing goes live until it is merged by hand, just like the daily update.
+
+```
+visitor's browser ──► Cloudflare Worker ──► GitHub "repository_dispatch" ──► workflow "Event form" ──► pull request
+ (assets/form.js)     (worker/bassgeht-      (needs a token with             (.github/workflows/         "Neues Event: …"
+                       submit.mjs)            Contents: write)                event-form.yml)             "Korrektur: …"
+```
+
+- **The form** (`assets/form.js`) checks the fields as you type them, with the same rules as the Worker. A link to a third-party calendar (RA, Xceed and similar, see `THIRD_PARTY_HOSTS`) is refused: only the club's or organizer's own page counts, as in `CLAUDE.md`. `bassgeht.de/#event-melden` opens the form directly, handy to send to clubs and crews.
+- **The Worker** (`worker/bassgeht-submit.mjs`, a free Cloudflare Worker) keeps the GitHub token away from the browser. It only accepts entries from bassgeht.de, checks a hidden honeypot field, Cloudflare Turnstile (an invisible spam check), a limit of 5 entries per visitor per hour and at most 25 open form pull requests, checks every field again, and passes the cleaned entry to GitHub. It stores nothing and passes on no IP address.
+- **The workflow** (`.github/workflows/event-form.yml`) writes the entry into `data/events.json` on a branch `submit/…`, runs `tools/check-events.mjs` and opens the pull request with a summary, warnings (for example "there is already an event at this club that day") and a checklist. New events get the label `einreichung`, corrections `korrektur`. You can fix anything in the pull request before merging (**Files changed → ⋯ → Edit file**), or close it to drop the entry.
+- **Keeping them mergeable:** after every change of `data/events.json` on main and once a day, the same workflow rebuilds form pull requests that no longer merge (event by event, keeping your edits) and closes those whose event is over.
+- **Privacy:** Turnstile is only loaded when someone presses "Abschicken". The form tells visitors that entries are public on GitHub. Section 6 of `datenschutz.html` describes all of it.
+
+<details>
+<summary><b>One-time setup (about 20 minutes)</b></summary>
+
+Until both values in `index.html` are filled in, the form buttons do not show and nothing changes on the site.
+
+1. **Turnstile:** free Cloudflare account → **Turnstile** → **Add widget**: region **Rest of World**, hostname `bassgeht.de`, widget mode **Managed**. Note the **site key** and the **secret key**.
+2. **GitHub token:** github.com → Settings → Developer settings → **Fine-grained tokens** → Generate new token. Resource owner: the owner of this repository. Repository access: **Only select repositories** → `rave-kalender`. Repository permissions: **Contents: Read and write** (nothing else). Expiration: up to one year; set a reminder to renew it.
+3. **Worker:** Cloudflare → **Workers & Pages** → **Create application** → **Create Worker**, name it `bassgeht-form` → **Deploy** → **Edit code**, replace everything with `worker/bassgeht-submit.mjs` → **Deploy**.
+4. **Worker settings:** Settings → **Variables and Secrets** → add `GITHUB_TOKEN` and `TURNSTILE_SECRET`, both as type **Secret**. Settings → **Observability** → turn **Workers Logs** off (they would keep visitors' IP addresses).
+5. **Check it:** open the Worker's address (`https://bassgeht-form.<your-name>.workers.dev`). It should say `"ready": true`.
+6. **Switch the form on:** in `index.html`, put the Worker's address into `bassgeht-form-endpoint` and the Turnstile site key into `bassgeht-turnstile-sitekey`.
+
+The workflow needs **Settings → Actions → General → Workflow permissions** set to "Read and write" with "Allow GitHub Actions to create and approve pull requests", which the daily update already needs.
+
+Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-separated), `MAX_OPEN`. To deploy from the command line instead: `cd worker && npx wrangler deploy` (see `worker/wrangler.toml`).
+
+</details>
+
+**After changing the rules** (cities, genres, limits, blocked sites) in `worker/bassgeht-submit.mjs`, paste the file into the Worker again and raise the `?v=` tag of `RULES_URL` in `assets/form.js`. Tests: `node tools/submissions/test.mjs`.
+
 ## Project structure
 
 ```
@@ -119,6 +156,7 @@ Pick light, bright colours so the black text on the flyers stays readable.
 ├── LICENSE                   MIT License for the code
 ├── assets/
 │   ├── app.js                Loads the events, draws the flyers, filters, language, detail view
+│   ├── form.js               The event form ("+ Event" and "Fehler melden")
 │   ├── legal.js              Language switch of the Impressum and privacy pages
 │   ├── style.css             The whole look, for all three pages
 │   └── fonts/                Anton, Rubik Mono One and Space Mono, with their licenses
@@ -129,15 +167,20 @@ Pick light, bright colours so the black text on the flyers stays readable.
 │   ├── check-events.mjs      Checks events.json for mistakes
 │   ├── cleanup-past-events.mjs  Removes events that are over
 │   ├── lib/event-time.mjs    Shared time rules ("when is an event over?")
+│   ├── submissions/          The event form's side on GitHub: open-pr.mjs, refresh.mjs, lib.mjs, test.mjs
 │   └── update/               Instructions and helpers for the daily update
 │       ├── check.md          Task of the daily check
 │       ├── research.md       Task of the research run
 │       ├── upcoming.mjs      Lists the next days' events by source page
 │       ├── summarize-changes.mjs  Writes the pull request text
 │       └── mcp.json          Browser for Claude (Playwright)
+├── worker/
+│   ├── bassgeht-submit.mjs   The Cloudflare Worker behind the event form (and its field rules)
+│   └── wrangler.toml         Only for deploying it from the command line
 ├── docs/screenshot.jpg       The picture at the top of this page
 └── .github/workflows/
-    └── daily-update.yml      The daily update
+    ├── daily-update.yml      The daily update
+    └── event-form.yml        Turns form entries into pull requests and keeps them mergeable
 ```
 
 ## Working on the site
@@ -148,7 +191,7 @@ Pick light, bright colours so the black text on the flyers stays readable.
 npx serve .
 ```
 
-**After changing `assets/app.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-8` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page.
+**After changing `assets/app.js`, `assets/form.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-8` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page.
 
 **Genre colours and names** are in `GENRE_INFO` at the top of `assets/app.js`. If you add one there, add its id to `KNOWN_GENRES` in `tools/check-events.mjs` too.
 
@@ -156,7 +199,7 @@ npx serve .
 
 - [Impressum](https://bassgeht.de/impressum.html) · [Datenschutz](https://bassgeht.de/datenschutz.html)
 - The name, address and email of the Impressum are in `impressum.html`: once in the contact box near the top and the name once more under "§ 18 Abs. 2 MStV".
-- `datenschutz.html` says the site has no cookies, no tracking and no embedded third-party content. If analytics, an embedded map, a contact form or ads are ever added, that page has to be updated first.
+- `datenschutz.html` says the site has no cookies, no tracking and no embedded third-party content, and describes the event form (Cloudflare Worker, Turnstile, public pull requests) in section 6. If analytics, an embedded map or ads are ever added, or the form changes how it handles data, that page has to be updated first.
 - These texts are a good-faith starting point, not legal advice.
 
 ## License

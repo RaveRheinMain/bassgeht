@@ -92,6 +92,8 @@
       footer1: 'Alle Angaben ohne Gewähr. Jedes Event verlinkt auf die Quelle, wo wir es gefunden haben. Bitte checkt vor dem Losgehen die Infos beim Veranstalter.',
       feedbackText: 'Event fehlt oder stimmt was nicht?',
       feedbackLink: 'Schreib uns',
+      fabLabel: 'Event melden',
+      editButton: 'Fehler melden',
       imprint: 'Impressum',
       privacy: 'Datenschutz',
       updated: function (d) { return 'Daten zuletzt aktualisiert: ' + d; },
@@ -150,6 +152,8 @@
       footer1: 'All information without guarantee. Every event links to the source where we found it. Please check the details with the organiser before you go.',
       feedbackText: 'Event missing or something wrong?',
       feedbackLink: 'Write to us',
+      fabLabel: 'Submit an event',
+      editButton: 'Suggest a fix',
       imprint: 'Legal notice (Impressum)',
       privacy: 'Privacy',
       updated: function (d) { return 'Data last updated: ' + d; },
@@ -483,6 +487,9 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
     });
+    document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-label')));
+    });
     // the tagline and the moving tape list the cities that have events
     var cities = events.length ? allCities() : TAGLINE_CITIES;
     var tapeText = cities.map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
@@ -708,10 +715,17 @@
         (e.sourceUrl ? '<a class="btn" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">' + esc(t('sourceLink')) + ' ↗</a>' : '') +
         (e.ticketUrl ? '<a class="btn" href="' + esc(e.ticketUrl) + '" target="_blank" rel="noopener">' + esc(t('tickets')) + ' ↗</a>' : '') +
         (!e.secretLocation ? '<a class="btn ghost" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">' + esc(t('map')) + ' ↗</a>' : '') +
+        (formOn() ? '<button type="button" class="btn ghost btn-fix" id="detail-fix"><span aria-hidden="true">✎</span> ' + esc(t('editButton')) + '</button>' : '') +
       '</div>' +
       '<p class="detail-source">' + esc(source) + '</p>';
 
     $('detail-close').addEventListener('click', closeDetail);
+    if (formOn()) $('detail-fix').addEventListener('click', function () { window.bassgehtForm.openEdit(e.id); });
+  }
+
+  // the event form (assets/form.js) is set up and switched on
+  function formOn() {
+    return Boolean(window.bassgehtForm && window.bassgehtForm.enabled);
   }
 
   // push = add a history entry, so the phone's back button closes the view
@@ -876,6 +890,7 @@
     });
 
     window.addEventListener('popstate', function () {
+      if (formOn() && window.bassgehtForm.onPopState()) return; // the event form was open, or closed itself
       detailOpenedByUs = false;
       var before = buildURL('');
       readURL();
@@ -884,6 +899,27 @@
       else closeDetail();
     });
   }
+
+  // ---------- For the event form (assets/form.js) ----------
+
+  window.bassgeht = {
+    lang: function () { return state.lang; },
+    esc: esc,
+    events: function () { return events; },
+    findEvent: findEvent,
+    genreName: genreName,
+    genreColor: genreColor,
+    // every genre the form offers: the usual ones, then those defined in events.json
+    knownGenres: function () {
+      var list = Object.keys(GENRE_INFO).filter(function (g) { return g !== 'other'; });
+      Object.keys(meta.genres || {}).forEach(function (g) { if (list.indexOf(g) === -1) list.push(g); });
+      list.push('other');
+      return list;
+    },
+    // "SA 26.12. · 23:00 – open end"
+    dayText: function (e) { return t('days')[e._start.getDay()] + ' ' + dm(e._start) + ' · ' + timeText(e); },
+    legalHref: function (page) { return page + (state.lang === 'en' ? '?lang=en' : ''); }
+  };
 
   // ---------- Start ----------
 
