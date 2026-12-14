@@ -1605,6 +1605,24 @@
       "price": null
     },
     {
+      "id": "2027-01-29-london-groove",
+      "name": "London Groove",
+      "start": "2027-01-29T22:00",
+      "city": "Mainz",
+      "venue": "Schick",
+      "address": "Kaiserstraße 15",
+      "genres": [
+        "dnb"
+      ],
+      "lineup": [
+        "Voynich & Friends"
+      ],
+      "price": 0,
+      "sourceName": "Schick auf Instagram",
+      "sourceUrl": "https://www.instagram.com/schick_mainz/",
+      "lastChecked": "2026-12-14"
+    },
+    {
       "id": "2027-01-30-heat-vendex",
       "name": "Heat x Vendex",
       "start": "2027-01-30T23:00",
