@@ -23,7 +23,7 @@ export function insertSorted(events, e) {
 }
 
 // The order of the fields in an event, as in the README example
-const ORDER = ['id', 'name', 'start', 'end', 'city', 'venue', 'address', 'secretLocation', 'locationNote', 'genres', 'lineup',
+const ORDER = ['id', 'name', 'start', 'end', 'city', 'venue', 'address', 'secretLocation', 'locationNote', 'genres', 'genresFromForm', 'lineup',
   'price', 'priceNote', 'promoter', 'description', 'ticketUrl', 'sourceName', 'sourceUrl', 'lastChecked'];
 function ordered(e) {
   const out = {};
@@ -88,6 +88,8 @@ export function applyEntry(data, entry, today) {
     const e = ordered({
       id,
       ...f,
+      // genres a visitor picked: the daily check only changes them when the source clearly says otherwise
+      ...(Array.isArray(f.genres) && f.genres.length ? { genresFromForm: true } : {}),
       lineup: f.lineup || [],
       price: f.price === undefined ? null : f.price,
       sourceName: guessSourceName(f.sourceUrl, f.venue, f.promoter),
@@ -125,7 +127,12 @@ export function applyEntry(data, entry, today) {
   const diffs = Object.keys({ ...before, ...after }).filter((k) => JSON.stringify(before[k]) !== JSON.stringify(after[k]));
   if (!diffs.length) return { skip: `The proposed changes to \`${entry.id}\` are already in data/events.json.` };
 
-  const e = after; // keeps the field order of the event, so the diff shows only real changes
+  // genres changed by a visitor: mark them, so the daily check only changes them when the source clearly says otherwise
+  let e = after; // keeps the field order of the event, so the diff shows only real changes
+  if (diffs.includes('genres') && Array.isArray(after.genres) && after.genres.length && !after.genresFromForm) {
+    e = {};
+    Object.keys(after).forEach((k) => { e[k] = after[k]; if (k === 'genres') e.genresFromForm = true; });
+  }
   events.splice(i, 1);
   if (e.start === before.start) events.splice(i, 0, e); else insertSorted(events, e);
   return { data: out, event: e, before, changes: diffs, warnings, newGenre };

@@ -351,6 +351,7 @@
         "house",
         "techno"
       ],
+      "genresFromForm": true,
       "lineup": [],
       "price": null,
       "promoter": "EinKlang e.V.",

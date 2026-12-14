@@ -241,7 +241,7 @@ test('a new event gets an id, a source name, today as lastChecked, and its sorte
   assert.equal(r.event.sourceName, 'Crew X auf Instagram');
   assert.equal(r.event.lastChecked, TODAY);
   assert.deepEqual(r.data.events.map((e) => e.id), ['2027-01-15-early', '2027-01-15-same-time', '2027-01-15-bass-nacht', '2027-01-16-later']);
-  assert.deepEqual(Object.keys(r.event), ['id', 'name', 'start', 'end', 'city', 'venue', 'address', 'genres', 'lineup', 'price', 'priceNote', 'promoter', 'description', 'sourceName', 'sourceUrl', 'lastChecked']);
+  assert.deepEqual(Object.keys(r.event), ['id', 'name', 'start', 'end', 'city', 'venue', 'address', 'genres', 'genresFromForm', 'lineup', 'price', 'priceNote', 'promoter', 'description', 'sourceName', 'sourceUrl', 'lastChecked']);
   assert.ok(r.warnings.some((w) => w.includes('Early')), 'warns about another event at the same venue that day');
   // the original data is not changed
   assert.equal(DATA().events.length, 3);
@@ -440,4 +440,16 @@ test('Worker: an edit of an event that is gone is refused', async () => {
   const r = await worker.fetch(post({ kind: 'edit', id: 'not-there', remove: true, note: 'x', token: 'tok' }), ENV);
   assert.equal(r.status, 422);
   assert.deepEqual((await r.json()).fields, { form: 'gone' });
+});
+
+test('genres from the form are marked for the daily check', () => {
+  const data = DATA();
+  const edit = normalizeSubmission({ kind: 'edit', id: '2027-01-16-later', fields: { genres: ['techno', 'house'] }, note: 'x' }, { ...ctx, events: data.events }).payload;
+  const r = applyEntry(data, edit, TODAY);
+  assert.deepEqual(r.event.genres, ['techno', 'house']);
+  assert.equal(r.event.genresFromForm, true);
+  assert.deepEqual(Object.keys(r.event).slice(Object.keys(r.event).indexOf('genres'), Object.keys(r.event).indexOf('genres') + 2), ['genres', 'genresFromForm']);
+  assert.ok(!r.changes.includes('genresFromForm'));
+  const other = normalizeSubmission({ kind: 'edit', id: '2027-01-16-later', fields: { lineup: 'B' }, note: 'x' }, { ...ctx, events: data.events }).payload;
+  assert.equal(applyEntry(data, other, TODAY).event.genresFromForm, undefined);
 });

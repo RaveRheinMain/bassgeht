@@ -59,6 +59,7 @@ if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look
     }
   });
   if (e.lineup && !Array.isArray(e.lineup)) problems.push(`${where}: "lineup" must be a list`);
+  if (e.genresFromForm !== undefined && e.genresFromForm !== true) problems.push(`${where}: "genresFromForm" must be true or left out`);
   if (e.price !== undefined && e.price !== null && typeof e.price !== 'number') problems.push(`${where}: "price" must be a number or null`);
   // Only exact prices (rule 6 in CLAUDE.md). Sold out, "ab 10 €" and ranges mean: price unknown.
   if (e.priceNote !== undefined && e.priceNote !== null) {

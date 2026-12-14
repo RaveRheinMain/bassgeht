@@ -37,7 +37,7 @@ Every morning at about 5:17 (German time), [`.github/workflows/daily-update.yml`
 
 1. **Removes past events** with `tools/cleanup-past-events.mjs`. This needs no AI.
 2. **Lets Claude check or research**, following the rules in `CLAUDE.md`:
-   - **Daily check** ([`tools/update/check.md`](tools/update/check.md)): re-reads the source pages of the next 14 days and fixes times, prices, ticket links, line-ups and cancellations.
+   - **Daily check** ([`tools/update/check.md`](tools/update/check.md)): re-reads the source pages of the next 14 days and rechecks every shown detail of those events (name, times, place, genres, line-up, organizer, price, links, description) and cancellations.
    - **Research, every third day** ([`tools/update/research.md`](tools/update/research.md)): goes through every club, the crews with their own channels, RA and Xceed, and searches for one-off events (outdoor raves, pop-ups). Adds new nights up to about 10 weeks ahead and grows the list of clubs, crews (with their Instagram) and one-off locations in `data/sources.json`.
 3. **Checks the file** with `tools/check-events.mjs`.
 4. **Opens one pull request**, "Event update ‹date›", listing what is new, changed and removed, plus Claude's notes.
@@ -85,6 +85,7 @@ Open `data/events.json` on GitHub, click the pencil icon and copy an existing ev
 | `start`, `end` | German local time as `YYYY-MM-DDTHH:MM`. `end` is optional. Without a known start time, write only the date (`2027-01-22`); the site then shows "Uhrzeit unbekannt". |
 | `city`, `venue`, `address` | `address` (street) is optional and used for the map link. |
 | `genres` | One or more genre ids. The first one sets the flyer colour. See [New genres](#new-genres). |
+| `genresFromForm` | Set to `true` by the form workflow when a visitor chose the genres. The daily check changes those genres only when the source clearly contradicts them. |
 | `lineup` | A list of artists, may be empty. |
 | `price`, `priceNote` | `price` is a number in euros, `0` for free, or `null` if unknown. Only exact prices from the source count: "ab 10 €", ranges, open ticket phases and sold-out nights are `null`. `priceNote` is shown instead, written like `8 € / ab 0 Uhr 10 €`, `VVK 10 € / AK 12 €` or `frei bis 0 Uhr`. There is no sold-out label. |
 | `description` | One or two short sentences in German, in your own words. |

@@ -1,6 +1,6 @@
 # Daily check (the light run)
 
-Goal: keep the events of the **next 14 days** correct, with as little reading as possible, plus a short look for one-off events (step 6). You do **not** search for new clubs or browse calendars today. A full research run happens every third day.
+Goal: keep every detail of the events of the **next 14 days** correct, with as little reading as possible, plus a short look for one-off events (step 6). You do **not** search for new clubs or browse calendars today. A full research run happens every third day.
 
 Past events were already removed by `tools/cleanup-past-events.mjs` before you started.
 
@@ -8,7 +8,14 @@ Past events were already removed by `tools/cleanup-past-events.mjs` before you s
 2. Open each listed source page **once**:
    - Try `WebFetch` first. If the page comes back empty or without the programme (sites built with JavaScript, marked `howToRead: browser`), open it with the Playwright browser tools and read the page text (snapshot). Close the browser tab when done.
    - For the club programme pages that list many nights, read only the part that covers the next 14 days.
-3. For each event on that page, compare with the source and update what changed: date, start/end time, name, line-up, price/priceNote and ticketUrl. **Check the price of every event against rule 6 in CLAUDE.md, also when nothing else changed**: an exact amount stays, anything else (no price, "ab …", a range, open ticket phases, sold out) becomes `price: null` without `priceNote`. Add `ticketUrl` when the source links a ticket shop for the night and the event has none. Set `lastChecked` to today on every event you could confirm.
+3. **Recheck every event fully.** Everything the site shows comes from `data/events.json`, so for each event in the list compare **every shown field** with the source and fix what differs, also when you think nothing changed. If the programme page does not show a detail (price, line-up, music, ticket link), open that night's own page on the same site once.
+   - **When and where:** `name`, `start`, `end`, `city`, `venue`, `address`, `secretLocation` / `locationNote`. A new date moves the event: change `start` and `end`, keep the `id` as it is, and keep the list sorted by `start`.
+   - **Line-up and organizer:** `lineup` (add, remove and correct names exactly as the source writes them), `promoter`.
+   - **Genres:** compare `genres` with the music the source names or clearly implies for **this** night (genre words, the floor's description, a line-up the page itself describes). Fix wrong or missing genres; the first genre sets the flyer colour, so put the main one first. Use only what this night's own source says. **Never copy genres from earlier nights of the same series, from other events, or from third-party sites.** If the source says nothing about the music, keep the genres and say so in the notes. Events with `"genresFromForm": true` got their genres from a visitor through the form and were approved by the owner: change those only when the source clearly contradicts them, and then remove `genresFromForm`. Write every genre change in `.update/notes.md` (event, old → new, why).
+   - **Price:** check it against rule 6 in CLAUDE.md every time: an exact amount stays, anything else (no price, "ab …", a range, open ticket phases, sold out) becomes `price: null` without `priceNote`.
+   - **Links:** `ticketUrl` (add it when the source links a ticket shop for the night, fix it when the link changed, remove it when it is dead or points to another night), `sourceUrl` / `sourceName` (switch to the night's own page when one exists now).
+   - **Description:** it is in our own words, so rewrite it only when a fact in it no longer matches the source (music, guests, place, time, an anniversary). Then write one or two new short German sentences in your own words.
+   - Set `lastChecked` to today on every event you could confirm.
 4. Removing:
    - Remove an event only when the source clearly says it is cancelled or postponed ("abgesagt", "fällt aus", "verschoben"), or when the venue's own programme shows a different event on that date. Say why in the notes.
    - If you simply cannot find the event anymore, or the page cannot be read, **keep it** and list it in the notes ("not found on the source anymore" / "could not read the page").
