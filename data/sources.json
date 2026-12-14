@@ -1055,10 +1055,54 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "name": "Alinka",
+      "genres": [
+        "house"
+      ],
+      "profile": "https://ra.co/dj/alinka",
+      "notes": "RA: swung house music.",
+      "lastChecked": "2026-12-14"
+    },
+    {
       "name": "André Galluzzi",
       "genres": [],
       "profile": "https://www.beatport.com/artist/andre-galluzzi/56360",
       "notes": "No genre on the profile.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Arno",
+      "genres": [],
+      "profile": "https://ra.co/dj/arno",
+      "notes": "RA page (ARNO, Cologne) names no genre.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Ata",
+      "genres": [],
+      "profile": "https://ra.co/dj/ata",
+      "notes": "Robert Johnson founder; RA names no genre for him.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "AVE",
+      "genres": [],
+      "profile": "",
+      "notes": "No own profile found.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Bennet",
+      "genres": [],
+      "profile": "https://ra.co/dj/bennet",
+      "notes": "RA page is a Karlsruhe techno producer; not sure it is the Robert Johnson Bennet, so not used.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Benwal",
+      "genres": [],
+      "profile": "https://ra.co/dj/benwal",
+      "notes": "No genre on the RA page.",
       "lastChecked": "2026-12-14"
     },
     {
@@ -1080,6 +1124,13 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "name": "Cassy",
+      "genres": [],
+      "profile": "https://ra.co/dj/cassy",
+      "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
       "name": "Cinthie",
       "genres": [
         "house"
@@ -1093,6 +1144,22 @@
       "genres": [],
       "profile": "https://ra.co/dj/deguzman",
       "notes": "No genre on RA; Facebook page is called \"DeGuzmanTechno\".",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "DJ Gigola",
+      "genres": [
+        "techno"
+      ],
+      "profile": "https://ra.co/dj/djgigola",
+      "notes": "RA: techno, eclectic.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "DJ Törke",
+      "genres": [],
+      "profile": "",
+      "notes": "No own profile found (RA page does not exist).",
       "lastChecked": "2026-12-14"
     },
     {
@@ -1117,6 +1184,13 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "name": "Gabbs",
+      "genres": [],
+      "profile": "https://ra.co/dj/gabbs",
+      "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
       "name": "Gerd Janson",
       "genres": [
         "house",
@@ -1127,10 +1201,50 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "name": "Inkasso",
+      "genres": [
+        "house",
+        "breakbeat"
+      ],
+      "profile": "https://ra.co/dj/inkasso",
+      "notes": "RA bio: house, breakbeats, IDM, jungle, leftfield. Frankfurt, Robert Johnson resident.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "JAMIIE",
+      "genres": [],
+      "profile": "https://ra.co/dj/jamiie",
+      "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
       "name": "Johannes Albert",
       "genres": [],
       "profile": "",
       "notes": "Profile could not be read.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Karamustan",
+      "genres": [],
+      "profile": "https://ra.co/dj/karamustan",
+      "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Klofama",
+      "genres": [
+        "hardtechno"
+      ],
+      "profile": "https://ra.co/dj/klofama",
+      "notes": "RA bio: hard techno.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Lokimitdermaske",
+      "genres": [],
+      "profile": "",
+      "notes": "No own profile found.",
       "lastChecked": "2026-12-14"
     },
     {
@@ -1154,10 +1268,49 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "name": "Matthias Olck",
+      "genres": [
+        "hardtechno"
+      ],
+      "profile": "https://ra.co/dj/matthiasolck",
+      "notes": "RA: \"Hard Techno DJ / Producer\".",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Nachtigaller",
+      "genres": [
+        "hardtechno"
+      ],
+      "profile": "https://ra.co/dj/nachtigaller",
+      "notes": "RA bio: Schranz with haunting melodies.",
+      "lastChecked": "2026-12-14"
+    },
+    {
       "name": "Olsvanger",
       "genres": [],
       "profile": "https://ra.co/dj/olsvanger",
       "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Priku",
+      "genres": [],
+      "profile": "https://ra.co/dj/priku",
+      "notes": "Bio names no genre; event blurbs say Romanian minimal.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Prâslea",
+      "genres": [],
+      "profile": "https://ra.co/dj/praslea",
+      "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "q nani",
+      "genres": [],
+      "profile": "https://ra.co/dj/qnani",
+      "notes": "Frankfurt DJ; no genre on the RA page.",
       "lastChecked": "2026-12-14"
     },
     {
@@ -1231,6 +1384,22 @@
       "genres": [],
       "profile": "https://ra.co/dj/wolfram",
       "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "ZSZS",
+      "genres": [],
+      "profile": "https://ra.co/dj/zszs",
+      "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Âme Dj",
+      "genres": [
+        "house"
+      ],
+      "profile": "https://ra.co/dj/ame",
+      "notes": "RA: only an old podcast blurb, \"classy deep house\".",
       "lastChecked": "2026-12-14"
     }
   ],

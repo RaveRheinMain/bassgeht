@@ -27,6 +27,22 @@
     "hardhouse": {
       "de": "Hard House",
       "en": "Hard House"
+    },
+    "bounce": {
+      "de": "Bounce",
+      "en": "Bounce"
+    },
+    "breakbeat": {
+      "de": "Breakbeat",
+      "en": "Breakbeat"
+    },
+    "electro": {
+      "de": "Electro",
+      "en": "Electro"
+    },
+    "tekk": {
+      "de": "Tekk",
+      "en": "Tekk"
     }
   },
   "events": [
@@ -1014,8 +1030,7 @@
       "venue": "Robert Johnson",
       "address": "Nordring 131",
       "genres": [
-        "house",
-        "techno"
+        "house"
       ],
       "lineup": [
         "Alinka",
@@ -1029,6 +1044,29 @@
       "price": null
     },
     {
+      "id": "2026-12-31-heat-nye",
+      "name": "Heat New Years Eve",
+      "start": "2026-12-31T21:00",
+      "end": "2027-01-01T09:00",
+      "city": "Frankfurt",
+      "venue": "Adam Riese",
+      "address": "Mainzer Landstraße 229",
+      "genres": [
+        "trance",
+        "techno"
+      ],
+      "lineup": [
+        "Secret Line-up"
+      ],
+      "price": 45,
+      "promoter": "We Are Together Frankfurt",
+      "ticketUrl": "https://watxheat069.ticket.io/VTgpx7bU/",
+      "sourceName": "WE ARE TOGETHER (Veranstalter)",
+      "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
+      "lastChecked": "2026-12-14",
+      "priceNote": "VVK 45 €"
+    },
+    {
       "id": "2026-12-31-we-are-one-mtw-nye",
       "name": "WE ARE ONE x MTW – NYE",
       "start": "2026-12-31T22:00",
@@ -1037,8 +1075,7 @@
       "venue": "MTW",
       "address": "Nordring 131",
       "genres": [
-        "trance",
-        "techno"
+        "hardtechno"
       ],
       "lineup": [
         "Matthias Olck",
@@ -1067,20 +1104,31 @@
         "dnb"
       ],
       "lineup": [
-        "DJ Bling b2b KFM",
-        "DJ Mey",
-        "DJ Textor b2b NIKUSH",
-        "Frau Laura",
         "Hyperaktivist",
-        "Kakuzi",
         "Klaps",
-        "La Medica",
-        "Laurine",
-        "LSDAVE",
+        "felix",
+        "MARCEY99",
         "Peter Eilmes",
+        "Lola Palmer",
+        "Peter Schumann",
+        "Frau Laura",
+        "J Shape",
+        "Laurine Philippe",
+        "Otis b2b Joel Gross",
         "Porco Rosso",
         "Quentin069",
+        "Steffen Scheuermann",
+        "DJ Bling b2b KFM",
+        "DJ Textor b2b Nikush",
+        "Kakuzi",
         "Trendy Andy",
+        "UNЯUH",
+        "DJ MEY",
+        "KIMMO",
+        "La Medica",
+        "LSDAVE",
+        "Originaler Nusser",
+        "PAULPIRAT",
         "VIPEOUT"
       ],
       "description": "Vier Floors mit den Crews von Tanzhaus, LUCID und KONKRETE: Techno, House, Hardgroove, Bounce, Trance und Drum & Bass.",
@@ -1120,35 +1168,24 @@
       "city": "Mainz",
       "venue": "Bellini Club",
       "genres": [
-        "techno"
+        "techno",
+        "melodic-techno"
       ],
-      "lineup": [],
+      "lineup": [
+        "Christopher Robin",
+        "Andy Düx",
+        "Cheapest_therapy",
+        "Tebe203",
+        "SanTra",
+        "TinkerYelle"
+      ],
       "price": null,
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2015142305817667/",
-      "lastChecked": "2026-12-14"
-    },
-    {
-      "id": "2026-12-31-heat-nye",
-      "name": "Heat New Years Eve",
-      "start": "2026-12-31T23:00",
-      "end": "2027-01-01T09:00",
-      "city": "Frankfurt",
-      "venue": "Adam Riese",
-      "address": "Mainzer Landstraße 229",
-      "genres": [
-        "trance",
-        "techno"
-      ],
-      "lineup": [
-        "Secret Line-up"
-      ],
-      "price": 40,
-      "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://watxheat069.ticket.io/",
-      "sourceName": "WE ARE TOGETHER (Veranstalter)",
-      "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "end": "2027-01-01T07:00",
+      "address": "Rheinallee 159",
+      "description": "Silvester mit den Residents des Bellini, melodisch treibender Techno bis 7 Uhr morgens."
     },
     {
       "city": "Darmstadt",
@@ -1179,7 +1216,8 @@
       "address": "Heiligkreuzgasse 22",
       "genres": [
         "techno",
-        "bass"
+        "breakbeat",
+        "electro"
       ],
       "lineup": [
         "Jenne",
@@ -1189,7 +1227,6 @@
         "Fred-D2000"
       ],
       "price": 12,
-      "priceNote": "12 € (nur AK)",
       "description": "Einlass erst ab 0:30 Uhr in der Neujahrsnacht. Techno, Breaks und Electro.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
@@ -1204,8 +1241,7 @@
       "address": "Murnaustraße 1",
       "genres": [
         "techno",
-        "house",
-        "other"
+        "house"
       ],
       "lineup": [
         "Acoustic Shock Music",
@@ -1227,14 +1263,17 @@
       "venue": "Tokonoma Club",
       "address": "Gutleutstraße 320",
       "genres": [
-        "techno",
-        "house"
+        "house",
+        "techno"
       ],
       "lineup": [
         "Demuja",
-        "Lacchesi",
+        "Lorenzo Lacchesi",
         "Tom Ries",
-        "Cryptofauna"
+        "Cryptofauna",
+        "Cristi Cons",
+        "Barbara Preisinger",
+        "Nizar Sarakbi"
       ],
       "price": 25,
       "sourceName": "Tokonoma",
@@ -1250,13 +1289,15 @@
       "venue": "Pracht",
       "address": "Niddastraße 54",
       "genres": [
-        "hardtechno"
+        "hardtechno",
+        "bounce",
+        "tekk"
       ],
       "lineup": [],
       "price": null,
       "promoter": "WE ARE ONE",
       "description": "Feierabend-Rave unter der Woche mit Bounce, Hardtechno und Tekk. Line-up folgt.",
-      "ticketUrl": "https://weareone.ticket.io/",
+      "ticketUrl": "https://weareone.ticket.io/JnEzekgr/",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-01-06/",
       "lastChecked": "2026-12-14"
@@ -1265,13 +1306,14 @@
       "id": "2027-01-08-technophil",
       "name": "Technophil",
       "start": "2027-01-08T23:00",
-      "end": "2027-01-09T05:00",
       "city": "Mainz",
       "venue": "Beben",
       "address": "Hintere Bleiche 8",
       "genres": [
         "techno",
-        "trance"
+        "melodic-techno",
+        "trance",
+        "hardtechno"
       ],
       "lineup": [
         "Troppo Zump"
@@ -1292,14 +1334,18 @@
       "name": "New Years Rave",
       "start": "2027-01-09T22:00",
       "genres": [
-        "hardtechno"
+        "hardtechno",
+        "bounce"
       ],
       "price": 6,
-      "priceNote": "6 €",
       "description": "Bounce, Schranz, Hardtechno und Industrial im Saal. Ab 16 nur mit Muttizettel und volljähriger Begleitung.",
       "sourceUrl": "https://www.goldene-krone.de/veranstaltung/new-years-rave/",
-      "lineup": [],
-      "lastChecked": "2026-12-14"
+      "lineup": [
+        "DJ Marlodee"
+      ],
+      "lastChecked": "2026-12-14",
+      "end": "2027-01-10T05:00",
+      "ticketUrl": "https://www.eventim-light.com/de/a/699c48b12a1b6440e5b4722c/e/6b19876cc29714bfdbaefb58"
     },
     {
       "id": "2027-01-09-kontrast-musik",
@@ -1334,11 +1380,12 @@
         "KW"
       ],
       "price": 6,
-      "priceNote": "6 €",
       "description": "House in der Rockybar der Goldenen Krone, Einlass ab 18.",
       "sourceName": "Goldene Krone",
       "sourceUrl": "https://www.goldene-krone.de/veranstaltung/jost-kw/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "end": "2027-01-10T05:00",
+      "ticketUrl": "https://www.eventim-light.com/de/a/699c48b12a1b6440e5b4722c/e/6b19876cc29714bfdbaefb58"
     },
     {
       "id": "2027-01-15-rj-pressure-traxx",
@@ -1489,16 +1536,19 @@
       "venue": "Pracht",
       "address": "Niddastraße 54",
       "genres": [
-        "hardtechno"
+        "hardtechno",
+        "bounce",
+        "tekk"
       ],
       "lineup": [],
-      "price": null,
+      "price": 5,
       "promoter": "WE ARE ONE",
       "description": "Feierabend-Rave unter der Woche mit Bounce, Hardtechno und Tekk. Line-up folgt.",
-      "ticketUrl": "https://weareone.ticket.io/",
+      "ticketUrl": "https://weareone.ticket.io/gZGP8cvZ/",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-01-20/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "priceNote": "VVK 5 €"
     },
     {
       "id": "2027-01-22-rj-electric-friday",
@@ -1512,7 +1562,7 @@
         "techno"
       ],
       "lineup": [
-        "Âme DJ",
+        "Âme Dj",
         "JAMIIE"
       ],
       "description": "Startzeit steht nicht auf der Club-Website.",
@@ -1545,14 +1595,21 @@
       "city": "Mainz",
       "venue": "Bellini Club",
       "genres": [
-        "techno"
+        "techno",
+        "bounce"
       ],
-      "lineup": [],
+      "lineup": [
+        "CABOO",
+        "FEYA",
+        "EV/IJ"
+      ],
       "price": null,
       "description": "„Zwei Zeiten. Ein Beat.“ Techno und Bounce.",
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/29330977653197114/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "end": "2027-01-24T06:00",
+      "address": "Rheinallee 159"
     },
     {
       "id": "2027-01-23-heat-harder-night",
@@ -1563,13 +1620,12 @@
       "venue": "ZOOM",
       "address": "Carl-Benz-Straße 21",
       "genres": [
-        "hardtechno",
-        "techno"
+        "hardtechno"
       ],
       "lineup": [
         "Klofama",
         "Nachtigaller",
-        "Gospel b2b Kntrlvrlst",
+        "Kntrlvrlst b2b Go$pel",
         "Calamity",
         "Misha"
       ],
@@ -1612,18 +1668,18 @@
       "venue": "Adam Riese",
       "address": "Mainzer Landstraße 229",
       "genres": [
-        "techno"
+        "hardtechno"
       ],
       "lineup": [
-        "Vendex",
-        "Sonderlin"
+        "Vendex"
       ],
       "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://watxheat069.ticket.io/",
+      "ticketUrl": "https://watxheat069.ticket.io/qImsrUhr/",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/heat-schranz-sesh-seasonopening-2027-w-vendex/",
       "lastChecked": "2026-12-14",
-      "price": null
+      "price": 25,
+      "priceNote": "VVK 25 €"
     },
     {
       "id": "2027-01-30-heat-dj-toerke",
@@ -1640,13 +1696,16 @@
         "DJ Törke",
         "Lokimitdermaske",
         "Hardwick",
-        "Kotorri"
+        "Kotorri",
+        "Luke Madness",
+        "Jozh"
       ],
       "price": null,
       "promoter": "We Are Together Frankfurt",
       "sourceName": "ZOOM",
       "sourceUrl": "https://zoomfrankfurt.com/programm/we-are-together-heat-x-dj-torke-lokimitdermaske-hardwick",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "ticketUrl": "https://watxheat069.ticket.io/L4ARYIeE/"
     },
     {
       "city": "Wiesbaden",
@@ -1659,6 +1718,7 @@
         "techno"
       ],
       "lineup": [
+        "Pit Stop Pilots",
         "Kollektiv am Arsch Residents"
       ],
       "price": 8,
@@ -1695,16 +1755,19 @@
       "venue": "Pracht",
       "address": "Niddastraße 54",
       "genres": [
-        "hardtechno"
+        "hardtechno",
+        "bounce",
+        "tekk"
       ],
       "lineup": [],
-      "price": null,
+      "price": 5,
       "promoter": "WE ARE ONE",
       "description": "Feierabend-Rave unter der Woche mit Bounce, Hardtechno und Tekk. Line-up folgt.",
-      "ticketUrl": "https://weareone.ticket.io/",
+      "ticketUrl": "https://weareone.ticket.io/B8fwKSVJ/",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-02-03/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "priceNote": "VVK 5 €"
     },
     {
       "id": "2027-02-05-eddyction-feuervogel",
@@ -1715,7 +1778,8 @@
       "address": "Mainzer Landstraße 229",
       "genres": [
         "techno",
-        "trance"
+        "trance",
+        "bounce"
       ],
       "lineup": [
         "DJ Achim Feuervogel",
@@ -1752,7 +1816,8 @@
       "description": "Auftakt der neuen elektronischen Reihe FLUID im ZOOM mit deutschem Techno. Weiteres Line-up folgt.",
       "sourceName": "ZOOM",
       "sourceUrl": "https://zoomfrankfurt.com/programm/fluid-x-chris-liebing-anna-reusch-2027",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "ticketUrl": "https://www.eventim.de/noapp/event/fluid-x-chris-liebing-anna-reusch-zoom-22450598/"
     },
     {
       "id": "2027-02-06-pappenheimer-raging-night-owls",
@@ -1855,7 +1920,6 @@
       ],
       "lineup": [],
       "price": 12,
-      "priceNote": "12 €",
       "description": "Techno-Nacht in der Goldenen Krone, weitere Infos folgen.",
       "sourceName": "Goldene Krone",
       "sourceUrl": "https://www.goldene-krone.de/veranstaltung/bloodmoon/",
@@ -1869,16 +1933,19 @@
       "venue": "Pracht",
       "address": "Niddastraße 54",
       "genres": [
-        "hardtechno"
+        "hardtechno",
+        "bounce",
+        "tekk"
       ],
       "lineup": [],
-      "price": null,
+      "price": 5,
       "promoter": "WE ARE ONE",
       "description": "Feierabend-Rave unter der Woche mit Bounce, Hardtechno und Tekk. Line-up folgt.",
-      "ticketUrl": "https://weareone.ticket.io/",
+      "ticketUrl": "https://weareone.ticket.io/q2BT6csd/",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-02-17/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "priceNote": "VVK 5 €"
     },
     {
       "id": "2027-02-19-rj-sunday-service",
@@ -1920,7 +1987,10 @@
         "DJ MELL G",
         "DJ Fuckoff",
         "JSPRV35",
-        "Lovefoxy"
+        "Lovefoxy",
+        "Inox Traxx",
+        "Maruwa",
+        "Bliss Inc."
       ],
       "price": null,
       "promoter": "AOS",
@@ -1957,6 +2027,7 @@
       "venue": "Bellini Club",
       "address": "Rheinallee 159",
       "genres": [
+        "melodic-techno",
         "techno"
       ],
       "lineup": [
