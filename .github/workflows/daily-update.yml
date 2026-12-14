@@ -99,7 +99,7 @@ jobs:
           claude_args: |
             --model claude-opus-5-5
             --effort high
-            --max-turns ${{ steps.mode.outputs.mode == 'research' && '1000' || '400' }}
+            --max-turns ${{ steps.mode.outputs.mode == 'research' && '1000' || '600' }}
             --permission-mode acceptEdits
             --mcp-config tools/update/mcp.json
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,mcp__playwright,Bash(node tools/check-events.mjs),Bash(node tools/update/upcoming.mjs:*)"
