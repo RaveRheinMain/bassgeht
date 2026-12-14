@@ -1,0 +1,72 @@
+# The event form on the site ("Event melden" and "Fehler melden").
+# The Cloudflare Worker (worker/bassgeht-submit.mjs) checks each entry and sends it here.
+# This workflow turns it into a pull request. Nothing goes live until you merge it.
+#
+#   open:     a new entry from the form -> branch "submit/…" + pull request
+#             (labels "einreichung" for new events, "korrektur" for corrections)
+#   refresh:  after data/events.json changed on main, once a day, or by hand:
+#             rebuilds form pull requests that no longer merge, closes those whose event is over
+#
+# Needs, once: Settings → Actions → General → Workflow permissions:
+#   "Read and write permissions" and "Allow GitHub Actions to create and approve pull requests"
+#   (already set for the daily update).
+#
+# The entry is read from the event file by node, never put into a shell command.
+name: Event form
+
+on:
+  repository_dispatch:
+    types: [event-form]
+  push:
+    branches: [main]
+    paths: ['data/events.json']
+  schedule:
+    - cron: '43 3 * * *' # before the daily update
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  open:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Open a pull request for the entry
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/submissions/open-pr.mjs
+
+  refresh:
+    if: github.event_name != 'repository_dispatch'
+    # one refresh at a time (entries are not grouped: a waiting entry must never be cancelled)
+    concurrency:
+      group: event-form-refresh
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Keep the form pull requests up to date
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/submissions/refresh.mjs
