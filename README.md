@@ -37,7 +37,7 @@ Every morning at about 5:17 (German time), [`.github/workflows/daily-update.yml`
 
 1. **Removes past events** with `tools/cleanup-past-events.mjs`. This needs no AI.
 2. **Lets Claude check or research**, following the rules in `CLAUDE.md`:
-   - **Daily check** ([`tools/update/check.md`](tools/update/check.md)): re-reads the source pages of the next 7 days and fixes times, prices, line-ups and cancellations.
+   - **Daily check** ([`tools/update/check.md`](tools/update/check.md)): re-reads the source pages of the next 14 days and fixes times, prices, ticket links, line-ups and cancellations.
    - **Research, every third day** ([`tools/update/research.md`](tools/update/research.md)): goes through every club, the crews with their own channels, RA and Xceed, and searches for one-off events (outdoor raves, pop-ups). Adds new nights up to about 10 weeks ahead and grows the list of clubs, crews (with their Instagram) and one-off locations in `data/sources.json`.
 3. **Checks the file** with `tools/check-events.mjs`.
 4. **Opens one pull request**, "Event update ‹date›", listing what is new, changed and removed, plus Claude's notes.
