@@ -4,12 +4,24 @@
 // and Claude runs it before finishing (see CLAUDE.md).
 import { readFileSync } from 'node:fs';
 
-// Genres the site already knows. Other genres are fine too (for example "dubstep"):
-// they get their own filter automatically. This check only lists them, so a typo
-// like "tecno" is easy to spot.
+// Genres with a built-in name and colour. There is no fixed list: other genres are fine
+// (for example "dubstep") and get their own filter automatically. This check only lists
+// genres that are neither here nor in the "genres" section, so a typo like "tecno" is easy to spot.
 // Keep in sync with GENRE_INFO in assets/app.js.
 const KNOWN_GENRES = ['techno', 'house', 'dnb', 'hardtechno', 'trance', 'bass', 'other'];
 const GENRE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/; // like "deep-house"
+const MAX_GENRES = 4; // like MAX_GENRES in worker/bassgeht-submit.mjs
+// Other spellings of the same genre. There is no fixed list of genres (CLAUDE.md, "Genres"),
+// but one genre gets one id, so the filter doesn't show "Drum & Bass" twice.
+// Includes the spellings of GENRE_ALIASES in worker/bassgeht-submit.mjs.
+const GENRE_ALIASES = {
+  'drum-and-bass': 'dnb', 'drum-bass': 'dnb', 'drum-n-bass': 'dnb', 'drumnbass': 'dnb', 'drumandbass': 'dnb',
+  'd-b': 'dnb', 'dn-b': 'dnb', 'drum-n-b': 'dnb', 'd-n-b': 'dnb',
+  'hard-techno': 'hardtechno', 'psy-trance': 'psytrance', 'psy': 'psytrance', 'hard-core': 'hardcore',
+  'hard-house': 'hardhouse', 'techhouse': 'tech-house', 'deephouse': 'deep-house', 'ukgarage': 'uk-garage',
+  'afrohouse': 'afro-house', 'melodictechno': 'melodic-techno', 'break-beat': 'breakbeat', 'dub-step': 'dubstep',
+  'sonstiges': 'other', 'andere': 'other'
+};
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const file = new URL('../data/events.json', import.meta.url);
@@ -33,6 +45,7 @@ if (data.genres !== undefined && (typeof data.genres !== 'object' || Array.isArr
 }
 Object.entries((data.genres && typeof data.genres === 'object') ? data.genres : {}).forEach(([g, info]) => {
   if (!GENRE_ID.test(g)) problems.push(`genres: "${g}" must be lowercase letters, numbers and -`);
+  if (GENRE_ALIASES[g]) problems.push(`genres: "${g}" is another spelling of "${GENRE_ALIASES[g]}"`);
   if (info && info.color && !/^#[0-9a-fA-F]{6}$/.test(info.color)) problems.push(`genres: colour of "${g}" must look like #ffd23f`);
 });
 if (!Array.isArray(data.events)) problems.push('"events" must be a list');
@@ -51,9 +64,13 @@ if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look
   if (e.end && !DATE_TIME.test(e.end)) problems.push(`${where}: "end" must look like 2027-01-01T06:00`);
   if (e.start && e.end && e.end <= e.start) problems.push(`${where}: "end" is before "start"`);
   if (e.genres && (!Array.isArray(e.genres) || !e.genres.length)) problems.push(`${where}: "genres" must be a list with at least one genre`);
+  if (Array.isArray(e.genres) && e.genres.length > MAX_GENRES) problems.push(`${where}: at most ${MAX_GENRES} genres, the main one first`);
+  if (Array.isArray(e.genres) && new Set(e.genres).size !== e.genres.length) problems.push(`${where}: a genre is listed twice`);
   (Array.isArray(e.genres) ? e.genres : []).forEach((g) => {
     if (typeof g !== 'string' || !GENRE_ID.test(g)) {
       problems.push(`${where}: genre "${g}" must be lowercase letters, numbers and - (like "deep-house")`);
+    } else if (GENRE_ALIASES[g]) {
+      problems.push(`${where}: genre "${g}" is another spelling of "${GENRE_ALIASES[g]}", use "${GENRE_ALIASES[g]}"`);
     } else if (!KNOWN_GENRES.includes(g) && !(data.genres && data.genres[g])) {
       newGenres.add(g);
     }

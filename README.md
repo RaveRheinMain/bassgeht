@@ -84,7 +84,7 @@ Open `data/events.json` on GitHub, click the pencil icon and copy an existing ev
 | `id` | Unique, lowercase `a-z`, `0-9` and `-`, date first. |
 | `start`, `end` | German local time as `YYYY-MM-DDTHH:MM`. `end` is optional. Without a known start time, write only the date (`2027-01-22`); the site then shows "Uhrzeit unbekannt". |
 | `city`, `venue`, `address` | `address` (street) is optional and used for the map link. |
-| `genres` | One or more genre ids. The first one sets the flyer colour. See [New genres](#new-genres). |
+| `genres` | One to four genre ids. The first one sets the flyer colour. They come from the night's own page; if it names no music, from the line-up artists' own profiles (SoundCloud, RA artist page, Instagram, website). There is no fixed list: see [New genres](#new-genres). |
 | `genresFromForm` | Set to `true` by the form workflow when a visitor chose the genres. The daily check changes those genres only when the source clearly contradicts them. |
 | `lineup` | A list of artists, may be empty. |
 | `price`, `priceNote` | `price` is a number in euros, `0` for free, or `null` if unknown. Only exact prices from the source count: "ab 10 €", ranges, open ticket phases and sold-out nights are `null`. `priceNote` is shown instead, written like `8 € / ab 0 Uhr 10 €`, `VVK 10 € / AK 12 €` or `frei bis 0 Uhr`. There is no sold-out label. |
@@ -100,6 +100,8 @@ Keep the events sorted by `start`. When you save, run `node tools/check-events.m
 ### New genres
 
 The genre filter is built from the events: a genre gets its own button as soon as one upcoming event uses it, and disappears when none does. So for a Dubstep night, simply write `"genres": ["dubstep"]`.
+
+Use one id per genre: `node tools/check-events.mjs` refuses other spellings of genres in use (`drum-and-bass` instead of `dnb`, `hard-techno` instead of `hardtechno` and so on, see `GENRE_ALIASES` there).
 
 A new genre gets a name made from its id (`deep-house` becomes "Deep House") and a free colour. To choose them yourself, add it to the `genres` section at the top of `events.json`:
 

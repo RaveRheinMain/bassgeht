@@ -20,6 +20,7 @@ For every club with an own page (`status` `ok`, `not-read` or `not-checked`):
 
 - Open its programme or events page once. Note every night up to 10 weeks ahead that meets the rules in CLAUDE.md. Open a night's own page only when you need details the programme does not show (time, price, line-up).
 - Add nights that are not on the site yet. For nights already there, update what changed and set `lastChecked`.
+- For every night you add, set the genres as described under "Genres" in CLAUDE.md: the source's own words first, otherwise the line-up artists' own profiles.
 - For every night you add or touch, set the price strictly by rule 6 in CLAUDE.md (exact amount from the own page, else `null`) and add `ticketUrl` when the own page links a ticket shop.
 - Update the club's `lastChecked` (today), `status`, and `notes` if you learned something useful for the next run.
 

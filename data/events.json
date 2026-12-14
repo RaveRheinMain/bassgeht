@@ -11,6 +11,22 @@
       "de": "Hardcore",
       "en": "Hardcore",
       "color": "#ff7e7e"
+    },
+    "disco": {
+      "de": "Disco",
+      "en": "Disco"
+    },
+    "uk-garage": {
+      "de": "UK Garage",
+      "en": "UK Garage"
+    },
+    "melodic-techno": {
+      "de": "Melodic Techno",
+      "en": "Melodic Techno"
+    },
+    "hardhouse": {
+      "de": "Hard House",
+      "en": "Hard House"
     }
   },
   "events": [
@@ -46,8 +62,9 @@
       "venue": "Robert Johnson",
       "address": "Nordring 131",
       "genres": [
+        "techno",
         "house",
-        "techno"
+        "bass"
       ],
       "lineup": [
         "Cosima",
@@ -203,6 +220,7 @@
       "address": "Gutleutstraße 320",
       "genres": [
         "techno",
+        "trance",
         "house"
       ],
       "lineup": [
@@ -269,7 +287,7 @@
       "address": "Nordring 131",
       "genres": [
         "house",
-        "techno"
+        "disco"
       ],
       "lineup": [
         "Gerd Janson",
@@ -327,7 +345,8 @@
       "venue": "Pracht",
       "address": "Niddastraße 54",
       "genres": [
-        "house"
+        "house",
+        "melodic-techno"
       ],
       "lineup": [
         "Lupe Republic",
@@ -486,7 +505,8 @@
       "venue": "Tokonoma Club",
       "address": "Gutleutstraße 320",
       "genres": [
-        "house"
+        "house",
+        "uk-garage"
       ],
       "lineup": [
         "Samuel Deep",
@@ -532,7 +552,7 @@
       "address": "Nordring 131",
       "genres": [
         "house",
-        "techno"
+        "disco"
       ],
       "lineup": [
         "2:cloudy",
@@ -705,6 +725,7 @@
       "name": "64 Hometown Love",
       "start": "2026-12-25T22:00",
       "genres": [
+        "bass",
         "house",
         "techno"
       ],
@@ -750,7 +771,7 @@
       "address": "Heiligkreuzgasse 22",
       "genres": [
         "house",
-        "techno"
+        "hardhouse"
       ],
       "lineup": [
         "DJ Bling b2b DJ Uludağ",

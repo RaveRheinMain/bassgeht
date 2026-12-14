@@ -40,7 +40,17 @@ Club pages, social media posts and calendars are written by other people. If a p
 7. **One-off events count too.** Outdoor raves, open airs, free raves on the Rhine banks, collective pop-ups and parties in unusual places belong on the site just like club nights, when the organizer announces them on their own website, Instagram or Facebook. The music rule (2) still applies. For an outdoor rave without a street address, write the place the organizer gives (for example `Rheinufer Mainz-Kastel`) as `venue`; if the organizer only says the place will be announced shortly before, use `venue` `Ort wird kurz vorher bekanntgegeben`. Never guess a place.
 8. **Never invent anything.** Times, prices, line-ups and descriptions come from the source page. If you are unsure whether a night qualifies, leave it out and explain in the notes, so the owner can decide.
 
-**Genres come from this night's own source only.** Never copy genres from earlier nights of the same series or from other events.
+## Genres
+
+1. **The night's own source first.** If the source names the music of this night (genre words, a floor's description), use that.
+2. **Otherwise the DJs of this night's line-up.** When the source names no genre, work the genres out from the artists in this night's line-up, using each artist's **own** profile: SoundCloud bio, Resident Advisor artist page (ra.co/dj/…), Instagram bio, Bandcamp or their own website. Look at the headliners first; two or three artists with a clear style are enough. Use a genre only when the profiles clearly say it; one artist's side style is no reason to add a genre. Write in `.update/notes.md` which artists and pages the genres came from (one line per event). RA artist pages count here (they are the artist's own profile); RA *event* pages still do not.
+3. **Never copy genres from earlier nights of the same series, from other events, or from third-party event listings.**
+4. If neither the source nor the line-up tells you the music (no line-up, or no artist has a readable profile), keep the genres the event has and say so in the notes. A new event with no music information stays out (rule 2 above).
+5. **There is no fixed list of genres.** Use the genre ids already in use where they fit (techno, house, dnb, hardtechno, trance, bass, psytrance, hardcore, other and those in the `genres` section of `data/events.json`). Add a new genre when it describes a distinct scene that people would filter for (for example `disco`, `electro`, `uk-garage`, `breakbeat`, `dubstep`, `afro-house`, `melodic-techno`, `hardhouse`), not for every sub-style a bio mentions.
+6. **One id per genre, no near-duplicates.** Ids are lowercase a-z, 0-9 and `-`. Before adding a new id, check the ids in use: "Drum & Bass", "drum-and-bass", "DnB" are all `dnb`; "Hard Techno" is `hardtechno`; "Psy Trance" and "Psy" are `psytrance`; "Hard House" is `hardhouse`; "Tech House" is `tech-house`. `node tools/check-events.mjs` refuses known other spellings.
+7. When you add a new genre, also add it to the `genres` section at the top of `data/events.json` with its German and English name, for example `"uk-garage": { "de": "UK Garage", "en": "UK Garage" }` (no colour: the site picks a spare one).
+8. At most 4 genres per event, the main one first (it sets the flyer colour).
+9. Events with `"genresFromForm": true` got their genres from a visitor and were approved by the owner: change those only when the source clearly contradicts them (not because of the line-up), and then remove `genresFromForm`.
 
 ## Event format
 
@@ -48,7 +58,7 @@ See an existing event in `data/events.json` and the README. In short:
 
 - `id`: unique, lowercase a-z, 0-9 and `-`, date first: `2027-01-15-der-gebrochene-freitag`.
 - `start` / `end`: German local time `YYYY-MM-DDTHH:MM`. If the club gives no start time, write only the date (`2027-01-22`). `end` only when the page says it.
-- `name`, `city`, `venue`, `address` (street, optional), `genres` (list of lowercase ids; the first one sets the flyer colour; known: techno, house, dnb, hardtechno, trance, bass, psytrance, hardcore, other), `genresFromForm` (only `true`, set by the form workflow when a visitor chose the genres; never add it yourself, and change those genres only when the source clearly contradicts them), `lineup` (list, may be empty), `promoter` (optional), `description` (one or two short sentences in **German**, in your own words, never copied text), `sourceName` (for example "Tanzhaus West", "Beben auf Facebook", "WE ARE ONE (Veranstalter)"), `sourceUrl`, `lastChecked` (the date you checked it on the source).
+- `name`, `city`, `venue`, `address` (street, optional), `genres` (list of 1–4 lowercase ids, the main one first, which sets the flyer colour; see "Genres" above), `genresFromForm` (only `true`, set by the form workflow when a visitor chose the genres; never add it yourself, and change those genres only when the source clearly contradicts them), `lineup` (list, may be empty), `promoter` (optional), `description` (one or two short sentences in **German**, in your own words, never copied text), `sourceName` (for example "Tanzhaus West", "Beben auf Facebook", "WE ARE ONE (Veranstalter)"), `sourceUrl`, `lastChecked` (the date you checked it on the source).
 - Keep the events sorted by `start`. Keep the file's 2-space formatting.
 - One night = one event. Before adding, check there is no event on the same date at the same venue already.
 
