@@ -58,6 +58,7 @@
       groupWhat: 'Was', groupWhen: 'Wann', groupWhere: 'Wo', groupSound: 'Sound', groupInfo: 'Infos', groupSource: 'Quelle', groupNote: 'Noch was?',
       name: 'Name des Events',
       date: 'Datum', startTime: 'Beginn', endTime: 'Ende',
+      datePlaceholder: 'TT.MM.JJJJ', timePlaceholder: 'HH:MM', pickDate: 'Kalender öffnen',
       timeHint: 'Uhrzeit leer lassen, wenn sie noch nicht feststeht.',
       city: 'Stadt',
       venue: 'Club / Location',
@@ -101,6 +102,9 @@
         'required-city': 'Bitte eine Stadt wählen.',
         'required-genres': 'Bitte mindestens ein Genre wählen.',
         invalid: 'Das sieht nicht richtig aus.',
+        'invalid-date': 'Bitte als TT.MM.JJJJ eingeben, z. B. 16.01.2027.',
+        'invalid-startTime': 'Bitte als HH:MM eingeben, z. B. 23:00.',
+        'invalid-endTime': 'Bitte als HH:MM eingeben, z. B. 06:00.',
         'invalid-city': 'Bitte eine der Städte wählen.',
         past: 'Das Datum liegt in der Vergangenheit.',
         'too-far': 'Bitte nur Events in den nächsten 12 Monaten.',
@@ -132,6 +136,7 @@
       groupWhat: 'What', groupWhen: 'When', groupWhere: 'Where', groupSound: 'Sound', groupInfo: 'Info', groupSource: 'Source', groupNote: 'Anything else?',
       name: 'Event name',
       date: 'Date', startTime: 'Start', endTime: 'End',
+      datePlaceholder: 'DD.MM.YYYY', timePlaceholder: 'HH:MM', pickDate: 'Open calendar',
       timeHint: 'Leave the time empty if it is not known yet.',
       city: 'City',
       venue: 'Club / location',
@@ -175,6 +180,9 @@
         'required-city': 'Please pick a city.',
         'required-genres': 'Please pick at least one genre.',
         invalid: 'That does not look right.',
+        'invalid-date': 'Please write it as DD.MM.YYYY, e.g. 16.01.2027.',
+        'invalid-startTime': 'Please write it as HH:MM, e.g. 23:00.',
+        'invalid-endTime': 'Please write it as HH:MM, e.g. 06:00.',
         'invalid-city': 'Please pick one of the cities.',
         past: 'That date is in the past.',
         'too-far': 'Only events in the next 12 months, please.',
@@ -231,6 +239,46 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+
+  // Dates and times always show German style, DD.MM.YYYY and 24-hour HH:MM, whatever
+  // language the browser has. Inside the form (and to the Worker) they stay
+  // YYYY-MM-DD and HH:MM, as before. Text that can't be read is kept as typed,
+  // so the check marks it.
+  function showDay(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? m[3] + '.' + m[2] + '.' + m[1] : (iso || '');
+  }
+  // "16.01.2027", "16.1.27", "16/01/2027", "16012027", "16.1." (next 16 January), "2027-01-16"
+  function readDay(text) {
+    var s = String(text || '').trim();
+    if (!s) return '';
+    var d, mo, y;
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; } else {
+      m = /^(\d{1,2})[.\/,\- ]\s*(\d{1,2})(?:[.\/,\- ]\s*(\d{2}|\d{4})?)?\.?$/.exec(s) ||
+        /^(\d{2})(\d{2})(\d{2}|\d{4})?$/.exec(s);
+      if (!m) return s;
+      d = +m[1]; mo = +m[2];
+      var today = new Date();
+      today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (m[3]) y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+      else y = new Date(today.getFullYear(), mo - 1, d) < today ? today.getFullYear() + 1 : today.getFullYear();
+    }
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return s;
+    return isoDate(dt);
+  }
+  // "23:00", "23.00", "23", "2300", "9:30", "23 Uhr"; 24:00 is midnight
+  function readTime(text) {
+    var s = String(text || '').trim().replace(/\s*(uhr|h)$/i, '');
+    if (!s) return '';
+    var m = /^(\d{1,2})(?:[:.,h ]?(\d{2}))?$/.exec(s);
+    if (!m) return s;
+    var h = +m[1], min = m[2] ? +m[2] : 0;
+    if (h === 24 && min === 0) h = 0;
+    if (h > 23 || min > 59) return s;
+    return pad(h) + ':' + pad(min);
+  }
 
   function priceText(e) {
     if (e.priceNote) return e.priceNote;
@@ -295,11 +343,30 @@
   function textInput(key, type, opts) {
     opts = opts || {};
     var v = current.values[key] || '';
+    if (opts.show) v = opts.show(v);
     return '<input type="' + type + '" id="f-' + key + '" name="' + key + '" value="' + esc(v) + '"' +
       (LIMITS[key] ? ' maxlength="' + LIMITS[key] + '"' : '') +
       (opts.required ? ' required' : '') +
       (opts.attrs || '') +
       describedBy(key, Boolean(opts.hint)) + '>';
+  }
+
+  function timeAttrs() {
+    return ' inputmode="numeric" autocomplete="off" maxlength="9" placeholder="' + esc(t('timePlaceholder')) + '"';
+  }
+
+  // a text field for DD.MM.YYYY, and next to it a calendar button: the browser's own
+  // date field, invisible on top of the icon, so tapping it opens the usual picker
+  function dateInput(minDate, maxDate) {
+    var iso = /^\d{4}-\d{2}-\d{2}$/.test(current.values.date || '') ? current.values.date : '';
+    return '<div class="date-input">' +
+      textInput('date', 'text', { required: true, show: showDay,
+        attrs: ' inputmode="numeric" autocomplete="off" maxlength="12" placeholder="' + esc(t('datePlaceholder')) + '"' }) +
+      '<span class="date-pick" title="' + esc(t('pickDate')) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3 9h18M4 5h16v16H4z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' +
+        '<input type="date" class="date-native" tabindex="-1" aria-hidden="true" value="' + iso + '" min="' + minDate + '" max="' + maxDate + '">' +
+      '</span>' +
+    '</div>';
   }
 
   function textArea(key, rows, opts) {
@@ -395,9 +462,9 @@
       ) +
       group('groupWhen', '02',
         '<div class="form-row form-row-when">' +
-          field('date', textInput('date', 'date', { required: true, attrs: ' min="' + minDate + '" max="' + maxDate + '"' }), { required: true, cls: 'f-date' }) +
-          field('startTime', textInput('startTime', 'time', { attrs: ' step="300"' }), { cls: 'f-time' }) +
-          field('endTime', textInput('endTime', 'time', { attrs: ' step="300"' }), { cls: 'f-time' }) +
+          field('date', dateInput(minDate, maxDate), { required: true, cls: 'f-date' }) +
+          field('startTime', textInput('startTime', 'text', { show: String, attrs: timeAttrs() }), { cls: 'f-time' }) +
+          field('endTime', textInput('endTime', 'text', { show: String, attrs: timeAttrs() }), { cls: 'f-time' }) +
         '</div>' +
         '<p class="form-hint">' + esc(t('timeHint')) + '</p>'
       ) +
@@ -455,6 +522,10 @@
       } else if (k === 'city') {
         var c = form.querySelector('input[name="city"]:checked');
         v.city = c ? c.value : '';
+      } else if (k === 'date' && form.elements.date) {
+        v.date = readDay(form.elements.date.value);
+      } else if ((k === 'startTime' || k === 'endTime') && form.elements[k]) {
+        v[k] = readTime(form.elements[k].value);
       } else if (form.elements[k]) {
         v[k] = form.elements[k].value;
       }
@@ -727,7 +798,22 @@
     dlg.addEventListener('change', function (ev) {
       if (!current) return;
       var name = ev.target.name;
+      var form = $('event-form');
+      if (ev.target.classList.contains('date-native')) {
+        // picked in the calendar: show it as DD.MM.YYYY in the text field
+        if (!ev.target.value) return;
+        form.elements.date.value = showDay(ev.target.value);
+        clearError(form.elements.date);
+        readForm();
+        return;
+      }
       readForm();
+      if (name === 'date') {
+        ev.target.value = showDay(current.values.date);
+        var native = form.querySelector('.date-native');
+        if (native) native.value = /^\d{4}-\d{2}-\d{2}$/.test(current.values.date) ? current.values.date : '';
+      }
+      if (name === 'startTime' || name === 'endTime') ev.target.value = current.values[name];
       if (name === 'remove') {
         var box = dlg.querySelector('.form-fields');
         if (box) box.hidden = current.values.remove;
@@ -741,16 +827,12 @@
     dlg.addEventListener('input', function (ev) {
       if (!current) return;
       if (ev.target.name === 'venue') fillAddress();
-      // a field that was marked as wrong: take the mark away once it is edited
-      var key = ev.target.name;
-      if (current.errors[key]) {
-        delete current.errors[key];
-        var err = $('e-' + key);
-        if (err) err.remove();
-        ev.target.removeAttribute('aria-invalid');
-        var group = ev.target.closest('[aria-invalid]');
-        if (group) group.removeAttribute('aria-invalid');
-      }
+      addSeparator(ev);
+      clearError(ev.target);
+    });
+    dlg.addEventListener('click', function (ev) {
+      var native = ev.target.closest && ev.target.closest('.date-native');
+      if (native) { try { if (native.showPicker) native.showPicker(); } catch (err) { /* the browser opens its own picker */ } }
     });
 
     // bassgeht.de/#event-melden opens the form directly (a link to share with clubs and crews)
@@ -761,6 +843,30 @@
   }
 
   // a known venue: fill in its address (only if the address is still empty)
+  // a field that was marked as wrong: take the mark away once it is edited
+  function clearError(el) {
+    var key = el.name;
+    if (!key || !current.errors[key]) return;
+    delete current.errors[key];
+    var err = $('e-' + key);
+    if (err) err.remove();
+    el.removeAttribute('aria-invalid');
+    var group = el.closest('[aria-invalid]');
+    if (group) group.removeAttribute('aria-invalid');
+  }
+
+  // phone number pads have no "." or ":": add them while typing (16 → 16. → 16.01.)
+  function addSeparator(ev) {
+    var el = ev.target, name = el.name;
+    if (name !== 'date' && name !== 'startTime' && name !== 'endTime') return;
+    if (!/^insert/.test(ev.inputType || '') || el.selectionStart !== el.value.length) return;
+    var v = el.value;
+    // "16." + "." typed by hand: keep one
+    if (/[.:\/,\- ]{2}$/.test(v)) { el.value = v.slice(0, -1); return; }
+    if (name === 'date' && (/^\d{2}$/.test(v) || /^\d{1,2}\.\d{2}$/.test(v))) el.value = v + '.';
+    else if (name !== 'date' && /^\d{2}$/.test(v) && +v <= 24) el.value = v + ':';
+  }
+
   function fillAddress() {
     var form = $('event-form');
     if (!form || !current) return;

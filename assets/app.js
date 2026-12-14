@@ -512,8 +512,9 @@
     return cities.slice(0, -1).join(', ') + ' & ' + cities[cities.length - 1];
   }
 
+  // DD.MM.YYYY, like every date on the page
   function formatDate(d) {
-    return new Intl.DateTimeFormat(t('locale'), { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    return dm(d) + d.getFullYear();
   }
 
   // a filter button; n is the number of events it would show (left out for "Wann")
