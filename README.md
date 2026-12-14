@@ -27,7 +27,7 @@ Every event comes from the club or the organizer themselves, and links back to t
 - **Electronic music only:** techno, house, drum & bass, trance, psytrance, hardtechno, bass, hardcore and similar. No charts, 80s/90s, Ü30, schlager or concerts, and no fetish or play parties.
 - **Nothing is invented.** Times, prices and line-ups come from the source page. An unknown price or start time is shown as unknown.
 
-The full rules are in [`CLAUDE.md`](CLAUDE.md). The clubs, crews and calendars that are checked, with notes on how to read each one, are in [`data/sources.json`](data/sources.json).
+The full rules are in [`CLAUDE.md`](CLAUDE.md). The clubs, crews and calendars that are checked, with notes on how to read each one, are in [`data/sources.json`](data/sources.json). Its `artists` list remembers the genres of line-up artists that were looked up on their own profiles, so the runs don't look them up again for 6 months.
 
 ## How the data stays up to date
 
@@ -37,7 +37,7 @@ Every morning at about 5:17 (German time), [`.github/workflows/daily-update.yml`
 
 1. **Removes past events** with `tools/cleanup-past-events.mjs`. This needs no AI.
 2. **Lets Claude check or research**, following the rules in `CLAUDE.md`:
-   - **Daily check** ([`tools/update/check.md`](tools/update/check.md)): re-reads the source pages of the next 14 days and rechecks every shown detail of those events (name, times, place, genres, line-up, organizer, price, links, description) and cancellations.
+   - **Daily check** ([`tools/update/check.md`](tools/update/check.md)): re-reads the source pages of the next 14 days (the next 7 days every day, days 8 to 14 every second day) and rechecks every shown detail of those events (name, times, place, genres, line-up, organizer, price, links, description) and cancellations.
    - **Research, every third day** ([`tools/update/research.md`](tools/update/research.md)): goes through every club, the crews with their own channels, RA and Xceed, and searches for one-off events (outdoor raves, pop-ups). Adds new nights up to about 10 weeks ahead and grows the list of clubs, crews (with their Instagram) and one-off locations in `data/sources.json`.
 3. **Checks the file** with `tools/check-events.mjs`.
 4. **Opens one pull request**, "Event update ‹date›", listing what is new, changed and removed, plus Claude's notes.
@@ -164,7 +164,7 @@ Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-s
 │   └── fonts/                Anton, Rubik Mono One and Space Mono, with their licenses
 ├── data/
 │   ├── events.json           All events (the only file that changes day to day)
-│   └── sources.json          Clubs, crews, calendars, one-off locations and search terms
+│   └── sources.json          Clubs, crews, calendars, one-off locations, search terms and looked-up artists
 ├── tools/
 │   ├── check-events.mjs      Checks events.json for mistakes
 │   ├── cleanup-past-events.mjs  Removes events that are over

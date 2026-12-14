@@ -4,14 +4,14 @@ Goal: find **new** raves and club nights from today until about **10 weeks ahead
 
 ## 1. Know what is there
 
-- Read `data/sources.json`: `searches`, `calendars`, `clubs`, `crews` and `locations`. Each source has a `url`, `howToRead`, `notes`, `status` and `lastChecked`; crews can also have `instagram`, `facebook`, `website` and `visit`. The `notes` contain what earlier runs learned. Follow them.
+- Read `data/sources.json`: `searches`, `calendars`, `clubs`, `crews` and `locations` (and use `artists` when you set genres). Each source has a `url`, `howToRead`, `notes`, `status` and `lastChecked`; crews can also have `instagram`, `facebook`, `website` and `visit`. The `notes` contain what earlier runs learned. Follow them.
 - Do not read the sites in `retiredCalendars`.
 - Run `node tools/update/upcoming.mjs 70` to see which events are already on the site. You do not need to read all of `data/events.json`.
 
 How to read pages, for every step below:
 
 - Use `WebFetch` first; for `howToRead: browser` pages (or when `WebFetch` returns no programme) use the Playwright browser tools and read the page text. Close tabs when done.
-- Instagram profile pages need a login, but single posts (`instagram.com/<name>/p/…`) usually open in the Playwright browser without one: close the sign-up pop-up and read the caption. Find post links with `WebSearch` (the account name plus "rave", "open air" or the month). Facebook pages are often readable in the browser.
+- **Instagram:** single posts and reels (`instagram.com/<name>/p/…`, `…/reel/…`) usually open in the Playwright browser without a login: close the sign-up pop-up and read the caption. To find the posts, open the account's profile page first. If it shows the feed (often behind a login pop-up), do **not** click a post there (that opens it in a pop-up that asks for a login). Instead take the post links from the page snapshot (the `href` of each grid tile, `/p/…` or `/reel/…`) and open each one by its own address, like "open in new tab": then the full post loads without a login. Read only the newest posts, up to about 12. If the profile page sends you to the login page instead, find post links with `WebSearch` (the account name plus "rave", "open air" or the month). Never sign in or create an account. Facebook pages and events are often readable in the browser (`WebFetch` is blocked there): close the login pop-up, then click **"See more"** under the text and read all of it, since line-up, music and prices are often only in the hidden part.
 - Skip sources with `status` `no-own-link` or `nothing-found` unless their `lastChecked` is more than 30 days ago.
 
 ## 2. Clubs
@@ -20,7 +20,7 @@ For every club with an own page (`status` `ok`, `not-read` or `not-checked`):
 
 - Open its programme or events page once. Note every night up to 10 weeks ahead that meets the rules in CLAUDE.md. Open a night's own page only when you need details the programme does not show (time, price, line-up).
 - Add nights that are not on the site yet. For nights already there, update what changed and set `lastChecked`.
-- For every night you add, set the genres as described under "Genres" in CLAUDE.md: the source's own words first, otherwise the line-up artists' own profiles.
+- For every night you add, set the genres as described under "Genres" in CLAUDE.md: the source's own words first, otherwise the line-up artists (the `artists` list, then their own profiles). A night whose page names no music but whose line-up clearly plays electronic music belongs on the site (rule 2).
 - For every night you add or touch, set the price strictly by rule 6 in CLAUDE.md (exact amount from the own page, else `null`) and add `ticketUrl` when the own page links a ticket shop.
 - Update the club's `lastChecked` (today), `status`, and `notes` if you learned something useful for the next run.
 

@@ -1042,6 +1042,198 @@
     }
   ],
   "locations": [],
+  "artistsRule": "Artists of line-ups whose genres were looked up on their own profiles (SoundCloud, RA artist page, Instagram, Bandcamp, own website). Runs read this list first and look an artist up again only when the entry is older than 180 days. genres: [] means the profile was read but names no genre. Keep the list sorted by name.",
+  "artists": [
+    {
+      "name": "Acid Pauli",
+      "genres": [
+        "techno",
+        "house"
+      ],
+      "profile": "https://ra.co/dj/acidpauli/biography",
+      "notes": "Techno, house, psychedelic electronic music.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "André Galluzzi",
+      "genres": [],
+      "profile": "https://www.beatport.com/artist/andre-galluzzi/56360",
+      "notes": "No genre on the profile.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Beste Hira",
+      "genres": [
+        "techno"
+      ],
+      "profile": "https://dekmantelfestival.com/artists/beste-hira",
+      "notes": "Hypnotic, fast, dark techno.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Bliss Inc.",
+      "genres": [
+        "trance"
+      ],
+      "profile": "https://www.mixgraph.io/artists/bliss-inc",
+      "notes": "Raw, deep, hypnotic trance.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Cinthie",
+      "genres": [
+        "house"
+      ],
+      "profile": "https://ra.co/dj/cinthie",
+      "notes": "90s-style deep house.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "DeGuzman",
+      "genres": [],
+      "profile": "https://ra.co/dj/deguzman",
+      "notes": "No genre on RA; Facebook page is called \"DeGuzmanTechno\".",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Dr Dubplate",
+      "genres": [
+        "bass",
+        "house"
+      ],
+      "profile": "https://ra.co/dj/drdubplate/biography",
+      "notes": "Bass, house, rave-driven club music.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Frank Frank",
+      "genres": [
+        "house",
+        "uk-garage",
+        "breakbeat"
+      ],
+      "profile": "https://ra.co/dj/frankfrank",
+      "notes": "House, garage, breakbeat, leftfield.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Gerd Janson",
+      "genres": [
+        "house",
+        "disco"
+      ],
+      "profile": "https://ra.co/dj/gerdjanson/biography",
+      "notes": "RA bio: house and disco.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Johannes Albert",
+      "genres": [],
+      "profile": "",
+      "notes": "Profile could not be read.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Lupe Republic",
+      "genres": [
+        "house",
+        "melodic-techno"
+      ],
+      "profile": "https://www.amsterdam-dance-event.nl/en/artists-speakers/lupe-republic/2720321/",
+      "notes": "Club sets: melodic techno, indie dance, afro house.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Malugi",
+      "genres": [
+        "uk-garage",
+        "trance"
+      ],
+      "profile": "https://ra.co/dj/malugi",
+      "notes": "Dance producer; tracks tagged UK garage, trance, techno, hard dance.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Olsvanger",
+      "genres": [],
+      "profile": "https://ra.co/dj/olsvanger",
+      "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "QT-XTC",
+      "genres": [
+        "bass"
+      ],
+      "profile": "https://ra.co/dj/qt-xtc",
+      "notes": "Frankfurt. Fast, bass-heavy club sets.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Quelza",
+      "genres": [
+        "techno"
+      ],
+      "profile": "https://ra.co/dj/quelza",
+      "notes": "Techno, some drum & bass crossover.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Roman Flügel",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "profile": "https://ra.co/dj/romanflugel",
+      "notes": "House, techno, electro, ambient.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Samuel Deep",
+      "genres": [
+        "house",
+        "uk-garage"
+      ],
+      "profile": "https://ra.co/dj/samueldeep",
+      "notes": "\"Rolling house and garage\".",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Stella Zekri",
+      "genres": [
+        "house",
+        "disco"
+      ],
+      "profile": "https://ra.co/dj/stellazekri/biography",
+      "notes": "Groove house, disco, deep dubs, acid.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Thomas Hammann",
+      "genres": [
+        "house"
+      ],
+      "profile": "https://ra.co/dj/thomashammann",
+      "notes": "No bio; RA calls a mix \"high class house\".",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "UFO95",
+      "genres": [
+        "techno"
+      ],
+      "profile": "https://www.mixgraph.io/artists/ufo95",
+      "notes": "Deep, hypnotic techno.",
+      "lastChecked": "2026-12-14"
+    },
+    {
+      "name": "Wolfram",
+      "genres": [],
+      "profile": "https://ra.co/dj/wolfram",
+      "notes": "No genre on the RA page.",
+      "lastChecked": "2026-12-14"
+    }
+  ],
   "retiredCalendars": {
     "note": "Dropped on 12.12.2026 by David's decision: they mostly repeat RA, Xceed and the club pages. Do not read them in the runs and do not add them back.",
     "names": [
