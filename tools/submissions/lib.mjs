@@ -9,7 +9,7 @@ const { formToEvent, slug } = worker.rules;
 
 // ---------- Reading and writing data/events.json ----------
 
-export const clone = (x) => JSON.parse(JSON.stringify(x));
+const clone = (x) => JSON.parse(JSON.stringify(x));
 
 // Same format as the other scripts: 2 spaces, newline at the end
 export const stringify = (data) => JSON.stringify(data, null, 2) + '\n';
@@ -25,7 +25,7 @@ export function insertSorted(events, e) {
 // The order of the fields in an event, as in the README example
 const ORDER = ['id', 'name', 'start', 'end', 'city', 'venue', 'address', 'secretLocation', 'locationNote', 'genres', 'lineup',
   'price', 'priceNote', 'promoter', 'description', 'ticketUrl', 'sourceName', 'sourceUrl', 'lastChecked'];
-export function ordered(e) {
+function ordered(e) {
   const out = {};
   ORDER.forEach((k) => { if (e[k] !== undefined) out[k] = e[k]; });
   Object.keys(e).forEach((k) => { if (out[k] === undefined) out[k] = e[k]; });
@@ -125,7 +125,7 @@ const quote = (t) => String(t).split('\n').map((l) => '> ' + mdEsc(l)).join('\n'
 
 const DOW = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 // "2027-01-15T23:00" -> "Fr 15.01.2027, 23:00"
-export function fmtWhen(start, end) {
+function fmtWhen(start, end) {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?$/.exec(start || '');
   if (!m) return String(start || '–');
   const dow = DOW[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];

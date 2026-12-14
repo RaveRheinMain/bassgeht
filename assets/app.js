@@ -919,7 +919,8 @@
     },
     // "SA 26.12. · 23:00 – open end"
     dayText: function (e) { return t('days')[e._start.getDay()] + ' ' + dm(e._start) + ' · ' + timeText(e); },
-    legalHref: function (page) { return page + (state.lang === 'en' ? '?lang=en' : ''); }
+    legalHref: function (page) { return page + (state.lang === 'en' ? '?lang=en' : ''); },
+    openPicker: openPicker
   };
 
   // ---------- Start ----------

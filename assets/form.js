@@ -17,6 +17,9 @@
    only (closing the form keeps what was typed until the page is
    reloaded), nothing is stored in the browser.
 
+   Dates and times show as DD.MM.YYYY and 24-hour HH:MM in every
+   browser language, but are sent as YYYY-MM-DD and HH:MM.
+
    The fields are checked with the same rules as the Worker:
    this file loads worker/bassgeht-submit.mjs when the form opens.
    Needs assets/app.js (window.bassgeht). Plain JavaScript.
@@ -244,6 +247,7 @@
   // language the browser has. Inside the form (and to the Worker) they stay
   // YYYY-MM-DD and HH:MM, as before. Text that can't be read is kept as typed,
   // so the check marks it.
+  function isDay(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); }
   function showDay(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     return m ? m[3] + '.' + m[2] + '.' + m[1] : (iso || '');
@@ -288,7 +292,7 @@
   }
 
   function valuesOf(e) {
-    var noTime = /^\d{4}-\d{2}-\d{2}$/.test(e.start || '');
+    var noTime = isDay(e.start);
     return {
       name: e.name || '',
       date: (e.start || '').slice(0, 10),
@@ -358,7 +362,7 @@
   // a text field for DD.MM.YYYY, and next to it a calendar button: the browser's own
   // date field, invisible on top of the icon, so tapping it opens the usual picker
   function dateInput(minDate, maxDate) {
-    var iso = /^\d{4}-\d{2}-\d{2}$/.test(current.values.date || '') ? current.values.date : '';
+    var iso = isDay(current.values.date) ? current.values.date : '';
     return '<div class="date-input">' +
       textInput('date', 'text', { required: true, show: showDay,
         attrs: ' inputmode="numeric" autocomplete="off" maxlength="12" placeholder="' + esc(t('datePlaceholder')) + '"' }) +
@@ -789,7 +793,9 @@
       if (ev.target.closest('[data-another]')) {
         delete drafts.new;
         open({ kind: 'new' });
+        return;
       }
+      if (ev.target.classList.contains('date-native')) app.openPicker(ev.target);
     });
     dlg.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -811,7 +817,7 @@
       if (name === 'date') {
         ev.target.value = showDay(current.values.date);
         var native = form.querySelector('.date-native');
-        if (native) native.value = /^\d{4}-\d{2}-\d{2}$/.test(current.values.date) ? current.values.date : '';
+        if (native) native.value = isDay(current.values.date) ? current.values.date : '';
       }
       if (name === 'startTime' || name === 'endTime') ev.target.value = current.values[name];
       if (name === 'remove') {
@@ -829,10 +835,6 @@
       if (ev.target.name === 'venue') fillAddress();
       addSeparator(ev);
       clearError(ev.target);
-    });
-    dlg.addEventListener('click', function (ev) {
-      var native = ev.target.closest && ev.target.closest('.date-native');
-      if (native) { try { if (native.showPicker) native.showPicker(); } catch (err) { /* the browser opens its own picker */ } }
     });
 
     // bassgeht.de/#event-melden opens the form directly (a link to share with clubs and crews)

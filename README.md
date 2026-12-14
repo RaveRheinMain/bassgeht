@@ -129,14 +129,12 @@ visitor's browser ──► Cloudflare Worker ──► GitHub "repository_dispa
 <details>
 <summary><b>One-time setup (about 20 minutes)</b></summary>
 
-Until both values in `index.html` are filled in, the form buttons do not show and nothing changes on the site.
-
 1. **Turnstile:** free Cloudflare account → **Turnstile** → **Add widget**: region **Rest of World**, hostname `bassgeht.de`, widget mode **Managed**. Note the **site key** and the **secret key**.
 2. **GitHub token:** github.com → Settings → Developer settings → **Fine-grained tokens** → Generate new token. Resource owner: the owner of this repository. Repository access: **Only select repositories** → `rave-kalender`. Repository permissions: **Contents: Read and write** (nothing else). Expiration: up to one year; set a reminder to renew it.
 3. **Worker:** Cloudflare → **Workers & Pages** → **Create application** → **Create Worker**, name it `bassgeht-form` → **Deploy** → **Edit code**, replace everything with `worker/bassgeht-submit.mjs` → **Deploy**.
 4. **Worker settings:** Settings → **Variables and Secrets** → add `GITHUB_TOKEN` and `TURNSTILE_SECRET`, both as type **Secret**. Settings → **Observability** → turn **Workers Logs** off (they would keep visitors' IP addresses).
-5. **Check it:** open the Worker's address (`https://bassgeht-form.<your-name>.workers.dev`). It should say `"ready": true`.
-6. **Switch the form on:** in `index.html`, put the Worker's address into `bassgeht-form-endpoint` and the Turnstile site key into `bassgeht-turnstile-sitekey`.
+5. **Check it:** open https://bassgeht-form.bassgeht.workers.dev. It should say `"ready": true`.
+6. **Switch the form on:** `index.html` holds the Worker's address in `bassgeht-form-endpoint` and the Turnstile site key in `bassgeht-turnstile-sitekey` (both are set). If either is empty, the form buttons do not show.
 
 The workflow needs **Settings → Actions → General → Workflow permissions** set to "Read and write" with "Allow GitHub Actions to create and approve pull requests", which the daily update already needs.
 
@@ -167,7 +165,7 @@ Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-s
 │   ├── check-events.mjs      Checks events.json for mistakes
 │   ├── cleanup-past-events.mjs  Removes events that are over
 │   ├── lib/event-time.mjs    Shared time rules ("when is an event over?")
-│   ├── submissions/          The event form's side on GitHub: open-pr.mjs, refresh.mjs, lib.mjs, test.mjs
+│   ├── submissions/          The event form's side on GitHub: open-pr.mjs, refresh.mjs, lib.mjs, github.mjs, test.mjs
 │   └── update/               Instructions and helpers for the daily update
 │       ├── check.md          Task of the daily check
 │       ├── research.md       Task of the research run
