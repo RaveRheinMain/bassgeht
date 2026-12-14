@@ -123,10 +123,17 @@ const LINK_IN_TEXT = /(https?:\/\/|www\.)\S/i;
 
 // Price text from the form -> { price, priceNote } like in data/events.json.
 // "12", "12 €", "12,50 €" -> price only; "frei" -> 0;
+// not an exact price ("ausverkauft", "ab 10 €", "13–19 €") -> unknown (rule 6 in CLAUDE.md);
 // anything else ("VVK 10 € / AK 12 €") stays as priceNote, with price = the first amount in it.
+const NOT_EXACT_PRICE = [
+  /ausverkauft|sold\s*out|restkarten/i,
+  /\b(ab|from)\s*(€\s*)?\d+(?:[.,]\d+)?\s*(€|eur(?:o)?(?![a-z]))|\b(ab|from)\s*€/i,
+  /\d\s*(€\s*)?[–—-]\s*(€\s*)?\d+(?:[.,]\d+)?\s*(€|eur(?:o)?(?![a-z]))/i,
+];
 function parsePrice(text) {
   const s = cleanText(text, false);
   if (!s) return { price: null, priceNote: null };
+  if (NOT_EXACT_PRICE.some((re) => re.test(s))) return { price: null, priceNote: null };
   if (/^(frei|free|kostenlos|gratis|umsonst|eintritt frei|free entry|0|0 ?€|€ ?0)$/i.test(s)) return { price: 0, priceNote: null };
   const plain = /^(?:€\s*)?(\d{1,3})(?:[.,](\d{1,2}))?\s*(?:€|eur|euro)?$/i.exec(s);
   if (plain) return { price: Number(plain[1] + (plain[2] ? '.' + plain[2] : '')), priceNote: null };

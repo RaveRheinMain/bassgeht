@@ -78,8 +78,8 @@
         "Bürgerhouse (Noa & Luca)"
       ],
       "price": null,
-      "priceNote": "ausverkauft",
       "description": "House und Disco House in der Bar im zweiten Stock der Centralstation.",
+      "ticketUrl": "https://www.ztix.de/centralstation/events/in-der-bar-mit-buergerhouse-iOIriO",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/event/in-der-bar-mit-buergerhouse/",
       "lastChecked": "2026-12-14"
@@ -152,7 +152,7 @@
         "Unruh"
       ],
       "price": 18,
-      "priceNote": "ab 18 €",
+      "priceNote": "VVK 18 €",
       "promoter": "Eddytude",
       "description": "Techno, Trance und Bounce.",
       "ticketUrl": "https://eddytude.ticket.io/hKjec9DH/",
@@ -213,8 +213,7 @@
         "Tereza",
         "Phillip Kluge"
       ],
-      "price": 10,
-      "priceNote": "ab 10 €",
+      "price": null,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-45/253318",
       "lastChecked": "2026-12-14"
@@ -373,10 +372,9 @@
         "The Disco Boys",
         "DJ Sonix"
       ],
-      "priceNote": "ausverkauft",
       "description": "Disco-Klassiker und House.",
       "sourceName": "Centralstation",
-      "sourceUrl": "https://centralstation-darmstadt.de/",
+      "sourceUrl": "https://centralstation-darmstadt.de/event/the-disco-boys/",
       "lastChecked": "2026-12-14",
       "price": null
     },
@@ -438,10 +436,10 @@
         "Emil Bunker vs Marco Sexy",
         "Fratello vs Rizzy"
       ],
-      "price": 12,
+      "price": null,
       "promoter": "WE ARE ONE",
       "description": "4 Floors auf 3 Etagen.",
-      "ticketUrl": "https://weeztix.shop/bsq74zzd",
+      "ticketUrl": "https://weeztix.shop/urq3zmyg",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2026/k39-19-12/",
       "lastChecked": "2026-12-14"
@@ -594,11 +592,10 @@
         "PAU",
         "VEGO"
       ],
-      "price": 13,
-      "priceNote": "13–19 €",
+      "price": null,
       "promoter": "Kollektiv Fünfsinn",
       "description": "Traditioneller Weihnachts-Rave im Kesselhaus auf zwei Floors: Techno, Groove und Bouncy Trance.",
-      "ticketUrl": "https://schlachthofwiesbaden.ticket.io/mKc8l3w2/fnskzf/",
+      "ticketUrl": "https://schlachthofwiesbaden.ticket.io/mKc8l3w2/391uc2/",
       "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/k5-xmas-2026",
       "lastChecked": "2026-12-14"
@@ -738,8 +735,7 @@
         "MAKL",
         "Dawit Asfaha"
       ],
-      "price": 10,
-      "priceNote": "ab 10 €",
+      "price": null,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-winter-bloom-1/253317",
       "lastChecked": "2026-12-14"
@@ -800,6 +796,7 @@
         "techno"
       ],
       "description": "Dark Techno und Schranz in einer Nacht. Line-up wird noch bekannt gegeben, Startzeit steht noch nicht auf der Website.",
+      "ticketUrl": "https://vvk-tickets.de/ticketshop/meihtnachten-26",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/die-meiht-tradition-lebt-weiter/",
       "lineup": [],
@@ -842,7 +839,8 @@
       "sourceUrl": "https://www.facebook.com/events/1608029250652183/",
       "lineup": [],
       "lastChecked": "2026-12-14",
-      "price": null
+      "price": 0,
+      "priceNote": "frei bis 0 Uhr"
     },
     {
       "city": "Darmstadt",
@@ -862,31 +860,6 @@
         "Wolfram",
         "Thomas Hammann"
       ],
-      "lastChecked": "2026-12-14",
-      "price": null
-    },
-    {
-      "id": "2026-12-26-heat-x-sesh",
-      "name": "HEAT x SESH",
-      "start": "2026-12-26T23:00",
-      "end": "2026-12-27T06:00",
-      "city": "Frankfurt",
-      "venue": "ZOOM",
-      "address": "Carl-Benz-Straße 21",
-      "genres": [
-        "trance",
-        "techno"
-      ],
-      "lineup": [
-        "Clara Cuvé",
-        "MCR-T",
-        "6JEOU",
-        "KOTORRI"
-      ],
-      "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://watxheat069.ticket.io/",
-      "sourceName": "ZOOM",
-      "sourceUrl": "https://zoomfrankfurt.com/programm/heat-x-sesh-seasonclosing-2026",
       "lastChecked": "2026-12-14",
       "price": null
     },
@@ -918,8 +891,7 @@
         "Totmatot",
         "VISHY"
       ],
-      "price": 15,
-      "priceNote": "ab 15 €",
+      "price": null,
       "promoter": "DeGuzman",
       "description": "Jährliche Charity-Nacht, ein Teil der Einnahmen geht an krebskranke Kinder.",
       "sourceName": "ROOF 175 auf Facebook",
@@ -938,6 +910,7 @@
         "techno"
       ],
       "description": "Vier Floors mit Kunstinstallationen und Performances. Ab 21, Dresscode beachten.",
+      "ticketUrl": "https://www.atelier-obskur.de/next-kabinett3",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/kabinett-der-kuriositaten-7/",
       "lineup": [],
@@ -1049,10 +1022,10 @@
         "Matthias Olck",
         "Karamustan"
       ],
-      "price": 12,
+      "price": null,
       "promoter": "WE ARE ONE",
       "description": "Silvester-Rave im MTW, weiteres Line-up folgt.",
-      "ticketUrl": "https://www.weareonekollektiv.de/tickets",
+      "ticketUrl": "https://shop.weeztix.com/c0ca6d25-60f2-11ed-aa54-6a57c78572ab/tickets?shop_code=urq3zmyg&event=92ec2457-884f-4f1b-8651-da84603183e0",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/we-are-one-x-mtw-nye/",
       "lastChecked": "2026-12-14"
@@ -1089,6 +1062,7 @@
         "VIPEOUT"
       ],
       "description": "Vier Floors mit den Crews von Tanzhaus, LUCID und KONKRETE: Techno, House, Hardgroove, Bounce, Trance und Drum & Bass.",
+      "ticketUrl": "https://milchsackfabrik.ticket.io/nc4ZVYTC/",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/tanzhaus-silwester-2/",
       "lastChecked": "2026-12-14",
@@ -1127,8 +1101,7 @@
         "techno"
       ],
       "lineup": [],
-      "price": 13,
-      "priceNote": "ab 13 €",
+      "price": null,
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2015142305817667/",
       "lastChecked": "2026-12-14"
@@ -1150,6 +1123,7 @@
       ],
       "price": 40,
       "promoter": "We Are Together Frankfurt",
+      "ticketUrl": "https://watxheat069.ticket.io/",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
       "lastChecked": "2026-12-14"
@@ -1215,9 +1189,9 @@
         "Acoustic Shock Music",
         "R1-Kollektiv"
       ],
-      "price": 19,
-      "priceNote": "VVK 19–25 €",
+      "price": null,
       "description": "Drei Floors: Hits in der Halle, bouncy Techno, Groove und House vom R1-Kollektiv in Kesselhaus und Box. Einlass 0:30 Uhr.",
+      "ticketUrl": "https://schlachthofwiesbaden.ticket.io/P1eSr0mP/391uc2/",
       "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/silvester-2027",
       "lastChecked": "2026-12-14"
@@ -1240,10 +1214,11 @@
         "Tom Ries",
         "Cryptofauna"
       ],
-      "price": 27,
+      "price": 25,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/nye-circle-final-cut-1/244439",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-14",
+      "priceNote": "VVK 25 € / AK 30 €"
     },
     {
       "id": "2027-01-06-hard-feierabend",
@@ -1478,6 +1453,7 @@
       ],
       "promoter": "Colours Frankfurt",
       "description": "Geburtstag auf drei Floors, von groovy House bis zu schnelleren Sounds.",
+      "ticketUrl": "https://stgdts.com/d3b95c",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/colours-40/",
       "lastChecked": "2026-12-14",
@@ -1550,8 +1526,7 @@
         "techno"
       ],
       "lineup": [],
-      "price": 8,
-      "priceNote": "ab 8 €",
+      "price": null,
       "description": "„Zwei Zeiten. Ein Beat.“ Techno und Bounce.",
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/29330977653197114/",
@@ -1645,7 +1620,7 @@
         "Hardwick",
         "Kotorri"
       ],
-      "price": 37,
+      "price": null,
       "promoter": "We Are Together Frankfurt",
       "sourceName": "ZOOM",
       "sourceUrl": "https://zoomfrankfurt.com/programm/we-are-together-heat-x-dj-torke-lokimitdermaske-hardwick",
@@ -1683,8 +1658,7 @@
         "house"
       ],
       "lineup": [],
-      "price": 7,
-      "priceNote": "ab 7 €",
+      "price": null,
       "description": "Line-up noch nicht bekannt.",
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-46/255886",
@@ -1730,8 +1704,7 @@
         "Pau",
         "Vego"
       ],
-      "price": 10,
-      "priceNote": "ab 10 €",
+      "price": null,
       "promoter": "Eddytude",
       "description": "Techno, Trance und Bounce, ein Slot geht an einen Newcomer. Startzeit steht noch nicht im Ticketshop.",
       "ticketUrl": "https://eddytude.ticket.io/PCSDyTk0/",
@@ -1781,6 +1754,7 @@
       "price": null,
       "promoter": "Raging Night Owls",
       "description": "Die Raging Night Owls feiern zwei Jahre und Ralphas Geburtstag mit treibendem bis kompromisslosem Techno.",
+      "ticketUrl": "https://www.eventim-light.com/de/a/63e9e4670001013eafdf4b6a/e/6b0fbdff6f3ec7e807a8a4e1",
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2035665244074161/",
       "lastChecked": "2026-12-14"
@@ -1802,6 +1776,7 @@
       "price": null,
       "promoter": "WE ARE ONE",
       "description": "Techno-Nacht des Frankfurter Kollektivs WE ARE ONE im MTW.",
+      "ticketUrl": "https://weeztix.shop/urq3zmyg",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/titan/",
       "lastChecked": "2026-12-14"
@@ -1841,8 +1816,7 @@
         "techno"
       ],
       "lineup": [],
-      "price": 7,
-      "priceNote": "ab 7 €",
+      "price": null,
       "description": "Lokale Tanznacht durch alle Räume des Tokonoma. Line-up noch nicht bekannt.",
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/tanz-in-frankfurt-6/255889",
@@ -1926,8 +1900,7 @@
         "JSPRV35",
         "Lovefoxy"
       ],
-      "price": 17.5,
-      "priceNote": "ab 17,50 €",
+      "price": null,
       "promoter": "AOS",
       "description": "Das Hamburger Kollektiv AOS zu Gast: von Miami Bass und Electro bis Hardgroove und rohem Techno.",
       "sourceName": "Tokonoma",

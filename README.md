@@ -86,7 +86,7 @@ Open `data/events.json` on GitHub, click the pencil icon and copy an existing ev
 | `city`, `venue`, `address` | `address` (street) is optional and used for the map link. |
 | `genres` | One or more genre ids. The first one sets the flyer colour. See [New genres](#new-genres). |
 | `lineup` | A list of artists, may be empty. |
-| `price`, `priceNote` | `price` is a number in euros, `0` for free, or `null` if unknown. `priceNote` is shown instead, written like `8 € / ab 0 Uhr 10 €`, `VVK 10 € / AK 12 €`, `frei bis 0 Uhr` or `ausverkauft`. |
+| `price`, `priceNote` | `price` is a number in euros, `0` for free, or `null` if unknown. Only exact prices from the source count: "ab 10 €", ranges, open ticket phases and sold-out nights are `null`. `priceNote` is shown instead, written like `8 € / ab 0 Uhr 10 €`, `VVK 10 € / AK 12 €` or `frei bis 0 Uhr`. There is no sold-out label. |
 | `description` | One or two short sentences in German, in your own words. |
 | `sourceName`, `sourceUrl` | The club's or organizer's own page for the night (see the rules above). |
 | `ticketUrl` | Optional, only the club's or organizer's own ticket shop. |

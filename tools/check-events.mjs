@@ -60,6 +60,15 @@ if (data.updated && !DATE.test(data.updated)) problems.push('"updated" must look
   });
   if (e.lineup && !Array.isArray(e.lineup)) problems.push(`${where}: "lineup" must be a list`);
   if (e.price !== undefined && e.price !== null && typeof e.price !== 'number') problems.push(`${where}: "price" must be a number or null`);
+  // Only exact prices (rule 6 in CLAUDE.md). Sold out, "ab 10 €" and ranges mean: price unknown.
+  if (e.priceNote !== undefined && e.priceNote !== null) {
+    const note = String(e.priceNote);
+    const notExact = 'is not an exact price: set "price" to null and remove "priceNote" (rule 6 in CLAUDE.md)';
+    if (/ausverkauft|sold\s*out|restkarten/i.test(note)) problems.push(`${where}: "priceNote" "${note}" says sold out. There is no sold-out label: set "price" to null and remove "priceNote"`);
+    else if (/\b(ab|from)\s*(€\s*)?\d+(?:[.,]\d+)?\s*(€|eur(?:o)?(?![a-z]))|\b(ab|from)\s*€/i.test(note)) problems.push(`${where}: "priceNote" "${note}" ${notExact}`);
+    else if (/\d\s*(€\s*)?[–—-]\s*(€\s*)?\d+(?:[.,]\d+)?\s*(€|eur|euro)/i.test(note)) problems.push(`${where}: "priceNote" "${note}" is a price range and ${notExact}`);
+    if (e.price === null || e.price === undefined) problems.push(`${where}: "priceNote" is set but "price" is null. Unknown prices have no "priceNote"`);
+  }
   ['ticketUrl', 'sourceUrl'].forEach((k) => {
     if (e[k] && !/^https:\/\//.test(e[k])) problems.push(`${where}: "${k}" must start with https://`);
   });

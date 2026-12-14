@@ -28,7 +28,7 @@ const DATA = () => ({
   events: [
     { id: '2027-01-15-early', name: 'Early', start: '2027-01-15T20:00', city: 'Mainz', venue: 'Haus Mainusch', genres: ['techno'], lineup: [], price: null, sourceName: 'x', sourceUrl: 'https://a.de', lastChecked: '2026-12-12' },
     { id: '2027-01-15-same-time', name: 'Same', start: '2027-01-15T23:00', city: 'Frankfurt', venue: 'Tanzhaus West', genres: ['techno'], lineup: [], price: 10, sourceName: 'y', sourceUrl: 'https://b.de', lastChecked: '2026-12-12' },
-    { id: '2027-01-16-later', name: 'Later', start: '2027-01-16', city: 'Offenbach', venue: 'MTW', address: 'Nordring 131', genres: ['house'], lineup: ['A'], price: 15, priceNote: 'ab 15 €', sourceName: 'MTW', sourceUrl: 'https://c.de', lastChecked: '2026-12-12' }
+    { id: '2027-01-16-later', name: 'Later', start: '2027-01-16', city: 'Offenbach', venue: 'MTW', address: 'Nordring 131', genres: ['house'], lineup: ['A'], price: 15, priceNote: 'VVK 15 € / AK 18 €', sourceName: 'MTW', sourceUrl: 'https://c.de', lastChecked: '2026-12-12' }
   ]
 });
 
@@ -201,11 +201,17 @@ test('prices', () => {
   assert.deepEqual(parsePrice('12,50 €'), { price: 12.5, priceNote: null });
   assert.deepEqual(parsePrice('VVK 10 € / AK 12 €'), { price: 10, priceNote: 'VVK 10 € / AK 12 €' });
   assert.deepEqual(parsePrice('frei bis 0 Uhr'), { price: 0, priceNote: 'frei bis 0 Uhr' });
-  assert.deepEqual(parsePrice('ausverkauft'), { price: null, priceNote: 'ausverkauft' });
-  assert.deepEqual(parsePrice('13–19 €'), { price: 13, priceNote: '13–19 €' });
+  assert.deepEqual(parsePrice('8 € / ab 0 Uhr 10 €'), { price: 8, priceNote: '8 € / ab 0 Uhr 10 €' });
+  // not exact -> unknown (rule 6 in CLAUDE.md)
+  assert.deepEqual(parsePrice('ausverkauft'), { price: null, priceNote: null });
+  assert.deepEqual(parsePrice('Sold out'), { price: null, priceNote: null });
+  assert.deepEqual(parsePrice('ab 8 €'), { price: null, priceNote: null });
+  assert.deepEqual(parsePrice('Tickets ab 5,00 €'), { price: null, priceNote: null });
+  assert.deepEqual(parsePrice('13–19 €'), { price: null, priceNote: null });
+  assert.deepEqual(parsePrice('VVK 19-25 €'), { price: null, priceNote: null });
   assert.equal(priceToText({ price: 0 }), 'frei');
   assert.equal(priceToText({ price: 12.5 }), '12,5 €');
-  assert.equal(priceToText({ price: 8, priceNote: 'ab 8 €' }), 'ab 8 €');
+  assert.equal(priceToText({ price: 8, priceNote: 'VVK 8 € / AK 10 €' }), 'VVK 8 € / AK 10 €');
 });
 
 test('line-up: one per line, or split at commas on one line', () => {
@@ -272,7 +278,7 @@ test('an edit that moves the date moves the event; a new link renames the source
 
 test('an edit that is already in the file is skipped; a removal removes', () => {
   const data = DATA();
-  const same = normalizeSubmission({ kind: 'edit', id: '2027-01-16-later', fields: { price: 'ab 15 €' }, note: 'x' }, { ...ctx, events: data.events }).payload;
+  const same = normalizeSubmission({ kind: 'edit', id: '2027-01-16-later', fields: { price: 'VVK 15 € / AK 18 €' }, note: 'x' }, { ...ctx, events: data.events }).payload;
   assert.ok(applyEntry(data, same, TODAY).skip);
   const rm = normalizeSubmission({ kind: 'edit', id: '2027-01-16-later', remove: true, note: 'abgesagt' }, { ...ctx, events: data.events }).payload;
   const r = applyEntry(data, rm, TODAY);

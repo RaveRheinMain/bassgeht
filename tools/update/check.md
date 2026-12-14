@@ -8,7 +8,7 @@ Past events were already removed by `tools/cleanup-past-events.mjs` before you s
 2. Open each listed source page **once**:
    - Try `WebFetch` first. If the page comes back empty or without the programme (sites built with JavaScript, marked `howToRead: browser`), open it with the Playwright browser tools and read the page text (snapshot). Close the browser tab when done.
    - For the club programme pages that list many nights, read only the part that covers the next 7 days.
-3. For each event on that page, compare with the source and update what changed: date, start/end time, name, line-up, price/priceNote, ticketUrl, and "ausverkauft"/sold out. Set `lastChecked` to today on every event you could confirm.
+3. For each event on that page, compare with the source and update what changed: date, start/end time, name, line-up, price/priceNote and ticketUrl. **Check the price of every event against rule 6 in CLAUDE.md, also when nothing else changed**: an exact amount stays, anything else (no price, "ab …", a range, open ticket phases, sold out) becomes `price: null` without `priceNote`. Add `ticketUrl` when the source links a ticket shop for the night and the event has none. Set `lastChecked` to today on every event you could confirm.
 4. Removing:
    - Remove an event only when the source clearly says it is cancelled or postponed ("abgesagt", "fällt aus", "verschoben"), or when the venue's own programme shows a different event on that date. Say why in the notes.
    - If you simply cannot find the event anymore, or the page cannot be read, **keep it** and list it in the notes ("not found on the source anymore" / "could not read the page").
