@@ -35,7 +35,7 @@
   var ENDPOINT = metaValue('bassgeht-form-endpoint');
   var SITEKEY = metaValue('bassgeht-turnstile-sitekey');
   var CONTACT = 'bassgeht@protonmail.com';
-  var RULES_URL = 'worker/bassgeht-submit.mjs?v=2026-12-14-form';
+  var RULES_URL = 'worker/bassgeht-submit.mjs?v=2026-12-14-genre';
   var enabled = Boolean(app && /^(https:\/\/|http:\/\/localhost[:/])[^\s]+$/.test(ENDPOINT) && SITEKEY); // http only for local tests
 
   // what app.js and the page need to know
@@ -69,6 +69,8 @@
       address: 'Adresse',
       genres: 'Genre',
       genresHint: 'Bis zu 4. Das erste bestimmt die Flyer-Farbe.',
+      newGenre: 'Genre fehlt?',
+      newGenreHint: 'Trag es hier ein, z. B. Dubstep. Höchstens eins, wir schauen es uns an.',
       lineup: 'Line-up',
       lineupHint: 'Ein Name pro Zeile.',
       price: 'Eintritt',
@@ -109,6 +111,7 @@
         'invalid-startTime': 'Bitte als HH:MM eingeben, z. B. 23:00.',
         'invalid-endTime': 'Bitte als HH:MM eingeben, z. B. 06:00.',
         'invalid-city': 'Bitte eine der Städte wählen.',
+        'invalid-newGenre': 'Bitte nur den Namen eines Genres, z. B. Dubstep (ohne Punkte und Links).',
         past: 'Das Datum liegt in der Vergangenheit.',
         'too-far': 'Bitte nur Events in den nächsten 12 Monaten.',
         'too-long': 'Das ist zu lang.',
@@ -147,6 +150,8 @@
       address: 'Address',
       genres: 'Genre',
       genresHint: 'Up to 4. The first one sets the flyer colour.',
+      newGenre: 'Genre missing?',
+      newGenreHint: 'Type it here, e.g. Dubstep. One at most, we\'ll have a look.',
       lineup: 'Line-up',
       lineupHint: 'One name per line.',
       price: 'Entry',
@@ -187,6 +192,7 @@
         'invalid-startTime': 'Please write it as HH:MM, e.g. 23:00.',
         'invalid-endTime': 'Please write it as HH:MM, e.g. 06:00.',
         'invalid-city': 'Please pick one of the cities.',
+        'invalid-newGenre': 'Just the name of one genre, e.g. Dubstep (no dots or links).',
         past: 'That date is in the past.',
         'too-far': 'Only events in the next 12 months, please.',
         'too-long': 'That is too long.',
@@ -209,8 +215,8 @@
   };
 
   var CITIES = ['Frankfurt', 'Offenbach', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Hanau'];
-  var LIMITS = { name: 120, venue: 80, address: 120, promoter: 80, price: 60, description: 400, note: 1000, sourceUrl: 500, ticketUrl: 500 };
-  var FIELDS = ['name', 'date', 'startTime', 'endTime', 'city', 'venue', 'address', 'genres', 'lineup', 'price', 'sourceUrl', 'ticketUrl', 'promoter', 'description'];
+  var LIMITS = { name: 120, venue: 80, address: 120, promoter: 80, price: 60, newGenre: 30, description: 400, note: 1000, sourceUrl: 500, ticketUrl: 500 };
+  var FIELDS = ['name', 'date', 'startTime', 'endTime', 'city', 'venue', 'address', 'genres', 'newGenre', 'lineup', 'price', 'sourceUrl', 'ticketUrl', 'promoter', 'description'];
 
   // ---------- State ----------
 
@@ -302,6 +308,7 @@
       venue: e.venue || '',
       address: e.address || '',
       genres: (e.genres || []).slice(),
+      newGenre: '',
       lineup: (e.lineup || []).join('\n'),
       price: priceText(e),
       sourceUrl: e.sourceUrl || '',
@@ -480,6 +487,7 @@
       ) +
       group('groupSound', '04',
         chipGroup('genres', 'checkbox', genreChoices(), app.genreName, app.genreColor) +
+        field('newGenre', textInput('newGenre', 'text', { hint: true, attrs: ' autocomplete="off"' }), { hint: 'newGenreHint' }) +
         field('lineup', textArea('lineup', 4, { hint: true }), { hint: 'lineupHint' })
       ) +
       group('groupInfo', '05',
@@ -558,6 +566,11 @@
     FIELDS.forEach(function (k) {
       if (JSON.stringify(now[k]) !== JSON.stringify(before[k])) entry.fields[k] = v[k];
     });
+    // a suggested genre goes with the list of genres
+    if ('genres' in entry.fields || 'newGenre' in entry.fields) {
+      entry.fields.genres = v.genres;
+      entry.fields.newGenre = v.newGenre;
+    }
     // date and times belong together
     if (['date', 'startTime', 'endTime'].some(function (k) { return k in entry.fields; })) {
       ['date', 'startTime', 'endTime'].forEach(function (k) { entry.fields[k] = v[k]; });

@@ -5,7 +5,7 @@
 // (worker/bassgeht-submit.mjs), which this file imports.
 import worker from '../../worker/bassgeht-submit.mjs';
 
-const { formToEvent, slug } = worker.rules;
+const { formToEvent, slug, checkNewGenre } = worker.rules;
 
 // ---------- Reading and writing data/events.json ----------
 
@@ -42,6 +42,23 @@ export function guessSourceName(url, venue, promoter) {
   return venue;
 }
 
+// A genre suggested in the form ("Dubstep"): adds it to "genres" in the events file
+// (name only: the site gives it a spare colour). Returns { id, name } or null.
+function addNewGenre(out, fields) {
+  if (!fields.newGenre) return null;
+  const g = checkNewGenre(fields.newGenre, []);
+  if (!g.id || (out.genres && out.genres[g.id])) return null;
+  const genres = { ...(out.genres || {}), [g.id]: { de: g.name, en: g.name } };
+  if (out.genres) { out.genres = genres; return g; }
+  // keep "events" last in the file
+  const events = out.events;
+  delete out.events;
+  out.genres = genres;
+  out.events = events;
+  return g;
+}
+const newGenreWarning = (g) => `**New genre: ${mdEsc(g.name)}** (\`${g.id}\`). Merging adds it to \`"genres"\` at the top of data/events.json, and the site shows it as its own filter. It gets a spare colour; add \`"color": "#rrggbb"\` there for a fixed one, and fix the spelling there if needed. If it is really one of the existing genres, use that one in the event instead and delete the new entry.`;
+
 // "Club Name" and "club-name!" are the same venue
 const sameVenue = (a, b) => slug(a || '') === slug(b || '');
 const dayOf = (start) => String(start || '').slice(0, 10);
@@ -55,8 +72,10 @@ const dayOf = (start) => String(start || '').slice(0, 10);
 // Returns { data, event, before, changes, warnings } or { skip: reason } when there is nothing to do.
 export function applyEntry(data, entry, today) {
   const out = clone(data);
-  const events = out.events;
   const warnings = [];
+  const newGenre = entry.remove ? null : addNewGenre(out, entry.fields || {});
+  if (newGenre) warnings.push(newGenreWarning(newGenre));
+  const events = out.events;
 
   if (entry.kind === 'new') {
     const f = formToEvent(entry.fields, 'new');
@@ -81,7 +100,7 @@ export function applyEntry(data, entry, today) {
       warnings.push(`An event with the same name is on the site that day at ${x.venue}: \`${x.id}\`.`);
     });
     insertSorted(events, e);
-    return { data: out, event: e, before: null, changes: null, warnings };
+    return { data: out, event: e, before: null, changes: null, warnings, newGenre };
   }
 
   // an edit or a removal of an existing event
@@ -109,7 +128,7 @@ export function applyEntry(data, entry, today) {
   const e = after; // keeps the field order of the event, so the diff shows only real changes
   events.splice(i, 1);
   if (e.start === before.start) events.splice(i, 0, e); else insertSorted(events, e);
-  return { data: out, event: e, before, changes: diffs, warnings };
+  return { data: out, event: e, before, changes: diffs, warnings, newGenre };
 }
 
 // ---------- Pull request text ----------
@@ -148,7 +167,10 @@ const LABELS = {
   lineup: 'Line-up', price: 'Price', priceNote: 'Price text', promoter: 'Organizer', description: 'Description',
   ticketUrl: 'Tickets', sourceUrl: 'Source link', sourceName: 'Source name', lastChecked: 'Last checked'
 };
-function cell(k, v) {
+// "techno, **dubstep (new)**"
+const genreCell = (list, g) => (list || []).map((x) => (g && x === g.id ? `**${mdEsc(x)} (new)**` : mdEsc(x))).join(', ') || '–';
+function cell(k, v, g) {
+  if (k === 'genres' && Array.isArray(v)) return genreCell(v, g);
   if (v === undefined || v === null || v === '') return '–';
   if (Array.isArray(v)) return v.length ? mdEsc(v.join(', ')) : '–';
   if (k === 'sourceUrl' || k === 'ticketUrl') return url(v);
@@ -188,7 +210,7 @@ export function prText(entry, result) {
     out.push(`| **Name** | ${mdEsc(e.name)} |`);
     out.push(`| **When** | ${fmtWhen(e.start, e.end)} |`);
     out.push(`| **Where** | ${mdEsc([e.venue, e.address, e.city].filter(Boolean).join(', '))} |`);
-    out.push(`| **Genres** | ${mdEsc(e.genres.join(', '))} |`);
+    out.push(`| **Genres** | ${genreCell(e.genres, result.newGenre)} |`);
     out.push(`| **Line-up** | ${e.lineup.length ? mdEsc(e.lineup.join(', ')) : '–'} |`);
     out.push(`| **Entry** | ${mdEsc(price(e))} |`);
     out.push(`| **Source** | ${url(e.sourceUrl)} (shown as "${mdEsc(e.sourceName)}", a guess) |`);
@@ -212,7 +234,7 @@ export function prText(entry, result) {
     out.push(`**${mdEsc(result.before.name)}** · ${fmtWhen(result.before.start, result.before.end)} · ${mdEsc(result.before.venue)}, ${mdEsc(result.before.city)} · \`${e.id}\``, '');
     out.push('| Field | Now on the site | Proposed |', '| --- | --- | --- |');
     result.changes.forEach((k) => {
-      out.push(`| ${LABELS[k] || k} | ${cell(k, result.before[k])} | ${cell(k, e[k])} |`);
+      out.push(`| ${LABELS[k] || k} | ${cell(k, result.before[k])} | ${cell(k, e[k], result.newGenre)} |`);
     });
     out.push('', `Current source: ${url(result.before.sourceUrl)}`);
     if (result.changes.indexOf('sourceName') !== -1) result.warnings.push('The source name was guessed from the new link. Fix it if needed.');
@@ -226,6 +248,7 @@ export function prText(entry, result) {
     result.warnings.forEach((w) => out.push('- ' + w));
   }
   out.push(...FOOT);
+  if (result.newGenre) title += ` · neues Genre: ${result.newGenre.name}`;
   out.push('', `<sub>Sent with the form on ${sentText} (German time, form in ${entry.lang === 'en' ? 'English' : 'German'}). Senders stay anonymous: no name, email or IP address is passed on. Nothing goes live until this is merged.</sub>`);
 
   return { title: title.length > 200 ? title.slice(0, 197) + '…' : title, label, commit, body: out.join('\n') };
@@ -246,9 +269,21 @@ export function rebaseEvents(base, head, main) {
   const b = byId(base.events);
   const h = byId(head.events);
 
-  // other top-level entries ("genres", "note", …): take the pull request's version if it changed them
+  // "genres": genre by genre, so genres added on main meanwhile stay
+  const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+  if (isObj(head.genres) && JSON.stringify(base.genres) !== JSON.stringify(head.genres)) {
+    const bg = isObj(base.genres) ? base.genres : {};
+    const genres = isObj(out.genres) ? { ...out.genres } : {};
+    Object.keys({ ...bg, ...head.genres }).forEach((g) => {
+      if (JSON.stringify(bg[g]) === JSON.stringify(head.genres[g])) return;
+      if (head.genres[g] === undefined) delete genres[g]; else genres[g] = clone(head.genres[g]);
+    });
+    if (out.genres === undefined) { const ev = out.events; delete out.events; out.genres = genres; out.events = ev; } else out.genres = genres;
+    applied++;
+  }
+  // other top-level entries ("note", …): take the pull request's version if it changed them
   Object.keys({ ...base, ...head }).forEach((k) => {
-    if (k === 'events') return;
+    if (k === 'events' || (k === 'genres' && isObj(head.genres))) return;
     if (JSON.stringify(base[k]) !== JSON.stringify(head[k])) {
       if (head[k] === undefined) delete out[k]; else out[k] = clone(head[k]);
       applied++;

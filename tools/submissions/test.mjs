@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import worker from '../../worker/bassgeht-submit.mjs';
 import { applyEntry, prText, rebaseEvents, insertSorted, guessSourceName, mdEsc } from './lib.mjs';
 
-const { normalizeSubmission, formToEvent, parsePrice, priceToText, checkUrl, splitLineup } = worker.rules;
+const { normalizeSubmission, formToEvent, parsePrice, priceToText, checkUrl, splitLineup, checkNewGenre } = worker.rules;
 const TODAY = '2026-12-14';
 const ctx = { today: TODAY, events: null, genres: ['psytrance', 'hardcore'] };
 
@@ -88,6 +88,79 @@ test('extra genres from events.json are allowed', () => {
   assert.deepEqual(normalizeSubmission(raw, ctx).errors, {});
   raw.fields.genres = ['psytrance'];
   assert.deepEqual(normalizeSubmission(raw, { ...ctx, genres: [] }).errors, { genres: 'invalid' });
+});
+
+test('a suggested new genre is cleaned, capped and added to the genres', () => {
+  const entry = (newGenre, genres = ['techno']) => { const e = goodNew(); e.fields.genres = genres; e.fields.newGenre = newGenre; return e; };
+  let r = normalizeSubmission(entry('  dubstep '), ctx);
+  assert.deepEqual(r.errors, {});
+  assert.deepEqual(r.payload.fields.genres, ['techno', 'dubstep']);
+  assert.equal(r.payload.fields.newGenre, 'Dubstep');
+  // a new genre alone is enough
+  r = normalizeSubmission(entry('UK Garage', []), ctx);
+  assert.deepEqual(r.errors, {});
+  assert.deepEqual(r.payload.fields.genres, ['uk-garage']);
+  // other spellings of known genres become those, and are not new
+  r = normalizeSubmission(entry('Drum & Bass'), ctx);
+  assert.deepEqual(r.payload.fields.genres, ['techno', 'dnb']);
+  assert.equal(r.payload.fields.newGenre, '');
+  r = normalizeSubmission(entry('Psytrance'), ctx);
+  assert.deepEqual(r.payload.fields.genres, ['techno', 'psytrance']);
+  assert.equal(r.payload.fields.newGenre, '');
+  // genres that events use already count as known
+  r = normalizeSubmission(entry('Jungle'), { ...ctx, events: [{ id: 'x', genres: ['jungle'] }] });
+  assert.equal(r.payload.fields.newGenre, '');
+  // junk
+  assert.equal(normalizeSubmission(entry('evil.com'), ctx).errors.newGenre, 'invalid');
+  assert.equal(normalizeSubmission(entry('https://x.de'), ctx).errors.newGenre, 'invalid');
+  assert.equal(normalizeSubmission(entry('1234'), ctx).errors.newGenre, 'invalid');
+  assert.equal(normalizeSubmission(entry('<b>Bass</b>'), ctx).errors.newGenre, 'invalid');
+  assert.equal(normalizeSubmission(entry('x'.repeat(31)), ctx).errors.newGenre, 'too-long');
+  assert.equal(normalizeSubmission(entry(['a']), ctx).errors.newGenre, 'invalid');
+  assert.equal(normalizeSubmission(entry('Dubstep', ['techno', 'house', 'dnb', 'bass']), ctx).errors.genres, 'too-many');
+  // the workflow checks the cleaned entry again: still fine
+  const once = normalizeSubmission(entry('Dubstep'), ctx).payload;
+  const again = normalizeSubmission(once, { ...ctx, lenient: true });
+  assert.deepEqual(again.errors, {});
+  assert.deepEqual(again.payload.fields, once.fields);
+  // in an edit, a new genre comes with the list of genres
+  const edit = { kind: 'edit', id: 'e1', note: 'Dubstep fehlt', fields: { newGenre: 'Dubstep' } };
+  assert.equal(normalizeSubmission(edit, ctx).errors.form, 'invalid');
+  edit.fields.genres = ['techno'];
+  r = normalizeSubmission(edit, ctx);
+  assert.deepEqual(r.errors, {});
+  assert.deepEqual(r.payload.fields.genres, ['techno', 'dubstep']);
+  assert.deepEqual(checkNewGenre('', []), { id: '', name: '' });
+});
+
+test('a new genre goes into "genres" of the file and is flagged in the pull request', () => {
+  const e = goodNew(); e.fields.genres = ['techno']; e.fields.newGenre = 'Dubstep';
+  const { payload } = normalizeSubmission(e, ctx);
+  const result = applyEntry(DATA(), payload, TODAY);
+  assert.deepEqual(result.data.genres.dubstep, { de: 'Dubstep', en: 'Dubstep' });
+  assert.deepEqual(Object.keys(result.data), ['updated', 'genres', 'events']);
+  assert.deepEqual(result.event.genres, ['techno', 'dubstep']);
+  const pr = prText(payload, result);
+  assert.match(pr.title, /neues Genre: Dubstep$/);
+  assert.match(pr.body, /\*\*New genre: Dubstep\*\*/);
+  assert.match(pr.body, /techno, \*\*dubstep \(new\)\*\*/);
+  // without "genres" in the file, it is added before the events
+  const bare = DATA(); delete bare.genres;
+  assert.deepEqual(Object.keys(applyEntry(bare, payload, TODAY).data), ['updated', 'genres', 'events']);
+  // an edit with a new genre
+  const edit = normalizeSubmission({ kind: 'edit', id: '2027-01-16-later', note: 'Dubstep', fields: { genres: ['house'], newGenre: 'dubstep' } }, { ...ctx, events: DATA().events }).payload;
+  const r2 = applyEntry(DATA(), edit, TODAY);
+  assert.deepEqual(r2.event.genres, ['house', 'dubstep']);
+  assert.ok(r2.data.genres.dubstep);
+  assert.match(prText(edit, r2).body, /house, \*\*dubstep \(new\)\*\*/);
+});
+
+test('rebaseEvents keeps genres added on main next to the pull request\'s new genre', () => {
+  const base = DATA();
+  const head = DATA(); head.genres.dubstep = { de: 'Dubstep', en: 'Dubstep' };
+  const main = DATA(); main.genres.hardcore = { de: 'Hardcore', en: 'Hardcore', color: '#ff7e7e' };
+  const { data } = rebaseEvents(base, head, main);
+  assert.deepEqual(Object.keys(data.genres).sort(), ['dubstep', 'hardcore', 'psytrance']);
 });
 
 test('control characters and line breaks are removed from single-line fields', () => {

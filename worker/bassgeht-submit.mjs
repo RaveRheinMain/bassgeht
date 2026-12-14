@@ -46,6 +46,14 @@ const CITIES = ['Frankfurt', 'Offenbach', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Ha
 // Genres the form offers. More can come from the "genres" section of data/events.json.
 const BASE_GENRES = ['techno', 'house', 'dnb', 'hardtechno', 'trance', 'bass', 'other'];
 const MAX_GENRES = 4;
+// A visitor may suggest one genre the form does not offer yet ("Dubstep", "UK Garage").
+// Other spellings of genres the site has already are turned into those.
+const GENRE_ALIASES = {
+  'drum-and-bass': 'dnb', 'drum-bass': 'dnb', 'drum-n-bass': 'dnb', 'drumnbass': 'dnb', 'd-b': 'dnb', 'drum-n-b': 'dnb',
+  'hard-techno': 'hardtechno', 'psy-trance': 'psytrance', 'psy': 'psytrance', 'sonstiges': 'other', 'andere': 'other'
+};
+// letters, numbers, spaces and & ' + / - only: no dots, so no web addresses
+const GENRE_NAME = /^[\p{L}\p{N}][\p{L}\p{N} &'’+\/-]*$/u;
 
 // Third-party calendars and ticket resellers. The site only links the club's or
 // organizer's own pages (rule 3 and 4 in CLAUDE.md), so the form refuses these.
@@ -59,12 +67,12 @@ const THIRD_PARTY_HOSTS = [
 // Longest allowed text per field (characters)
 const LIMITS = {
   name: 120, venue: 80, address: 120, promoter: 80, price: 60,
-  description: 400, note: 1000, url: 500, artist: 80, artists: 40
+  description: 400, note: 1000, url: 500, artist: 80, artists: 40, genre: 30
 };
 
 // The fields of the form. Text fields hold a string, genres a list of ids,
 // lineup a list of names (or one text with one name per line).
-const FORM_FIELDS = ['name', 'date', 'startTime', 'endTime', 'city', 'venue', 'address', 'genres',
+const FORM_FIELDS = ['name', 'date', 'startTime', 'endTime', 'city', 'venue', 'address', 'genres', 'newGenre',
   'lineup', 'price', 'sourceUrl', 'ticketUrl', 'promoter', 'description'];
 const SINGLE_LINE = ['name', 'venue', 'address', 'promoter', 'price']; // may not contain links
 const MULTI_LINE = ['description']; // keeps its line breaks
@@ -163,6 +171,21 @@ function splitLineup(value) {
   return list.map((a) => cleanText(a, false).replace(/^[-–•✶*]\s*/, '')).filter(Boolean);
 }
 
+// A genre typed by the visitor. known: the genre ids the site has already.
+// Returns { id, name, error }: name is '' when it is one of the known genres.
+function checkNewGenre(value, known) {
+  const name = cleanText(value, false);
+  if (!name) return { id: '', name: '' };
+  if (name.length > LIMITS.genre) return { id: '', name, error: 'too-long' };
+  if (!GENRE_NAME.test(name) || !/\p{L}/u.test(name)) return { id: '', name, error: 'invalid' };
+  let id = slug(name);
+  id = GENRE_ALIASES[id] || id;
+  if (!id || !GENRE_ID.test(id)) return { id: '', name, error: 'invalid' };
+  if (known.indexOf(id) !== -1) return { id, name: '' };
+  // the visitor's spelling, starting with a capital letter
+  return { id, name: name.charAt(0).toUpperCase() + name.slice(1) };
+}
+
 // ---------- Checking an entry ----------
 
 // Checks and cleans one entry of the form.
@@ -171,6 +194,8 @@ function splitLineup(value) {
 //   ctx: { events: [...] or null, genres: [extra genre ids], today: "YYYY-MM-DD", lenient: bool }
 //        events: the current events, to check that an edited event still exists
 //        lenient: the workflow runs a little later than the Worker, so it accepts a date one day older
+//   A suggested new genre (fields.newGenre) is added to fields.genres; fields.newGenre keeps
+//   its name only when the site does not know it yet.
 // Returns { errors: { field: code }, payload } where payload is the cleaned entry
 // (the same shape as raw) that goes to GitHub.
 function normalizeSubmission(raw, ctx = {}) {
@@ -194,15 +219,34 @@ function normalizeSubmission(raw, ctx = {}) {
     else if (Array.isArray(ctx.events) && !ctx.events.some((e) => e.id === id)) errors.form = 'gone';
     // date and times belong together: when one changes, all three are sent
     if (['date', 'startTime', 'endTime'].some(has) && !['date', 'startTime', 'endTime'].every(has)) errors.form = 'invalid';
+    // so does a suggested genre with the list of genres
+    if (has('newGenre') && !has('genres')) errors.form = 'invalid';
+  }
+
+  // the genres the site knows: the usual ones, those from "genres" in events.json and those in use
+  const known = genres.slice();
+  (Array.isArray(ctx.events) ? ctx.events : []).forEach((e) => {
+    (Array.isArray(e.genres) ? e.genres : []).forEach((g) => { if (known.indexOf(g) === -1) known.push(g); });
+  });
+  let extra = { id: '', name: '' };
+  if (keys.indexOf('newGenre') !== -1) {
+    const v = inFields.newGenre;
+    if (typeof v !== 'string' && v != null) extra = { id: '', name: '', error: 'invalid' };
+    else extra = checkNewGenre(v, known);
+    if (extra.error) errors.newGenre = extra.error;
+    fields.newGenre = extra.name;
   }
 
   keys.forEach((k) => {
     const v = inFields[k];
+    if (k === 'newGenre') return; // checked above
     if (k === 'genres') {
       const list = (Array.isArray(v) ? v : []).map((g) => String(g)).filter((g, i, all) => all.indexOf(g) === i);
-      if (!list.length) errors.genres = 'required';
+      if (extra.id && list.indexOf(extra.id) === -1) list.push(extra.id);
+      const allowed = extra.id ? known.concat(extra.id) : known;
+      if (!list.length) { if (!extra.error) errors.genres = 'required'; } // a wrong typed genre is marked there
       else if (list.length > MAX_GENRES) errors.genres = 'too-many';
-      else if (list.some((g) => !GENRE_ID.test(g) || genres.indexOf(g) === -1)) errors.genres = 'invalid';
+      else if (list.some((g) => !GENRE_ID.test(g) || allowed.indexOf(g) === -1)) errors.genres = 'invalid';
       fields.genres = list.slice(0, MAX_GENRES);
       return;
     }
@@ -374,7 +418,7 @@ async function openEntries(cfg) {
 
 const rules = {
   CITIES, BASE_GENRES, MAX_GENRES, THIRD_PARTY_HOSTS, LIMITS, FORM_FIELDS,
-  berlinDate, addDays, slug, parsePrice, priceToText, checkUrl, splitLineup, normalizeSubmission, formToEvent
+  berlinDate, addDays, slug, parsePrice, priceToText, checkUrl, splitLineup, checkNewGenre, normalizeSubmission, formToEvent
 };
 
 // Cloudflare only allows request handlers as exports of a Worker, so the checks
