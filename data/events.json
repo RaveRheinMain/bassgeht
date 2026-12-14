@@ -1437,7 +1437,8 @@
       "venue": "Schick",
       "address": "Kaiserstraße 15",
       "genres": [
-        "other"
+        "house",
+        "techno"
       ],
       "lineup": [],
       "price": null,
@@ -1941,7 +1942,8 @@
       "venue": "Schick",
       "address": "Kaiserstraße 15",
       "genres": [
-        "other"
+        "house",
+        "techno"
       ],
       "lineup": [],
       "price": null,

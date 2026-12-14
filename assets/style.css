@@ -1137,7 +1137,8 @@ html[lang="en"] [data-l="de"] { display: none !important; }
   align-items: center;
   justify-content: center;
   height: 100%;
-  padding-top: 2px;
+  /* the block font's capitals sit low in their line box: lift the ink to the middle of the burst */
+  transform: translateY(-.5em);
   font-family: var(--f-block);
   font-size: 11px;
   line-height: 1;
