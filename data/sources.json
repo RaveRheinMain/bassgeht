@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "linkRule": "Rules from David (10.12.2026). 1) KEEP an event only if the venue or the organizer lists it themselves: on their own website, or on their own Instagram or Facebook page. If an event is ONLY on third-party sites (ra.co, regioactive, Xceed, mvp.de, rausgegangen, Drop The Bass, technoairlines...), leave it out. Those sites may only be used to FIND events, then check the venue or organizer. 2) LINK (sourceUrl) the page that lists the event: best the venue website page for that night; if the venue has no website or does not list it, the organizer website; else the event on the venue or organizer Facebook/Instagram. Never a third-party site. 3) ticketUrl: only the venue or organizer own ticket shop (e.g. their own ticket.io page), never RA, Xceed or rausgegangen. The url of each club is its own page. A crew url on ra.co or xceed is only a place to find nights, never a link for the site.",
   "priceRule": "Price text (priceNote) from David, 10.12.2026: when the price changes at a certain time, always write it like \"8 € / ab 0 Uhr 10 €\" (first price, space, slash, space, ab <time> Uhr, second price). Example: \"7 € / ab 0 Uhr 9 €\", \"8 € / ab 23 Uhr 10 €\". Never \"bis 0 Uhr, dann\". Free entry until a time stays \"frei bis 0 Uhr\" while the later price is unknown.",
   "about": "Where to look for events. Used by hand now and by the daily research run later. howToRead: ra = Resident Advisor event or club page, xceed = Xceed (needs a browser), browser = website needs a real browser, fetch = a plain download works, club-site = listed on the club or crew website, fb = Facebook events page (readable without login), calendar = only found through a calendar, unknown = not tried yet. status: ok, nothing-found, not-read (tried, failed), not-checked, no-own-link. oneOffs: true marks crews that run their own one-off events (outdoor raves, open airs, pop-ups) instead of or besides club nights; check them in every research run and in the short one-off search of the daily check. Crews: instagram / facebook / website are the crew's own channels (Instagram preferred), filled in over time. visit: true = the research run opens this crew's own channel; visit: false = its nights are at clubs that are read anyway or show up on RA/Xceed, so it is not opened by itself. locations: one-off places (open-air spots, pop-up venues) with their own website or socials, checked for future events in every research run. searches: the web searches the runs use for one-off events and for new crews.",
@@ -39,9 +39,9 @@
       ],
       "url": "https://ra.co/events/de/frankfurt",
       "howToRead": "browser",
-      "notes": "Add ?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD and read one week at a time (otherwise a \"Load more\" button hides the rest). Event pages ra.co/events/<id> have time, address, price, line-up. Also lists bus trips and pop parties: skip those. Area name says Frankfurt but includes Offenbach and Wiesbaden venues.",
-      "status": "ok",
-      "lastChecked": "2026-12-10"
+      "notes": "Add ?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD and read one week at a time (otherwise a \"Load more\" button hides the rest). Event pages ra.co/events/<id> have time, address, price, line-up. Also lists bus trips and pop parties: skip those. Area name says Frankfurt but includes Offenbach and Wiesbaden venues. On 14.12.2026 ra.co blocked the browser (Cloudflare \"Sorry, you have been blocked\", HTTP 403), so it could not be read; try again next run.",
+      "status": "not-read",
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Resident Advisor – Rheinland-Pfalz",
@@ -51,10 +51,10 @@
       ],
       "url": "https://ra.co/events/de/rhinelandpalatinate",
       "howToRead": "browser",
-      "notes": "Mainz is listed here, not under Frankfurt. Same date parameters. Keep only Mainz venues (Schick, Beben, Dorett, Altes Postlager, Bellini Club); the area also covers Trier, Kaiserslautern, Neustadt etc.",
+      "notes": "Mainz is listed here, not under Frankfurt. Same date parameters. Keep only Mainz venues (Schick, Beben, Dorett, Altes Postlager, Bellini Club); the area also covers Trier, Kaiserslautern, Neustadt etc. Not read on 14.12.2026: ra.co blocked the browser (Cloudflare 403).",
       "dnb": true,
-      "status": "ok",
-      "lastChecked": "2026-12-10"
+      "status": "not-read",
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Xceed – Mainz",
@@ -64,9 +64,9 @@
       ],
       "url": "https://xceed.me/de/mainz/events",
       "howToRead": "browser",
-      "notes": "Needs a real browser (page is built by JavaScript, plain fetch returns only the title). The list shows date, start time, venue, lowest price and genres. ROOF 175 and Bellini Club sell almost only here.",
+      "notes": "Needs a real browser (page is built by JavaScript, plain fetch returns only the title). The list shows date, start time, venue, lowest price and genres. ROOF 175 and Bellini Club sell almost only here. ROOF 175 crews seen here (Tormentum, Kurioses Beben, LICVID, endless energy) usually have no own page that lists the night.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Xceed – Frankfurt",
@@ -77,9 +77,9 @@
       ],
       "url": "https://xceed.me/de/frankfurt/events",
       "howToRead": "browser",
-      "notes": "Needs a browser. Tokonoma, MTW and Tanzhaus ticketing. Mostly overlaps with RA.",
+      "notes": "Needs a browser. Tokonoma, MTW and Tanzhaus ticketing. Mostly overlaps with RA. The whole list (about 15 events) shows after scrolling to the bottom. Also lists Kinky Galore at K39 (has a playroom, so it stays out).",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     }
   ],
   "clubs": [
@@ -91,10 +91,10 @@
       ],
       "url": "https://silbergold-club.de/",
       "howToRead": "browser",
-      "notes": "Best single source: full program with times, genres, line-ups and prices on the home page. Regular DnB night PRESTO, bass night BACK2BASS.",
+      "notes": "Best single source: full program with times, genres, line-ups and prices on the home page. Regular DnB night PRESTO, bass night BACK2BASS, and (every two months or so) the hardcore jungle/DnB night Bass³ Saturnalia with DJ Stelze. On 14.12.2026 the programme only went up to New Year.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Robert Johnson",
@@ -104,9 +104,9 @@
       ],
       "url": "https://www.robert-johnson.de/",
       "howToRead": "club-site",
-      "notes": "Program for months ahead, but no start times (shown as \"Uhrzeit folgt\"). Same address as MTW: Nordring 131.",
+      "notes": "Program for months ahead, but no start times (shown as \"Uhrzeit folgt\"). Same address as MTW: Nordring 131. Read it in the browser (WebFetch only gets the menu).",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Tanzhaus West",
@@ -116,10 +116,10 @@
       ],
       "url": "https://tanzhaus-west.de/programm/",
       "howToRead": "club-site",
-      "notes": "Program with one page per night (tanzhaus-west.de/veranstaltungen/...). Has nights RA does not list. Hosts KONKRETE (DnB) floors.",
+      "notes": "Program with one page per night (tanzhaus-west.de/veranstaltungen/...). Has nights RA does not list. Hosts KONKRETE (DnB) floors. Many nights are listed early with \"tba.\" and no music or line-up (on 14.12.2026: APEX 9.1., HARD BOCK DRAUF 15.1., MOVE 23.1., RAWK 29.1., KUDDELMUDDEL 5.2.): add them once the night's page names the music.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Tokonoma Club",
@@ -129,9 +129,9 @@
       ],
       "url": "https://www.tokonoma.club/#/events",
       "howToRead": "browser",
-      "notes": "Own site with one page per night (#/event/...). Times on the own site can differ from RA: the own site wins.",
+      "notes": "Own site with one page per night (#/event/...). Times on the own site can differ from RA: the own site wins. The events list only appears after clicking EVENTS in the menu; single event pages load directly (click \"VIEW ALL\" for the full line-up). Club Bizarre is a queer club night with no music named, so it stays out for now.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Adam Riese",
@@ -141,9 +141,9 @@
       ],
       "url": "https://www.adamriesefrankfurt.de/events",
       "howToRead": "browser",
-      "notes": "Own events page was empty on 10.12.2026. Heat nights are on we-are-together.net, Eddytude nights on the Eddytude ticket.io shop.",
-      "status": "ok",
-      "lastChecked": "2026-12-10"
+      "notes": "Own events page was empty on 10.12.2026 and stuck on \"Events werden geladen...\" on 14.12.2026. Heat nights are on we-are-together.net, Eddytude nights on the Eddytude ticket.io shop. \"LAUT mit Karotte\" (26.12.) was only on Xceed.",
+      "status": "not-read",
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Pracht",
@@ -153,9 +153,9 @@
       ],
       "url": "https://pracht.bar/events",
       "howToRead": "browser",
-      "notes": "House nights, several per week. Event pages are pracht.bar/event/<same number as on RA>. (barpracht.de no longer belongs to the club.)",
+      "notes": "House nights, several per week. Event pages are pracht.bar/event/<same number as on RA>. (barpracht.de no longer belongs to the club.) The own list only went to 31.12. on 14.12.2026; WE ARE ONE's Wednesday \"HARD FEIERABEND.\" nights at Pracht are on weareonekollektiv.de.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Elfer Club",
@@ -165,9 +165,9 @@
       ],
       "url": "https://elferclub.de/events",
       "howToRead": "browser",
-      "notes": "Kleine Rittergasse 14-20, Alt-Sachsenhausen. Own events page with one page per night (category Party/Konzert, time, price). Mostly rock/metal concerts and fun parties (Saufpark, karaoke); some electronic nights like People Pleaser (trance/bounce), Techno & Paint, Momentum. Added on David's request 11.12.2026.",
+      "notes": "Kleine Rittergasse 14-20, Alt-Sachsenhausen. Own events page with one page per night (category Party/Konzert, time, price). Mostly rock/metal concerts and fun parties (Saufpark, karaoke); some electronic nights like People Pleaser (trance/bounce), Techno & Paint, Momentum. Added on David's request 11.12.2026. On 14.12.2026 only concerts, karaoke and Saufpark besides People Pleaser.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "K39",
@@ -189,9 +189,9 @@
       ],
       "url": "https://zoomfrankfurt.com/programm",
       "howToRead": "browser",
-      "notes": "Own program with one page per night. Address on the own site: Carl-Benz-Straße 21 (RA still shows Brönnerstraße). Mix of concerts, pop parties, Heat techno nights and psytrance.",
+      "notes": "Own program with one page per night. Address on the own site: Carl-Benz-Straße 21 (RA still shows Brönnerstraße). Mix of concerts, pop parties, Heat techno nights and psytrance. The list continues on zoomfrankfurt.com/programm/page:2. New techno series FLUID from 5.2.2027. Ticket links go to Eventim (not the club's own shop).",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Four Snacks Club",
@@ -238,9 +238,9 @@
       ],
       "url": "http://www.au-frankfurt.org/",
       "howToRead": "unknown",
-      "notes": "DIY space. Not checked yet.",
-      "status": "not-checked",
-      "lastChecked": "2026-12-10"
+      "notes": "DIY space. Tried 14.12.2026: the site did not answer (timeout after 30 s). Try the browser next time.",
+      "status": "not-read",
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "ExZess",
@@ -249,10 +249,10 @@
         "Frankfurt"
       ],
       "url": "http://www.exzess.info/",
-      "howToRead": "unknown",
-      "notes": "DIY space. Not checked yet.",
-      "status": "not-checked",
-      "lastChecked": "2026-12-10"
+      "howToRead": "fetch",
+      "notes": "DIY space, Leipziger Straße 91, Bockenheim. Front page (14.12.2026) only lists infoshop, café and plenum times; concerts are on exzess.info/veranstaltungen/ (not read yet). No electronic nights seen.",
+      "status": "nothing-found",
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Klapperfeld",
@@ -261,10 +261,10 @@
         "Frankfurt"
       ],
       "url": "https://www.faitesvotrejeu.org/",
-      "howToRead": "unknown",
-      "notes": "DIY space. Not checked yet.",
-      "status": "not-checked",
-      "lastChecked": "2026-12-10"
+      "howToRead": "fetch",
+      "notes": "DIY space, Klapperfeldstraße 5. On 14.12.2026 the programme page said \"Programm derzeit nicht online verfügbar\"; the last listed item was the summer festival (8.8.2026).",
+      "status": "nothing-found",
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "MTW",
@@ -274,9 +274,9 @@
       ],
       "url": "https://www.mtwclub.de/programm-2/",
       "howToRead": "club-site",
-      "notes": "One page per night. WE ARE ONE, Brave Events, psytrance, schranz.",
+      "notes": "One page per night. WE ARE ONE, Brave Events, psytrance, schranz. On 14.12.2026 the programme only listed December; WE ARE ONE's MTW nights in 2027 are on weareonekollektiv.de. \"POLYMANIE - TEKK\" (16.1.) and \"BRAVE x MTW 2027 Opening\" (27.2.) were only on Xceed. Also hosts pop/hip hop nights (Christmas Clash Party, K-Pop): leave out.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Hafen 2",
@@ -286,9 +286,9 @@
       ],
       "url": "https://www.hafen2.net/",
       "howToRead": "browser",
-      "notes": "Mostly concerts and film, sometimes aftershow parties. Winter break 21.12.–16.01.",
+      "notes": "Mostly concerts and film, sometimes aftershow parties. Winter break 21.12.–16.01. No parties listed until end of February (checked 14.12.2026).",
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "ROOF 175",
@@ -298,9 +298,9 @@
       ],
       "url": "https://www.facebook.com/Roof175/events",
       "howToRead": "xceed",
-      "notes": "Rheinallee 175. No own website. The Facebook events page can be read without login. On 10.12.2026 it only listed rouGh cure (26.12.); the other ROOF nights were only on Xceed, so they are left out. Check again, more may appear.",
+      "notes": "Rheinallee 175. No own website. The Facebook events page can be read without login. On 10.12. and 14.12.2026 it only listed rouGh cure (26.12.); the other ROOF nights (Tormentum 19.12., NYE 31.12., Kurioses Beben 2.1., endless energy 8.1.) were only on Xceed, so they are left out. Check again, more may appear.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Bellini Club",
@@ -310,9 +310,9 @@
       ],
       "url": "https://www.facebook.com/belliniclubmainz/events/",
       "howToRead": "fb",
-      "notes": "No own website. The Facebook events page lists all nights and can be read without login. Link the single Facebook event.",
+      "notes": "Rheinallee 159. No own website. The Facebook events page lists the club's own nights and can be read without login. Link the single Facebook event. Nights by outside crews can be missing there (TNG Bday Bash 19.12.2026 was only on Xceed). Raging Night Owls run techno nights here.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Altes Postlager / Bürro",
@@ -322,9 +322,9 @@
       ],
       "url": "https://altespostlager.de/programm/",
       "howToRead": "club-site",
-      "notes": "Mombacher Straße 11-15. Bürro is its second floor. Own programme page (added on David's request 11.12.2026) lists every night with doors time, lineup and price, but has no single event pages, so link the programme page. Most nights are mixed/mainstream (Time Travel, 80s, Ü30 hip hop, Silvester with one house & techno floor) and are left out; rave nights like HELIX go in. Own tickets: altespostlagermainz.ticket.io. Facebook events page (facebook.com/altespostlager/events) also works. The Bürro night on 26.12. is not on the programme, so it stays out.",
+      "notes": "Mombacher Straße 11-15. Bürro is its second floor. Own programme page (added on David's request 11.12.2026) lists every night with doors time, lineup and price, but has no single event pages, so link the programme page. Most nights are mixed/mainstream (Time Travel, 80s, Ü30 hip hop, Silvester with one house & techno floor) and are left out; rave nights like HELIX go in. Own tickets: altespostlagermainz.ticket.io. Facebook events page (facebook.com/altespostlager/events) also works. The Bürro night on 26.12. is not on the programme, so it stays out. On 14.12.2026 the programme ran to 30.1.2027 with no rave nights.",
       "status": "ok",
-      "lastChecked": "2026-12-11"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Schick",
@@ -334,10 +334,10 @@
       ],
       "url": "https://www.facebook.com/schick.mainz/events",
       "howToRead": "fb",
-      "notes": "Kaiserstraße 15. Dom Waits nights: Dirtline (UK garage/bass), London Groove (DnB/breaks). No own website. Facebook events page readable without login (London Groove 29.01. was not listed yet on 10.12.2026).",
+      "notes": "Kaiserstraße 15. Dom Waits nights: Dirtline (UK garage/bass), London Groove (DnB/breaks). No own website. Facebook events page readable without login (London Groove 29.01. was not listed yet on 10.12. or 14.12.2026). Also EinKlang Open Session (monthly, electronic), Kontrast Musik (deep house/dub techno). LeFonque Club is hip hop/funk and Schick That Swing is swing: leave out.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Beben",
@@ -347,10 +347,10 @@
       ],
       "url": "https://www.facebook.com/beben.mainz/events",
       "howToRead": "fb",
-      "notes": "Hintere Bleiche 8. No own website; its Linktree says all events are on Facebook (readable without login). DnB: Der Gebrochene Freitag, DnBaddies. Also Technophil.",
+      "notes": "Hintere Bleiche 8. No own website; its Linktree says all events are on Facebook (readable without login). DnB: Der Gebrochene Freitag, DnBaddies. Also Technophil. Leave out the dark wave/goth nights (Nachtstrom), metalcore nights and bebenLIVE concerts. \"Drift\" on 26.2.2027 is still to be checked.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Dorett",
@@ -360,9 +360,9 @@
       ],
       "url": "https://dorett-mainz.blogspot.com/p/blog-page_1936.html",
       "howToRead": "browser",
-      "notes": "Zanggasse 36. Small house nights. Own blog with a Google calendar, which was empty on 10.12.2026; Facebook events are old. Quimera night left out.",
+      "notes": "Zanggasse 36. Small house nights. Own blog with a Google calendar, which was empty on 10.12. and 14.12.2026; Facebook events are old. Quimera night left out.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Haus Mainusch",
@@ -372,9 +372,9 @@
       ],
       "url": "https://haus-mainusch.de/",
       "howToRead": "browser",
-      "notes": "DIY house on the university campus. No parties listed on 10.12.2026. Links to more DIY places.",
+      "notes": "DIY house on the university campus. No parties listed on 10.12. or 14.12.2026 (only ANTIQ* Café dates). Links to more DIY places.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "KUZ Mainz",
@@ -382,11 +382,11 @@
       "cities": [
         "Mainz"
       ],
-      "url": "",
-      "howToRead": "unknown",
-      "notes": "Not checked yet.",
-      "status": "not-checked",
-      "lastChecked": "2026-12-10"
+      "url": "https://www.kuz.de/",
+      "howToRead": "browser",
+      "notes": "Kulturzentrum Mainz, Dagobertstraße 20B. On 14.12.2026 www.kuz.de failed with a certificate error, so it could not be read. Third-party listings show mostly Ü30, 90s/2000s, schlager and queer pop parties; electronic nights come through HELIX (HELIX x KUZ on 16.10.2026), so watch HELIX.",
+      "status": "not-read",
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Schlachthof Wiesbaden",
@@ -396,9 +396,9 @@
       ],
       "url": "https://schlachthof-wiesbaden.de/",
       "howToRead": "browser",
-      "notes": "Home page lists concerts with links to each event. Club nights (Tacheles, Kollektiv Fünfsinn, R1, WE ARE ONE) do not always show in that list: check their /events/ pages and the crews below. Kesselhaus and Box host techno nights.",
+      "notes": "Home page lists concerts with links to each event. Club nights (Tacheles, Kollektiv Fünfsinn, R1, WE ARE ONE) do not always show in that list: check their /events/ pages and the crews below. Kesselhaus and Box host techno nights. On 14.12.2026 no electronic nights were listed after New Year (until end of February).",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Kreativfabrik Wiesbaden",
@@ -408,10 +408,10 @@
       ],
       "url": "https://kreativfabrik-wiesbaden.de/veranstaltungen/liste/?tribe-bar-date=2026-12-24",
       "howToRead": "browser",
-      "notes": "Change the date in the URL to page forward (one page = about 5 weeks). One page per event. Electronic nights: Dunkle Dizko Axion, Kollektiv am Arsch, Disco Baby, Equinox (latin tech, trance, DnB). \"Der Gebrochene Freitag\" (DnB) runs here.",
+      "notes": "Change the date in the URL to page forward (one page = about 5 weeks). One page per event. Electronic nights: Dunkle Dizko Axion, Kollektiv am Arsch, Disco Baby, Equinox (latin tech, trance, DnB). \"Der Gebrochene Freitag\" (DnB) runs here. The Frequenz Kollektiv (tech house to trance) has also played here. \"Disco, Baby!\" (24.12.2026) is disco hits: leave out.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Kulturpalast Wiesbaden",
@@ -421,9 +421,9 @@
       ],
       "url": "https://kulturpalast-wiesbaden.de/programm/",
       "howToRead": "browser",
-      "notes": "Reopened. Only concerts on 10.12.2026.",
+      "notes": "Reopened. Only concerts on 10.12. and 14.12.2026.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Schlosskeller",
@@ -433,10 +433,10 @@
       ],
       "url": "https://www.schlosskeller-darmstadt.de/",
       "howToRead": "browser",
-      "notes": "Program on the home page. The date comes AFTER each event text. No start times. Hosts beat.stay.love (DnB + techno).",
+      "notes": "Program on the home page. The date comes AFTER each event text. No start times. Hosts beat.stay.love (DnB + techno). Bombeo (latin house, bounce) and the Silvester party \"Glitzer + Krawall\" (no music named) were left out on 14.12.2026.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Centralstation",
@@ -446,9 +446,9 @@
       ],
       "url": "https://centralstation-darmstadt.de/",
       "howToRead": "browser",
-      "notes": "Mostly concerts and comedy, some house parties.",
+      "notes": "Mostly concerts and comedy, some house parties. Free DJ evenings in the bar between the years (\"Vater, Mutter, Kind\"): only the house ones go in. The home page list only reaches about four weeks ahead.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Oetinger Villa",
@@ -470,9 +470,9 @@
       ],
       "url": "https://806qm.de/",
       "howToRead": "browser",
-      "notes": "Student culture venue at TU Darmstadt, basement for parties and concerts. On 10.12.2026 only one rock concert listed (12.12.), no parties until the new semester.",
+      "notes": "Student culture venue at TU Darmstadt, basement for parties and concerts. On 10.12.2026 only one rock concert listed (12.12.), no parties until the new semester. On 14.12.2026 \"Homecoming /w heineraudio\" (23.–24.12.) was listed without any music, time or price, so it is left out.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Galerie Kurzweil",
@@ -482,9 +482,9 @@
       ],
       "url": "https://www.krzwl.de/",
       "howToRead": "browser",
-      "notes": "Bismarckstraße 133A. Darmstadt's main house/techno club. Full programme on the home page (date, start time, lineup); no single event pages, so link the home page. Ticket links on the site mostly go to Xceed (do not use), some to the organizer's own ticket.io shop. Instagram galeriekurzweil, Facebook GalerieKurzweil.",
+      "notes": "Bismarckstraße 133A. Darmstadt's main house/techno club. Full programme on the home page (date, start time, lineup); no single event pages, so link the home page. Ticket links on the site mostly go to Xceed (do not use), some to the organizer's own ticket.io shop. Instagram galeriekurzweil, Facebook GalerieKurzweil. Pregame nights (pregame.ticket.io) have a house/techno floor and a hip hop floor, so they stay out. On 14.12.2026 nothing was listed after New Year.",
       "status": "ok",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Goldene Krone",
@@ -494,9 +494,9 @@
       ],
       "url": "https://www.goldene-krone.de/",
       "howToRead": "browser",
-      "notes": "Kneipe, Disko, Saal and Rockybar. Mostly rock, indie, karaoke and 16+ parties; now and then a rave in the Saal (New Years Rave 9.1.2027: bounce, schranz, hardtechno) and house in the Rockybar. One page per event.",
+      "notes": "Kneipe, Disko, Saal and Rockybar. Mostly rock, indie, karaoke and 16+ parties; now and then a rave in the Saal (New Years Rave 9.1.2027: bounce, schranz, hardtechno) and house in the Rockybar. One page per event. The list page shows the music per night; time and price are only on the night's own page. Bloodmoon (techno, 13.2.2027) is the next rave.",
       "status": "ok",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Weststadtcafé",
@@ -528,11 +528,11 @@
       "cities": [
         "Darmstadt"
       ],
-      "url": "",
-      "howToRead": "unknown",
-      "notes": "Culture venue, mostly concerts. Own website not checked yet.",
-      "status": "not-checked",
-      "lastChecked": "2026-12-10"
+      "url": "https://www.knabenschule.de/",
+      "howToRead": "fetch",
+      "notes": "Ludwigshöhstraße 42. Culture venue: cover bands, punk, jazz/funk, a French disco night and a reggae party; no electronic nights until end of February (checked 14.12.2026).",
+      "status": "nothing-found",
+      "lastChecked": "2026-12-14"
     },
     {
       "name": "Metzgerstraße 8",
@@ -541,10 +541,10 @@
         "Hanau"
       ],
       "url": "https://de-de.facebook.com/metzgerstrasse.hanau",
-      "howToRead": "unknown",
-      "notes": "Facebook only. Not checked yet.",
-      "status": "not-checked",
-      "lastChecked": "2026-12-10"
+      "howToRead": "browser",
+      "notes": "AKZ Metzgerstraße, culture centre. Facebook only, no own website found. On 14.12.2026 WebFetch only got the page title; searches showed only concerts, no electronic nights. Try the Facebook page in the browser next time. No Hanau crew or electronic club night was found in this run.",
+      "status": "not-read",
+      "lastChecked": "2026-12-14"
     }
   ],
   "crews": [
@@ -657,9 +657,9 @@
       "url": "https://www.we-are-together.net/",
       "website": "https://www.we-are-together.net/",
       "howToRead": "club-site",
-      "notes": "Own website lists every Heat night at Adam Riese and ZOOM (techno, schranz, trance), one page per night. Tickets: watxheat069.ticket.io.",
+      "notes": "Own website lists every Heat night at Adam Riese and ZOOM (techno, schranz, trance), one page per night. Tickets: watxheat069.ticket.io. The list page shows no music or times; the ZOOM page of a night has the time. \"Heat x Half Night Long x Paracek & DJ Dreckisch\" (ZOOM, 19.2.2027) was on ZOOM's page without music and not yet on the own site on 14.12.2026.",
       "status": "ok",
-      "lastChecked": "2026-12-12",
+      "lastChecked": "2026-12-14",
       "visit": true
     },
     {
@@ -672,10 +672,10 @@
       ],
       "url": "https://www.weareonekollektiv.de/tickets",
       "website": "https://www.weareonekollektiv.de/",
-      "howToRead": "ra",
-      "notes": "Trance/techno at MTW, K39 and Schlachthof.",
+      "howToRead": "club-site",
+      "notes": "Trance/techno at MTW, K39 and Schlachthof. The /tickets page lists every night with a page per night (weareonekollektiv.de/events/<year>/...). Also the Wednesday series \"HARD FEIERABEND.\" at Pracht (bounce, hardtechno, tekk, from 21 Uhr, every two weeks), tickets weareone.ticket.io. \"069 TANZHAUS\" (Tanzhaus West, 19.2.2027) had no details yet on 14.12.2026.",
       "status": "ok",
-      "lastChecked": "2026-12-12",
+      "lastChecked": "2026-12-14",
       "visit": true
     },
     {
@@ -713,9 +713,9 @@
       "url": "https://helixevents.de/",
       "website": "https://helixevents.de/",
       "howToRead": "club-site",
-      "notes": "Trance and hard techno, Altes Postlager.",
+      "notes": "Trance and hard techno, Altes Postlager. Also plays ROOF 175, KUZ Mainz and open airs in Mainz-Kastel. On 14.12.2026 the website said \"Nächstes Event folgt in Kürze\" (no dates).",
       "status": "ok",
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-14",
       "visit": true
     },
     {
@@ -779,9 +779,9 @@
       ],
       "url": "https://technoclub.ticket.io/",
       "howToRead": "club-site",
-      "notes": "Talla 2XLC's long-running techno/trance series, now e.g. We Call It Techno at Galerie Kurzweil. Own ticket shop lists the nights.",
+      "notes": "Talla 2XLC's long-running techno/trance series, now e.g. We Call It Techno at Galerie Kurzweil. Own ticket shop lists the nights. On 14.12.2026: \"We love Technoclub – Das Festival\" on 27.12.2026, 21 Uhr, Euro Palace (Peter-Sander-Straße 39, Mainz-Kastel = Wiesbaden), 4 floors, from 25 €; left out because the page names no music and no line-up yet. Add it when it does.",
       "status": "ok",
-      "lastChecked": "2026-12-10",
+      "lastChecked": "2026-12-14",
       "visit": true
     },
     {
@@ -832,9 +832,9 @@
       "url": "https://www.instagram.com/eddytudeandfriends",
       "instagram": "https://www.instagram.com/eddytudeandfriends",
       "howToRead": "fb",
-      "notes": "Techno, trance, bounce at Adam Riese. Own ticket shop eddytude.ticket.io lists each night.",
+      "notes": "Techno, trance, bounce at Adam Riese. Own ticket shop eddytude.ticket.io lists each night (also the EDDYCTION nights).",
       "status": "ok",
-      "lastChecked": "2026-12-12",
+      "lastChecked": "2026-12-14",
       "visit": true
     },
     {
@@ -861,10 +861,10 @@
       "url": "https://www.instagram.com/kollektivestanzen/",
       "instagram": "https://www.instagram.com/kollektivestanzen/",
       "howToRead": "browser",
-      "notes": "Instagram @kollektivestanzen (\"Kollektives Tanzen\"). Free outdoor raves in Mainz and Mainz-Kastel (Kastel counts as Wiesbaden), e.g. \"Rave am Rhein\" on the Kransand next to the Theodor-Heuss-Brücke (12.12.2026). The profile page needs a login, but single posts (instagram.com/kollektivestanzen/p/...) open in the Playwright browser without login: close the sign-up pop-up and read the caption. Find post links with WebSearch for \"kollektivestanzen\". No own website or Facebook found yet. Works with EinKlang e.V. DJs.",
+      "notes": "Instagram @kollektivestanzen (\"Kollektives Tanzen\"). Free outdoor raves in Mainz and Mainz-Kastel (Kastel counts as Wiesbaden), e.g. \"Rave am Rhein\" on the Kransand next to the Theodor-Heuss-Brücke (12.12.2026). The profile page needs a login, but single posts (instagram.com/kollektivestanzen/p/...) open in the Playwright browser without login: close the sign-up pop-up and read the caption. Find post links with WebSearch for \"kollektivestanzen\". No own website or Facebook found yet. Works with EinKlang e.V. DJs. On 14.12.2026 WebSearch found no new posts.",
       "oneOffs": true,
       "status": "ok",
-      "lastChecked": "2026-12-12",
+      "lastChecked": "2026-12-14",
       "visit": true
     },
     {
@@ -878,11 +878,11 @@
       "instagram": "https://www.instagram.com/einklang.ev/",
       "facebook": "https://www.facebook.com/EinKlangeVmz/",
       "website": "https://einklangev.de/",
-      "howToRead": "unknown",
-      "notes": "Non-profit association for electronic music in Mainz. Runs free outdoor raves (RheinSession on the Rhine bank near the Theodor-Heuss-Brücke, earlier on the Rheinwiesen Mainz-Kastel; bring your own drinks) and the club night EinKlang OpenSession at Schick (next: 19.12.2026, 22-4 Uhr). Website einklangev.de has no event list. Also facebook.com/EinKlangeVmz (blocked for WebFetch, try the browser) and t.me/EinKlangev. Schick nights: link Schick's own page as usual.",
+      "howToRead": "fb",
+      "notes": "Non-profit association for electronic music in Mainz. Runs free outdoor raves (RheinSession on the Rhine bank near the Theodor-Heuss-Brücke, earlier on the Rheinwiesen Mainz-Kastel; bring your own drinks), campus events at JGU and the monthly club night EinKlang Open Session at Schick (Saturdays, doors 19:30, DJs from 22 Uhr). Website einklangev.de has no event list. The Facebook events page facebook.com/EinKlangeVmz/events opens in the browser without login and lists all dates (checked 14.12.2026: Open Sessions 19.12., 16.1., 20.2., 20.3., 17.4.). Also t.me/EinKlangev. Schick nights: link the Schick Facebook event as usual. No outdoor rave announced for winter.",
       "oneOffs": true,
-      "status": "not-checked",
-      "lastChecked": "2026-12-12",
+      "status": "ok",
+      "lastChecked": "2026-12-14",
       "visit": true
     },
     {
@@ -893,14 +893,152 @@
       ],
       "url": "https://www.instagram.com/basskulturdarmstadt/",
       "instagram": "https://www.instagram.com/basskulturdarmstadt/",
-      "facebook": "https://www.facebook.com/basskulturdnb/",
       "howToRead": "browser",
-      "notes": "Darmstadt collective (David's tip, 12.12.2026). Instagram @basskulturdarmstadt, Facebook facebook.com/basskulturdnb (drum & bass, psytrance, techno, rave, electro, reggae, dancehall). Raves and one-off events. The Instagram profile needs a login, but single posts (instagram.com/basskulturdarmstadt/p/...) usually open in the browser without one; find them with WebSearch for \"basskulturdarmstadt\". Facebook was not readable with WebFetch (robots), so try the browser. Reggae/dancehall-only nights stay out (rule 2).",
+      "notes": "Darmstadt collective (David's tip, 12.12.2026). Instagram @basskulturdarmstadt (drum & bass, psytrance, techno, rave, electro, reggae, dancehall). Raves and one-off events. The Instagram profile needs a login, but single posts (instagram.com/basskulturdarmstadt/p/...) usually open in the browser without one; find them with WebSearch for \"basskulturdarmstadt\" (on 14.12.2026 the search found no posts). facebook.com/basskulturdnb is NOT this crew: it belongs to a Basskultur DnB crew from Reutlingen/Albstadt (Baden-Württemberg), so it was removed on 14.12.2026. Reggae/dancehall-only nights stay out (rule 2).",
       "dnb": true,
       "oneOffs": true,
-      "status": "not-checked",
-      "lastChecked": "2026-12-12",
+      "status": "not-read",
+      "lastChecked": "2026-12-14",
       "visit": true
+    },
+    {
+      "name": "Raging Night Owls (RNO)",
+      "type": "crew",
+      "cities": [
+        "Mainz"
+      ],
+      "url": "https://www.instagram.com/r.n.o_techno/",
+      "instagram": "https://www.instagram.com/r.n.o_techno/",
+      "howToRead": "fb",
+      "notes": "Mainz crew for techno, dark techno and hardtechno (up to hardtekk), nights at Bellini Club (2 Years RNO with Pappenheimer on 6.2.2027, with Druckbetrieb on 14.11.2026). The Bellini Facebook event names them as co-host. Instagram handle @r.n.o_techno comes from an event listing and was not opened (login wall). Their nights show up on the Bellini Facebook events page.",
+      "status": "ok",
+      "lastChecked": "2026-12-14",
+      "visit": false
+    },
+    {
+      "name": "Kontrast Musik",
+      "type": "crew",
+      "cities": [
+        "Mainz"
+      ],
+      "url": "https://www.instagram.com/kontrastmusikmainz/",
+      "instagram": "https://www.instagram.com/kontrastmusikmainz/",
+      "howToRead": "fb",
+      "notes": "Mainz artist collective for deep electronic music: deep house, dub techno, Detroit. Nights at Schick (9.1.2027). Instagram linked from the Schick Facebook event. Their nights are on the Schick Facebook events page.",
+      "status": "ok",
+      "lastChecked": "2026-12-14",
+      "visit": false
+    },
+    {
+      "name": "LICVID",
+      "type": "crew",
+      "cities": [
+        "Mainz"
+      ],
+      "url": "https://xceed.me/de/mainz/event/licvid-x-kurioses-beben/240613",
+      "howToRead": "xceed",
+      "notes": "Mainz techno collective since 2020: hard techno, dark techno, schranz, at ROOF 175 (also with Vollgaaas, MEIHT and Kurioses Beben). No own Instagram, Facebook or website found on 14.12.2026; the url is an old Xceed event (finding only, never a link for the site). Their nights mostly sell only on Xceed, so they stay out until an own page lists them.",
+      "status": "no-own-link",
+      "lastChecked": "2026-12-14",
+      "visit": false
+    },
+    {
+      "name": "Kurioses Beben",
+      "type": "crew",
+      "cities": [
+        "Mainz"
+      ],
+      "url": "https://xceed.me/de/mainz/event/licvid-x-kurioses-beben/240613",
+      "howToRead": "xceed",
+      "notes": "Mainz crew for techno, hard techno and acid techno at ROOF 175 (\"KURIOSES BEBEN – HELLO 2027\" on 2.1.2027 was only on Xceed). No own channel found on 14.12.2026; the url is an Xceed event (finding only).",
+      "status": "no-own-link",
+      "lastChecked": "2026-12-14",
+      "visit": false
+    },
+    {
+      "name": "Tormentum",
+      "type": "crew",
+      "cities": [
+        "Mainz"
+      ],
+      "url": "https://xceed.me/de/mainz/event/tormentum-summer-fest-2026-1/224231",
+      "howToRead": "xceed",
+      "notes": "Hardcore, uptempo and hardstyle parties at ROOF 175 (\"4 Years of Tormentum w/ Ruffneck\" on 19.12.2026 only on Xceed). No own channel found on 14.12.2026; the url is an Xceed event (finding only).",
+      "status": "no-own-link",
+      "lastChecked": "2026-12-14",
+      "visit": false
+    },
+    {
+      "name": "Frequenz Kollektiv",
+      "type": "crew",
+      "cities": [
+        "Wiesbaden"
+      ],
+      "url": "https://www.instagram.com/frequenz.kollektiv",
+      "instagram": "https://www.instagram.com/frequenz.kollektiv",
+      "howToRead": "browser",
+      "notes": "Wiesbaden collective, tech house to techno, trance and groove. Played Kreativfabrik (\"Lift Off x Frequenz\", 24.7.2026). Instagram handle from an event listing, profile behind login. Nights at Kreativfabrik show up on its own programme.",
+      "status": "ok",
+      "lastChecked": "2026-12-14",
+      "visit": false
+    },
+    {
+      "name": "IntenseBassBox (IBB)",
+      "type": "crew",
+      "cities": [
+        "Frankfurt"
+      ],
+      "url": "https://www.instagram.com/intensebassbox",
+      "instagram": "https://www.instagram.com/intensebassbox",
+      "howToRead": "browser",
+      "notes": "Frankfurt bass crew: dubstep, UK sounds, jungle and drum & bass (100–170 bpm), also a radio show on Radio X. Runs its own parties (yearly Soliparty at Disco Zwei, city not confirmed). Instagram profile needs a login; find posts with WebSearch for \"intensebassbox\". No upcoming night found on 14.12.2026.",
+      "dnb": true,
+      "status": "not-read",
+      "lastChecked": "2026-12-14",
+      "visit": true
+    },
+    {
+      "name": "Unterholz",
+      "type": "crew",
+      "cities": [
+        "Wiesbaden",
+        "Mainz"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Psytrance crew (night psy, forest, dark forest, twilight) around DJ Plexigo, gatherings in the forests around Wiesbaden since 2013 (\"Unterholz OA\") and \"Unterholz Explora\" in Mainz. Dates show up on soundcloud.com/plexigo (a DJ page, not the crew's own channel). No own Instagram, Facebook or website found on 14.12.2026. Unterholz DJs play the P.U.R.E. Psy Sangoma nights at MTW. Mostly an open-air (spring/summer) crew.",
+      "oneOffs": true,
+      "status": "no-own-link",
+      "lastChecked": "2026-12-14",
+      "visit": false
+    },
+    {
+      "name": "Perception Kollektiv",
+      "type": "crew",
+      "cities": [
+        "Darmstadt"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Darmstadt collective for driving techno. Plays Galerie Kurzweil, Schlosskeller (beat.stay.love x Perception, 18.4.2026), Goldene Krone and Bellini Mainz; ran Summer Grooves (indoor and outdoor) at Galerie Kurzweil with Heineraudio and beat.stay.love on 22.–23.8.2026. No own channel found on 14.12.2026.",
+      "oneOffs": true,
+      "status": "no-own-link",
+      "lastChecked": "2026-12-14",
+      "visit": false
+    },
+    {
+      "name": "MIMIK",
+      "type": "crew",
+      "cities": [
+        "Wiesbaden",
+        "Mainz"
+      ],
+      "url": "https://soundcloud.com/mimik-official",
+      "howToRead": "unknown",
+      "notes": "Wiesbaden house, deep house and techno collective (\"MIMIK Arise\" at Schlachthof/Kesselhaus, also Heaven and Basement Wiesbaden). Only a SoundCloud page found on 14.12.2026, no Instagram or Facebook yet.",
+      "status": "no-own-link",
+      "lastChecked": "2026-12-14",
+      "visit": false
     }
   ],
   "locations": [],
