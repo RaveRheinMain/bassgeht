@@ -94,7 +94,7 @@
       "notes": "Best single source: full program with times, genres, line-ups and prices on the home page. Regular DnB night PRESTO, bass night BACK2BASS, and (every two months or so) the hardcore jungle/DnB night Bass³ Saturnalia with DJ Stelze. On 14.12.2026 the programme only went up to New Year.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Robert Johnson",
@@ -106,7 +106,7 @@
       "howToRead": "club-site",
       "notes": "Program for months ahead, but no start times (shown as \"Uhrzeit folgt\"). Same address as MTW: Nordring 131. Read it in the browser (WebFetch only gets the menu).",
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Tanzhaus West",
@@ -119,7 +119,7 @@
       "notes": "Program with one page per night (tanzhaus-west.de/veranstaltungen/...). Has nights RA does not list. Hosts KONKRETE (DnB) floors. Many nights are listed early with \"tba.\" and no music or line-up (on 14.12.2026: APEX 9.1., HARD BOCK DRAUF 15.1., MOVE 23.1., RAWK 29.1., KUDDELMUDDEL 5.2.): add them once the night's page names the music.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Tokonoma Club",
@@ -131,7 +131,7 @@
       "howToRead": "browser",
       "notes": "Own site with one page per night (#/event/...). Times on the own site can differ from RA: the own site wins. The events list only appears after clicking EVENTS in the menu; single event pages load directly (click \"VIEW ALL\" for the full line-up). Club Bizarre is a queer club night with no music named, so it stays out for now.",
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Adam Riese",
@@ -155,7 +155,7 @@
       "howToRead": "browser",
       "notes": "House nights, several per week. Event pages are pracht.bar/event/<same number as on RA>. (barpracht.de no longer belongs to the club.) The own list only went to 31.12. on 14.12.2026; WE ARE ONE's Wednesday \"HARD FEIERABEND.\" nights at Pracht are on weareonekollektiv.de.",
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Elfer Club",
@@ -276,7 +276,7 @@
       "howToRead": "club-site",
       "notes": "One page per night. WE ARE ONE, Brave Events, psytrance, schranz. On 14.12.2026 the programme only listed December; WE ARE ONE's MTW nights in 2027 are on weareonekollektiv.de. \"POLYMANIE - TEKK\" (16.1.) and \"BRAVE x MTW 2027 Opening\" (27.2.) were only on Xceed. Also hosts pop/hip hop nights (Christmas Clash Party, K-Pop): leave out.",
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Hafen 2",
@@ -337,7 +337,7 @@
       "notes": "Kaiserstraße 15. Dom Waits nights: Dirtline (UK garage/bass), London Groove (DnB/breaks). No own website. Facebook events page readable without login (London Groove 29.01. was not listed yet on 10.12. or 14.12.2026). Also EinKlang Open Session (monthly, electronic), Kontrast Musik (deep house/dub techno). LeFonque Club is hip hop/funk and Schick That Swing is swing: leave out.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Beben",
@@ -436,7 +436,7 @@
       "notes": "Program on the home page. The date comes AFTER each event text. No start times. Hosts beat.stay.love (DnB + techno). Bombeo (latin house, bounce) and the Silvester party \"Glitzer + Krawall\" (no music named) were left out on 14.12.2026.",
       "dnb": true,
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Centralstation",
@@ -448,7 +448,7 @@
       "howToRead": "browser",
       "notes": "Mostly concerts and comedy, some house parties. Free DJ evenings in the bar between the years (\"Vater, Mutter, Kind\"): only the house ones go in. The home page list only reaches about four weeks ahead.",
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Oetinger Villa",
@@ -484,7 +484,7 @@
       "howToRead": "browser",
       "notes": "Bismarckstraße 133A. Darmstadt's main house/techno club. Full programme on the home page (date, start time, lineup); no single event pages, so link the home page. Ticket links on the site mostly go to Xceed (do not use), some to the organizer's own ticket.io shop. Instagram galeriekurzweil, Facebook GalerieKurzweil. Pregame nights (pregame.ticket.io) have a house/techno floor and a hip hop floor, so they stay out. On 14.12.2026 nothing was listed after New Year.",
       "status": "ok",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "name": "Goldene Krone",
@@ -659,7 +659,7 @@
       "howToRead": "club-site",
       "notes": "Own website lists every Heat night at Adam Riese and ZOOM (techno, schranz, trance), one page per night. Tickets: watxheat069.ticket.io. The list page shows no music or times; the ZOOM page of a night has the time. \"Heat x Half Night Long x Paracek & DJ Dreckisch\" (ZOOM, 19.2.2027) was on ZOOM's page without music and not yet on the own site on 14.12.2026.",
       "status": "ok",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "visit": true
     },
     {
@@ -675,7 +675,7 @@
       "howToRead": "club-site",
       "notes": "Trance/techno at MTW, K39 and Schlachthof. The /tickets page lists every night with a page per night (weareonekollektiv.de/events/<year>/...). Also the Wednesday series \"HARD FEIERABEND.\" at Pracht (bounce, hardtechno, tekk, from 21 Uhr, every two weeks), tickets weareone.ticket.io. \"069 TANZHAUS\" (Tanzhaus West, 19.2.2027) had no details yet on 14.12.2026.",
       "status": "ok",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "visit": true
     },
     {

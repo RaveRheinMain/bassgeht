@@ -67,7 +67,7 @@
       "description": "Feierabend-Clubnacht mit Groove, Tech House und Melodic House.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603120",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -95,7 +95,7 @@
       "description": "Drei Räume: Robert Johnson, Neu! und MTW. Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -115,7 +115,7 @@
       "ticketUrl": "https://www.ztix.de/centralstation/events/in-der-bar-mit-buergerhouse-iOIriO",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/event/in-der-bar-mit-buergerhouse/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-18-pracht-addicted",
@@ -136,7 +136,7 @@
       "description": "Tech House und Minimal, erste Ausgabe der Reihe.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603143",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -157,7 +157,7 @@
         "Jonathan Kaspar",
         "Simon Dörken"
       ],
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -170,7 +170,8 @@
       "address": "Mainzer Landstraße 229",
       "genres": [
         "trance",
-        "techno"
+        "techno",
+        "bounce"
       ],
       "lineup": [
         "George Radsport",
@@ -191,7 +192,7 @@
       "ticketUrl": "https://eddytude.ticket.io/hKjec9DH/",
       "sourceName": "Eddytude & Friends (Veranstalter)",
       "sourceUrl": "https://eddytude.ticket.io/hKjec9DH/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-18-hard-bock-drauf",
@@ -223,7 +224,7 @@
       "ticketUrl": "https://stagedates.com/events/hard-bock-drauf-end-of-2026-tanzhaus-west-20261218-shupL",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hard-bock-drauf-48/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -250,7 +251,7 @@
       "price": null,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-45/253318",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-18-emom-2-years",
@@ -276,7 +277,7 @@
       "description": "Nur Live-Performances mit elektronischer Hardware.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-19-the-final-impuls",
@@ -291,7 +292,7 @@
       "description": "Die letzte Ausgabe: Groovy Driving Techno im Mainfloor, Maschinentechno auf dem Secret Floor. Startzeit steht nicht auf der Website.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -312,7 +313,7 @@
       "description": "All night long. Startzeit steht nicht auf der Club-Website.",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -329,7 +330,7 @@
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/p-u-r-e-psy-sangoma-night-19-12-26/",
       "lineup": [],
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -350,7 +351,7 @@
       "description": "Electro House und Indie Dance, früh am Abend.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-19-prachtnacht-lupe-republic",
@@ -369,10 +370,10 @@
         "kornël",
         "Ms. Romanow"
       ],
-      "description": "Ab 21.",
+      "description": "Deep House und Melodic House mit Lupe Republic aus Barcelona als Gast.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600357",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -393,7 +394,7 @@
       "description": "Elektronische Clubnacht des gemeinnützigen Vereins EinKlang: Newcomer-DJs legen zusammen mit den Residents auf. Einlass ab 19:30, DJs ab 22 Uhr.",
       "sourceName": "Schick auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1554845802253881/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-19-disco-boys",
@@ -402,7 +403,8 @@
       "city": "Darmstadt",
       "venue": "Centralstation",
       "genres": [
-        "house"
+        "house",
+        "disco"
       ],
       "lineup": [
         "The Disco Boys",
@@ -411,7 +413,7 @@
       "description": "Disco-Klassiker und House.",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/event/the-disco-boys/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -433,11 +435,12 @@
         "Misha"
       ],
       "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://watxheat069.ticket.io/",
+      "ticketUrl": "https://watxheat069.ticket.io/dHIVScXg/",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/heat-x-schranz-sesh-w-neon-graveyard-nachtigaller/",
-      "lastChecked": "2026-12-14",
-      "price": null
+      "lastChecked": "2026-12-15",
+      "price": 24,
+      "priceNote": "VVK 24 €"
     },
     {
       "id": "2026-12-19-we-are-one-hypertonie",
@@ -478,7 +481,7 @@
       "ticketUrl": "https://weeztix.shop/urq3zmyg",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2026/k39-19-12/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-19-berliner-naechte",
@@ -509,7 +512,7 @@
       "ticketUrl": "https://milchsackfabrik.ticket.io/bnDmVPQw/",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/berliner-naechte-26/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-15",
       "price": null
     },
     {
@@ -535,7 +538,7 @@
       "priceNote": "VVK 15 € / AK 20 €",
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/slpfnk-x-tokonoma/250370",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-19-back2bass",
@@ -545,7 +548,8 @@
       "venue": "Silbergold",
       "address": "Heiligkreuzgasse 22",
       "genres": [
-        "bass"
+        "bass",
+        "breakbeat"
       ],
       "lineup": [
         "Kanucia",
@@ -557,7 +561,7 @@
       "description": "Global Club, Breakbeat und Booty Bass.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-15"
     },
     {
       "id": "2026-12-24-rj-holy-amplifier",
