@@ -35,7 +35,7 @@
   var ENDPOINT = metaValue('bassgeht-form-endpoint');
   var SITEKEY = metaValue('bassgeht-turnstile-sitekey');
   var CONTACT = 'bassgeht@protonmail.com';
-  var RULES_URL = 'worker/bassgeht-submit.mjs?v=2026-12-14-genre';
+  var RULES_URL = 'worker/bassgeht-submit.mjs?v=2026-12-15-review';
   var enabled = Boolean(app && /^(https:\/\/|http:\/\/localhost[:/])[^\s]+$/.test(ENDPOINT) && SITEKEY); // http only for local tests
 
   // what app.js and the page need to know
@@ -214,7 +214,7 @@
     }
   };
 
-  var CITIES = ['Frankfurt', 'Offenbach', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Hanau'];
+  var CITIES = app.cities; // the same list and order as the city filters
   var LIMITS = { name: 120, venue: 80, address: 120, promoter: 80, price: 60, newGenre: 30, description: 400, note: 1000, sourceUrl: 500, ticketUrl: 500 };
   var FIELDS = ['name', 'date', 'startTime', 'endTime', 'city', 'venue', 'address', 'genres', 'newGenre', 'lineup', 'price', 'sourceUrl', 'ticketUrl', 'promoter', 'description'];
 
@@ -245,9 +245,7 @@
 
   // ---------- Values of an event as the form shows them ----------
 
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  var pad = app.pad, isoDate = app.isoDate, addDays = app.addDays;
 
   // Dates and times always show German style, DD.MM.YYYY and 24-hour HH:MM, whatever
   // language the browser has. Inside the form (and to the Worker) they stay
@@ -269,7 +267,7 @@
         /^(\d{2})(\d{2})(\d{2}|\d{4})?$/.exec(s);
       if (!m) return s;
       d = +m[1]; mo = +m[2];
-      var today = new Date();
+      var today = app.now();
       today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
       if (m[3]) y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
       else y = new Date(today.getFullYear(), mo - 1, d) < today ? today.getFullYear() + 1 : today.getFullYear();
@@ -407,7 +405,7 @@
       '<div class="chips form-chips" role="' + (type === 'radio' ? 'radiogroup' : 'group') + '" aria-labelledby="l-' + key + '"' +
         describedBy(key, key === 'genres') + '>' +
         options.map(function (o, i) {
-          return '<label class="chip" style="--c:' + colorFn(o) + '">' +
+          return '<label class="chip" style="--c:' + esc(colorFn(o)) + '">' +
             '<input type="' + type + '" name="' + key + '" value="' + esc(o) + '"' + (chosen.indexOf(o) !== -1 ? ' checked' : '') +
             (i === 0 ? ' id="f-' + key + '"' : '') + '>' + esc(labelFn(o)) + '</label>';
         }).join('') +
@@ -430,7 +428,6 @@
   function render() {
     var c = current;
     var isEdit = c.kind === 'edit';
-    dlg.style.setProperty('--c', 'var(--paper)');
 
     if (c.status === 'done') {
       inner.innerHTML =
@@ -447,7 +444,7 @@
     }
 
     var e = isEdit ? app.findEvent(c.id) : null;
-    var today = new Date();
+    var today = app.now();
     var minDate = isoDate(addDays(today, isEdit ? -1 : 0));
     var maxDate = isoDate(addDays(today, 365));
     var removing = isEdit && c.values.remove;
@@ -474,8 +471,8 @@
       group('groupWhen', '02',
         '<div class="form-row form-row-when">' +
           field('date', dateInput(minDate, maxDate), { required: true, cls: 'f-date' }) +
-          field('startTime', textInput('startTime', 'text', { show: String, attrs: timeAttrs() }), { cls: 'f-time' }) +
-          field('endTime', textInput('endTime', 'text', { show: String, attrs: timeAttrs() }), { cls: 'f-time' }) +
+          field('startTime', textInput('startTime', 'text', { show: String, attrs: timeAttrs() })) +
+          field('endTime', textInput('endTime', 'text', { show: String, attrs: timeAttrs() })) +
         '</div>' +
         '<p class="form-hint">' + esc(t('timeHint')) + '</p>'
       ) +
@@ -644,6 +641,15 @@
     });
   }
 
+  // gives up after a while, so the button never stays on "Wird geschickt …"
+  var WAIT_MS = 30000;
+  function withTimeout(promise, code, onTimeout) {
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { if (onTimeout) onTimeout(); reject(new Error(code)); }, WAIT_MS);
+      promise.then(function (v) { clearTimeout(timer); resolve(v); }, function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
   function submit() {
     readForm();
     var c = current;
@@ -661,18 +667,20 @@
     c.step = 'captcha';
     render();
 
-    getToken().then(function (token) {
+    withTimeout(getToken(), 'captcha', function () { settle(false, 'captcha'); }).then(function (token) {
       c.step = 'send';
       render();
       entry.token = token;
       entry.website = honeypot;
-      return fetch(ENDPOINT, {
+      var stop = window.AbortController ? new AbortController() : null;
+      return withTimeout(fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry)
+        body: JSON.stringify(entry),
+        signal: stop ? stop.signal : undefined
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (body) { return { status: r.status, body: body }; });
-      });
+      }), 'failed', function () { if (stop) stop.abort(); });
     }).then(function (res) {
       if (current !== c) return; // the visitor switched to another form meanwhile
       if (res.status === 200 && res.body.ok) {
@@ -714,9 +722,13 @@
     }
   }
 
+  // moves the focus to the message under the form, so screen readers read it out
   function focusStatus() {
     var s = $('form-status');
-    if (s) s.scrollIntoView({ block: 'center' });
+    if (!s) return;
+    s.setAttribute('tabindex', '-1');
+    s.focus({ preventScroll: true });
+    s.scrollIntoView({ block: 'center' });
   }
 
   // ---------- Opening and closing ----------
@@ -741,7 +753,7 @@
     dlg.classList.remove('closing');
     if (!dlg.open) {
       try { history.pushState({ bassgehtForm: true }, '', location.href); openedByUs = true; } catch (err) { openedByUs = false; }
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      dlg.showModal();
     }
     // focus the title, not the first field: on phones the keyboard would cover half the form at once
     var title = $('form-title');
@@ -753,15 +765,7 @@
   function close() {
     if (!dlg.open || dlg.classList.contains('closing')) return;
     readForm();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dlg.close(); return; }
-    dlg.classList.add('closing');
-    var finish = function () {
-      if (!dlg.classList.contains('closing')) return;
-      dlg.classList.remove('closing');
-      dlg.close();
-    };
-    dlg.addEventListener('animationend', finish, { once: true });
-    setTimeout(finish, 300);
+    app.closeDialog(dlg);
   }
 
   function onClosed() {
@@ -857,7 +861,6 @@
     }
   }
 
-  // a known venue: fill in its address (only if the address is still empty)
   // a field that was marked as wrong: take the mark away once it is edited
   function clearError(el) {
     var key = el.name;
@@ -882,6 +885,7 @@
     else if (name !== 'date' && /^\d{2}$/.test(v) && +v <= 24) el.value = v + ':';
   }
 
+  // a known venue: fill in its address (only if the address is still empty)
   function fillAddress() {
     var form = $('event-form');
     if (!form || !current) return;
@@ -895,7 +899,7 @@
       addr.value = known.address;
       current.values.address = known.address;
       if (!current.values.city) {
-        var radio = form.querySelector('input[name="city"][value="' + known.city + '"]');
+        var radio = form.querySelector('input[name="city"][value="' + (window.CSS && CSS.escape ? CSS.escape(known.city) : known.city) + '"]');
         if (radio) { radio.checked = true; current.values.city = known.city; }
       }
     }

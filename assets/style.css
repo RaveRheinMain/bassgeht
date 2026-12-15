@@ -645,6 +645,9 @@ main {
   transition: transform .18s ease, box-shadow .18s ease;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
+  /* flyers outside the screen are not drawn until they scroll near: much faster filter taps on phones */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
 }
 /* halftone dots in the top-right corner, away from the text */
 .flyer::before {
@@ -756,7 +759,8 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 10px;
+  flex-wrap: wrap; /* a long price moves under the club instead of being cut off */
+  gap: 4px 10px;
   border-top: 2px dashed #000;
   padding-top: 8px;
   font-size: 13px;
@@ -764,14 +768,12 @@ main {
 .flyer-venue { margin: 0; font-weight: 700; }
 .flyer-venue span { display: block; font-weight: 400; }
 .flyer-price {
-  margin: 0;
-  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+  flex: 0 1 auto;
   font-family: var(--f-display);
   font-size: 22px;
   line-height: 1;
 }
-/* set by app.js when the price does not fit on the flyer; the detail view still shows it */
-.flyer-foot.price-too-long .flyer-price { display: none; }
 
 .genres {
   list-style: none;
@@ -1062,12 +1064,6 @@ html[lang="en"] [data-l="de"] { display: none !important; }
   text-transform: uppercase;
   border-bottom: 3px solid #000;
   padding-bottom: 4px;
-}
-.legal-sheet h3 {
-  margin: 16px 0 4px;
-  font-family: var(--f-block);
-  font-size: 12px;
-  text-transform: uppercase;
 }
 .legal-sheet p, .legal-sheet li { font-size: 14px; max-width: 68ch; }
 .legal-sheet p { margin: 0 0 10px; }

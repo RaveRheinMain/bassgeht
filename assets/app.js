@@ -18,7 +18,7 @@
   // ---------- Settings ----------
 
   // Known genres: name and flyer colour. Keep the ids in sync with
-  // KNOWN_GENRES in tools/check-events.mjs. A genre that is not in this list
+  // BASE_GENRES in worker/bassgeht-submit.mjs. A genre that is not in this list
   // still works: it gets a filter chip as soon as one event uses it, a name
   // made from its id ("dubstep" -> "Dubstep") and a colour from SPARE_COLOURS.
   // Names and colours can also be set in data/events.json under "genres".
@@ -33,8 +33,9 @@
   };
   // bright colours that keep black text readable, used for new genres
   var SPARE_COLOURS = ['#ffd23f', '#7cffcb', '#ff9de2', '#a0ff3d', '#ffb347', '#8fd3ff', '#ff7e7e', '#d4ff8a', '#f5a3ff', '#5ef2d6'];
-  var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau']; // usual order of the city filters (a city only gets a filter once it has events)
-  var TAGLINE_CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach']; // used in the tagline and tape only if no events could be loaded
+  // usual order of the city filters (a city only gets a filter once it has events);
+  // the first five are also the tagline and tape when no events could be loaded
+  var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'];
   var DEFAULT_LENGTH_HOURS = 8; // used when an event has no end time
   var DATA_URL = 'data/events.json';
   var LINEUP_MAX_CHARS = 64;  // flyer line-up: roughly three lines on a phone
@@ -175,6 +176,9 @@
   var state = defaultState();
   var detailOpenedByUs = false; // true when opening the detail view added a history entry
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cities = [];      // cities of upcoming events, in filter order (set once the events are loaded)
+  var range = null;     // [from, until) of the "Wann" filter, worked out once per redraw
+  var monthFormat = {}; // one date formatter per language, for the month headings
 
   function defaultState() {
     return {
@@ -213,12 +217,34 @@
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
+  // for the search: lower case, without accents ("NØAH" -> "noah", "Düx" -> "dux")
+  function fold(s) {
+    return String(s).toLowerCase()
+      .replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/ß/g, 'ss').replace(/ł/g, 'l').replace(/đ/g, 'd')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
   // "2026-12-12T23:00" -> local Date (times in the data file are German local time)
   function parseLocal(s) {
     if (!s) return null;
     var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(s);
     if (!m) return null;
     return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
+  }
+
+  // "Now" as German local time. Event times in the data file are German local time and are
+  // read as if they were the visitor's local time, so "now" has to be German time too,
+  // or a visitor abroad would see the wrong "Heute".
+  var berlinParts = (function () {
+    try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }); }
+    catch (err) { return null; }
+  })();
+  function now() {
+    var d = new Date();
+    if (!berlinParts) return d;
+    var p = {};
+    berlinParts.formatToParts(d).forEach(function (x) { p[x.type] = +x.value; });
+    return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
   }
 
   function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -243,7 +269,7 @@
     return {
       de: extra.de || base.de,
       en: extra.en || base.en,
-      color: extra.color || base.color
+      color: [extra.color, base.color].filter(function (c) { return /^#[0-9a-f]{6}$/i.test(c || ''); })[0]
     };
   }
 
@@ -268,7 +294,10 @@
   function priceText(e, inDetail) {
     if (e.priceNote) return e.priceNote;
     if (e.price === 0) return t('free');
-    if (typeof e.price === 'number') return e.price + ' €';
+    if (typeof e.price === 'number') {
+      var amount = e.price % 1 ? e.price.toFixed(2) : String(e.price); // 12.5 -> "12,50 €"
+      return (state.lang === 'de' ? amount.replace('.', ',') : amount) + ' €';
+    }
     return inDetail ? t('priceUnknown') : ''; // the flyer shows no price when we don't know it
   }
 
@@ -296,7 +325,7 @@
   // drops past events, sorts by start and builds the genre filter order.
   function prepare(data) {
     meta = data || {};
-    var now = new Date();
+    var current = now();
     var list = (meta.events || []).map(function (e) {
       var ev = Object.assign({}, e);
       ev._start = parseLocal(e.start);
@@ -310,13 +339,25 @@
       if (!ev.genres.length) ev.genres = ['other'];
       ev.lineup = e.lineup || [];
       ev._venueId = slug(e.city + '-' + e.venue);
-      ev._search = [e.name, e.venue, e.city, ev.lineup.join(' '), e.promoter || ''].join(' ').toLowerCase();
+      ev._search = fold([e.name, e.venue, e.city, ev.lineup.join(' '), e.promoter || ''].concat(ev.genres.map(function (g) {
+        var info = genreInfo(g);
+        return [g, info.de || '', info.en || ''].join(' ');
+      })).join(' '));
       return ev;
     }).filter(function (e) {
-      return e._start && e._end > now; // past events disappear automatically
+      return e._start && e._end > current; // past events disappear automatically
     });
     list.sort(function (a, b) { return a._start - b._start || a.name.localeCompare(b.name); });
     events = list;
+    cities = [];
+    events.forEach(function (e) { if (cities.indexOf(e.city) === -1) cities.push(e.city); });
+    cities.sort(function (a, b) {
+      var ia = CITIES.indexOf(a), ib = CITIES.indexOf(b);
+      if (ia === -1 && ib === -1) return a.localeCompare(b);
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
 
     // filter chips: known genres in their usual order, then new ones A–Z, "other" last
     var known = Object.keys(GENRE_INFO);
@@ -348,6 +389,8 @@
       return allCities().filter(function (x) { return slug(x) === c; })[0];
     }).filter(Boolean);
     s.venue = p.get('club') || '';
+    // a shared link to a club that has no upcoming events: show all clubs instead of nothing
+    if (events.length && !events.some(function (e) { return e._venueId === s.venue; })) s.venue = '';
     s.when = ['all', 'today', 'weekend', 'week', 'range'].indexOf(p.get('when')) !== -1 ? p.get('when') : 'all';
     s.from = /^\d{4}-\d{2}-\d{2}$/.test(p.get('from') || '') ? p.get('from') : '';
     s.to = /^\d{4}-\d{2}-\d{2}$/.test(p.get('to') || '') ? p.get('to') : '';
@@ -379,24 +422,11 @@
 
   // cities that upcoming events take place in: the usual order first, then new ones A–Z.
   // Like the genres, a city without events gets no filter button.
-  function allCities() {
-    var used = [];
-    events.forEach(function (e) {
-      if (used.indexOf(e.city) === -1) used.push(e.city);
-    });
-    return used.sort(function (a, b) {
-      var ia = CITIES.indexOf(a), ib = CITIES.indexOf(b);
-      if (ia === -1 && ib === -1) return a.localeCompare(b);
-      if (ia === -1) return 1;
-      if (ib === -1) return -1;
-      return ia - ib;
-    });
-  }
+  function allCities() { return cities; }
 
   // [from, until) of the "Wann" filter; until may be null (open). null = no time filter.
   function whenRange() {
-    var now = new Date();
-    var today = startOfDay(now);
+    var today = startOfDay(now());
     switch (state.when) {
       case 'today':
         return [today, addDays(today, 1)];
@@ -425,19 +455,15 @@
         !e.genres.some(function (g) { return state.genres.indexOf(g) !== -1; })) return false;
     if (!ignore.city && state.cities.length && state.cities.indexOf(e.city) === -1) return false;
     if (!ignore.venue && state.venue && e._venueId !== state.venue) return false;
-    if (!ignore.when) {
-      var r = whenRange();
-      if (r) {
-        var a = r[0], b = r[1];
-        var startsInside = e._start >= a && (!b || e._start < b);
-        // an event that started earlier only counts if it is running right now
-        var now = new Date();
-        var runningAtStart = e._start < a && a <= now && e._end > now;
-        if (!startsInside && !runningAtStart) return false;
-      }
+    if (!ignore.when && range) {
+      var a = range[0], b = range[1], current = range[2];
+      var startsInside = e._start >= a && (!b || e._start < b);
+      // an event that started earlier only counts if it is running right now
+      var runningAtStart = e._start < a && a <= current && e._end > current;
+      if (!startsInside && !runningAtStart) return false;
     }
     if (!ignore.q && state.q) {
-      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var words = fold(state.q).split(/\s+/).filter(Boolean);
       for (var i = 0; i < words.length; i++) {
         if (e._search.indexOf(words[i]) === -1) return false;
       }
@@ -450,7 +476,7 @@
   // heading an event is listed under: today, tomorrow, this weekend,
   // this week, next week, then one heading per month
   function groupOf(e) {
-    var today = startOfDay(new Date());
+    var today = startOfDay(now());
     var day = startOfDay(e._start);
     if (day <= today) return { key: 'today', title: t('groupToday'), sub: dayLabel(today) };
     var nextMonday = addDays(today, 7 - dowMon0(today));
@@ -461,7 +487,8 @@
       return { key: 'thisweek', title: t('groupThisWeek') };
     }
     if (day < addDays(nextMonday, 7)) return { key: 'nextweek', title: t('groupNextWeek') };
-    var month = new Intl.DateTimeFormat(t('locale'), { month: 'long', year: 'numeric' }).format(day);
+    var fmt = monthFormat[state.lang] || (monthFormat[state.lang] = new Intl.DateTimeFormat(t('locale'), { month: 'long', year: 'numeric' }));
+    var month = fmt.format(day);
     return { key: 'm' + day.getFullYear() + '-' + day.getMonth(), title: month };
   }
 
@@ -471,11 +498,28 @@
 
   // redraws everything after a change of the state
   function render() {
+    flushSearch();
     document.documentElement.lang = state.lang;
     applyStaticTexts();
+    refresh();
+  }
+
+  // redraws filters and flyers (not the fixed texts, so typing in the search box is not disturbed)
+  function refresh() {
+    var r = whenRange();
+    range = r ? [r[0], r[1], now()] : null;
     renderFilters();
     renderList();
     writeURL();
+  }
+
+  // the search box waits a moment after typing; a click on a filter meanwhile takes the text along
+  var typing = null;
+  function flushSearch() {
+    if (typing === null) return;
+    clearTimeout(typing);
+    typing = null;
+    state.q = $('search').value.trim();
   }
 
   // fixed texts of the page (data-i18n), tape, tagline and links in the chosen language
@@ -491,13 +535,14 @@
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-label')));
     });
     // the tagline and the moving tape list the cities that have events
-    var cities = events.length ? allCities() : TAGLINE_CITIES;
-    var tapeText = cities.map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
+    var shown = events.length ? allCities() : CITIES.slice(0, 5);
+    var tapeText = shown.map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
     document.querySelector('[data-tape]').textContent = new Array(9).join(tapeText);
-    $('tagline').textContent = t('tagline')(cityList(cities));
+    $('tagline').textContent = t('tagline')(cityList(shown));
     var lt = $('lang-toggle');
     lt.textContent = t('langButton');
-    lt.setAttribute('aria-label', t('langLabel'));
+    lt.setAttribute('aria-label', t('langButton') + ' – ' + t('langLabel'));
+    lt.lang = state.lang === 'de' ? 'en' : 'de'; // the button speaks the other language
     $('updated').textContent = meta.updated ? t('updated')(formatDate(parseLocal(meta.updated))) : '';
     $('search').value = state.q;
     // the Impressum and privacy pages open in the language chosen here
@@ -520,7 +565,7 @@
   // a filter button; n is the number of events it would show (left out for "Wann")
   function chip(label, pressed, attrs, n) {
     return '<button type="button" class="chip" aria-pressed="' + pressed + '" ' + attrs + '>' +
-      esc(label) + (n !== undefined ? '<span class="count">' + n + '</span>' : '') + '</button>';
+      esc(label) + (n !== undefined ? ' <span class="count">' + n + '</span>' : '') + '</button>';
   }
 
   // Every filter adapts to the others: an option only shows up when picking it
@@ -549,8 +594,8 @@
     $('date-to').value = state.to;
     showDate('date-from', state.from);
     showDate('date-to', state.to);
-    $('date-from').min = isoDate(new Date());
-    $('date-to').min = state.from || isoDate(new Date());
+    $('date-from').min = isoDate(now());
+    $('date-to').min = state.from || isoDate(now());
 
     renderVenues();
   }
@@ -564,7 +609,7 @@
   function showDate(id, value) {
     var box = $(id + '-shown');
     var d = parseLocal(value);
-    box.textContent = d ? dm(d) + (d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() : '') : t('datePlaceholder');
+    box.textContent = d ? dm(d) + (d.getFullYear() !== now().getFullYear() ? d.getFullYear() : '') : t('datePlaceholder');
     box.classList.toggle('is-empty', !d);
     $(id).setAttribute('aria-label', t(id === 'date-from' ? 'from' : 'to') + (d ? ': ' + dm(d) + d.getFullYear() : ''));
   }
@@ -621,28 +666,12 @@
         if (current) html += '</div></section>';
         current = g;
         html += '<section class="group"><h2 class="group-title">' + esc(g.title) +
-          (g.sub ? '<small>' + esc(g.sub) + '</small>' : '') + '</h2><div class="grid">';
+          (g.sub ? ' <small>' + esc(g.sub) + '</small>' : '') + '</h2><div class="grid">';
       }
       html += card(e);
     });
     html += '</div></section>';
     box.innerHTML = html;
-    fitPrices();
-  }
-
-  // A long price text (like "Nur noch Late-Entry-Tickets, Rest an der Abendkasse")
-  // can be wider than the flyer. Then the flyer leaves the price out; the detail
-  // view always shows it. Measured, not guessed, so it works at every screen width
-  // and runs again when the window changes size.
-  function fitPrices() {
-    var feet = document.querySelectorAll('.flyer-foot');
-    // first show every price again (the window may have grown), then measure all at once
-    feet.forEach(function (foot) { foot.classList.remove('price-too-long'); });
-    feet.forEach(function (foot) {
-      if (foot.querySelector('.flyer-price') && foot.scrollWidth > foot.clientWidth + 1) {
-        foot.classList.add('price-too-long');
-      }
-    });
   }
 
   // Short line-up for the flyer: as many artists as fit in about three lines,
@@ -713,8 +742,8 @@
         '<dt>' + esc(t('genreLabel')) + '</dt><dd>' + e.genres.map(genreName).map(esc).join(', ') + '</dd>' +
       '</dl>' +
       '<div class="detail-actions">' +
-        (e.sourceUrl ? '<a class="btn" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">' + esc(t('sourceLink')) + ' ↗</a>' : '') +
-        (e.ticketUrl ? '<a class="btn" href="' + esc(e.ticketUrl) + '" target="_blank" rel="noopener">' + esc(t('tickets')) + ' ↗</a>' : '') +
+        (https(e.sourceUrl) ? '<a class="btn" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">' + esc(t('sourceLink')) + ' ↗</a>' : '') +
+        (https(e.ticketUrl) ? '<a class="btn" href="' + esc(e.ticketUrl) + '" target="_blank" rel="noopener">' + esc(t('tickets')) + ' ↗</a>' : '') +
         (!e.secretLocation ? '<a class="btn ghost" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">' + esc(t('map')) + ' ↗</a>' : '') +
         (formOn() ? '<button type="button" class="btn ghost btn-fix" id="detail-fix"><span aria-hidden="true">✎</span> ' + esc(t('editButton')) + '</button>' : '') +
       '</div>' +
@@ -724,6 +753,9 @@
     if (formOn()) $('detail-fix').addEventListener('click', function () { window.bassgehtForm.openEdit(e.id); });
   }
 
+  // only real web links become buttons
+  function https(url) { return /^https:\/\//i.test(url || ''); }
+
   // the event form (assets/form.js) is set up and switched on
   function formOn() {
     return Boolean(window.bassgehtForm && window.bassgehtForm.enabled);
@@ -732,7 +764,7 @@
   // push = add a history entry, so the phone's back button closes the view
   function openDetail(id, push) {
     var e = findEvent(id);
-    if (!e) { state.event = ''; return; }
+    if (!e) { state.event = ''; writeURL(); return; } // over or removed: drop it from the address
     state.event = id;
     renderDetail(e);
     var dlg = $('detail');
@@ -740,15 +772,13 @@
     if (push) {
       try { history.pushState(null, '', buildURL(id)); detailOpenedByUs = true; } catch (err) { /* ignore */ }
     }
-    if (!dlg.open) {
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    }
+    if (!dlg.open) dlg.showModal();
     $('detail-close').focus();
   }
 
-  // closes with a short "peel off" animation, or at once for people who asked for less motion
-  function closeDetail() {
-    var dlg = $('detail');
+  // closes a dialog with a short "peel off" animation, or at once for people who asked
+  // for less motion. Also used by the event form (assets/form.js).
+  function closeDialog(dlg) {
     if (!dlg.open || dlg.classList.contains('closing')) return;
     if (reducedMotion.matches) { dlg.close(); return; }
     dlg.classList.add('closing');
@@ -760,6 +790,8 @@
     dlg.addEventListener('animationend', finish, { once: true });
     setTimeout(finish, 300); // in case the animation does not run
   }
+
+  function closeDetail() { closeDialog($('detail')); }
 
   // after the dialog closed: clean up the URL and put the focus back on the flyer
   function onDetailClosed() {
@@ -790,19 +822,31 @@
     if (i === -1) list.push(value); else list.splice(i, 1);
   }
 
+  // The filter buttons are drawn new after every change. Put the keyboard focus back
+  // on the new copy of the pressed button, so keyboard users don't land at the top.
+  function refocus(box, attr, value) {
+    var sel = '[' + attr + '="' + (window.CSS && CSS.escape ? CSS.escape(value) : value) + '"]';
+    var b = $(box).querySelector(sel) || $(box).querySelector('button');
+    if (b) b.focus({ preventScroll: true });
+  }
+
   function bind() {
     $('genre-chips').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-genre]');
       if (!b) return;
-      toggle(state.genres, b.getAttribute('data-genre'));
+      var g = b.getAttribute('data-genre');
+      toggle(state.genres, g);
       render();
+      refocus('genre-chips', 'data-genre', g);
     });
 
     $('city-chips').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-city]');
       if (!b) return;
-      toggle(state.cities, b.getAttribute('data-city'));
+      var c = b.getAttribute('data-city');
+      toggle(state.cities, c);
       render();
+      refocus('city-chips', 'data-city', c);
     });
 
     $('when-chips').addEventListener('click', function (ev) {
@@ -811,6 +855,7 @@
       state.when = b.getAttribute('data-when');
       render();
       if (state.when === 'range') $('date-from').focus({ preventScroll: true });
+      else refocus('when-chips', 'data-when', state.when);
     });
 
     $('date-from').addEventListener('change', function () {
@@ -829,30 +874,29 @@
 
     $('venue-select').addEventListener('change', function () { state.venue = this.value; render(); });
 
-    var typing;
     $('search').addEventListener('input', function () {
-      var v = this.value;
       clearTimeout(typing);
       typing = setTimeout(function () {
-        state.q = v.trim();
-        renderFilters();
-        renderList();
-        writeURL();
+        typing = null;
+        state.q = $('search').value.trim();
+        refresh();
       }, 150);
     });
 
     $('reset').addEventListener('click', function () {
       var lang = state.lang;
+      clearTimeout(typing);
+      typing = null;
       state = defaultState();
       state.lang = lang;
       render();
+      refocus('when-chips', 'data-when', 'all'); // the reset button itself is hidden now
     });
 
     $('lang-toggle').addEventListener('click', function () {
       state.lang = state.lang === 'de' ? 'en' : 'de';
       try { localStorage.setItem('lang', state.lang); } catch (err) { /* ignore */ }
       render();
-      if (state.event && findEvent(state.event)) renderDetail(findEvent(state.event));
     });
 
     $('events').addEventListener('click', function (ev) {
@@ -878,16 +922,6 @@
     });
     dlg.addEventListener('click', function (ev) {
       if (ev.target === dlg) closeDetail(); // click on the dark backdrop
-    });
-
-    // measure the prices again after a size change (phone turned, window resized)
-    var lastWidth = window.innerWidth;
-    var resizing;
-    window.addEventListener('resize', function () {
-      if (window.innerWidth === lastWidth) return; // phones fire resize when the address bar hides
-      lastWidth = window.innerWidth;
-      clearTimeout(resizing);
-      resizing = setTimeout(fitPrices, 150);
     });
 
     window.addEventListener('popstate', function () {
@@ -920,7 +954,13 @@
     // "SA 26.12. · 23:00 – open end"
     dayText: function (e) { return t('days')[e._start.getDay()] + ' ' + dm(e._start) + ' · ' + timeText(e); },
     legalHref: function (page) { return page + (state.lang === 'en' ? '?lang=en' : ''); },
-    openPicker: openPicker
+    openPicker: openPicker,
+    closeDialog: closeDialog,
+    now: now,
+    isoDate: isoDate,
+    addDays: addDays,
+    pad: pad,
+    cities: CITIES
   };
 
   // ---------- Start ----------
@@ -934,8 +974,6 @@
       readURL(); // again, now that cities from the data are known
       render();
       if (state.event) openDetail(state.event, false);
-      // the fonts change how wide a price is, so measure again once they are there
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPrices);
     }).catch(function (err) {
       console.error(err);
       $('events').setAttribute('aria-busy', 'false');

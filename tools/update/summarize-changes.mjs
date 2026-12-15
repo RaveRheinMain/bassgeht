@@ -3,7 +3,9 @@
 // Run it with:  node tools/update/summarize-changes.mjs <old-events.json> <old-sources.json> <notes.md> <previous-pr-body.md> <run-line>
 // Every argument may point to a missing file. The text goes to stdout.
 import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { berlinNow, endOf } from '../lib/event-time.mjs';
+import { mdEsc as esc } from '../submissions/lib.mjs';
 
 const [oldEventsPath, oldSourcesPath, notesPath, prevBodyPath, runLine = ''] = process.argv.slice(2);
 const read = (p) => (p && existsSync(p) ? readFileSync(p, 'utf8') : '');
@@ -12,22 +14,22 @@ const json = (p, fallback) => { try { return JSON.parse(read(p)); } catch { retu
 const before = json(oldEventsPath, { events: [] }).events || [];
 const after = JSON.parse(readFileSync(new URL('../../data/events.json', import.meta.url), 'utf8')).events || [];
 const srcBefore = json(oldSourcesPath, {});
-const srcAfter = json(new URL('../../data/sources.json', import.meta.url).pathname, {});
+const srcAfter = json(fileURLToPath(new URL('../../data/sources.json', import.meta.url)), {});
 
 const now = berlinNow();
 
 // ---------- Formatting for GitHub markdown ----------
 
-// keeps names like "SVN_K" or "*Star*" from turning into italics on GitHub
-const esc = (t) => String(t).replace(/([\\`*_[\]<>|~])/g, '\\$1');
+// esc (mdEsc): keeps names like "SVN_K" or "*Star*" from turning into italics on GitHub,
+// and "@name" on a club page from pinging someone
 // "2027-01-15T23:00" -> "15.01. 23:00"
 const fmtDate = (s) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?/.exec(s || '');
   return m ? `${m[3]}.${m[2]}.${m[4] ? ' ' + m[4] : ''}` : s;
 };
-const price = (e) => e.priceNote || (e.price === null || e.price === undefined ? 'unknown' : `${e.price} €`);
-const link = (e) => (e.sourceUrl ? `[${e.sourceName || 'source'}](${e.sourceUrl})` : 'no link');
-const line = (e) => `**${fmtDate(e.start)}** ${esc(e.name)} · ${esc(e.venue)}, ${e.city} · ${(e.genres || []).join(', ')} · ${price(e)} · ${link(e)}`;
+const price = (e) => e.priceNote || (e.price === 0 ? 'free' : typeof e.price === 'number' ? `${e.price} €` : 'unknown');
+const link = (e) => (e.sourceUrl ? `[${esc(e.sourceName || 'source')}](<${e.sourceUrl}>)` : 'no link');
+const line = (e) => `**${fmtDate(e.start)}** ${esc(e.name)} · ${esc(e.venue)}, ${esc(e.city)} · ${esc((e.genres || []).join(', '))} · ${esc(price(e))} · ${link(e)}`;
 
 // ---------- What changed ----------
 
@@ -139,8 +141,8 @@ if (past.length) {
 }
 if (srcNew.length || srcChanged.length || artistsNew.length || artistsUpdated.length) {
   out.push(`### Source list (data/sources.json)`, '');
-  srcNew.forEach((s) => out.push(`- new: **${s.name}** (${s._list}, ${(s.cities || []).join(', ')}) ${s.url || ''}`));
-  srcChanged.forEach((s) => out.push(`- updated: ${s.name} (${s.status})`));
+  srcNew.forEach((s) => out.push(`- new: **${esc(s.name)}** (${s._list}, ${esc((s.cities || []).join(', '))}) ${s.url ? `<${s.url}>` : ''}`));
+  srcChanged.forEach((s) => out.push(`- updated: ${esc(s.name)} (${esc(s.status)})`));
   const artistLine = (a) => `${esc(a.name)} (${(a.genres || []).join(', ') || 'no genre found'})`;
   if (artistsNew.length) out.push(`- artists looked up: ${artistsNew.map(artistLine).join(', ')}`);
   if (artistsUpdated.length) out.push(`- artists looked up again: ${artistsUpdated.map(artistLine).join(', ')}`);

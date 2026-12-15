@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/rubik-mono-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=2026-12-14-clean">
+  <link rel="stylesheet" href="assets/style.css?v=2026-12-15-review">
   <!-- Event form ("Event melden" / "Fehler melden"), see README → Event form.
        Address of the Cloudflare Worker and the Turnstile site key. While one is empty, the form buttons do not show. -->
   <meta name="bassgeht-form-endpoint" content="https://bassgeht-form.bassgeht.workers.dev">
@@ -113,13 +113,13 @@
 
       <div class="controls-foot">
         <p class="result-count" id="result-count" aria-live="polite"></p>
-        <button type="button" class="reset" id="reset" data-i18n="reset">Filter zurücksetzen</button>
+        <button type="button" class="reset" id="reset" data-i18n="reset" hidden>Filter zurücksetzen</button>
         <button type="button" class="show-results" id="show-results"></button>
       </div>
     </section>
 
     <!-- The flyers, grouped by "Heute", "Dieses Wochenende", month … (filled by app.js) -->
-    <section id="events" aria-live="polite" aria-busy="true">
+    <section id="events" aria-busy="true">
       <p class="status" data-i18n="loading">Lade Events …</p>
     </section>
   </main>
@@ -153,7 +153,7 @@
 
   <noscript><p class="noscript">Diese Seite braucht JavaScript, um die Events anzuzeigen. / This site needs JavaScript to show events.</p></noscript>
 
-  <script src="assets/app.js?v=2026-12-14-clean" defer></script>
-  <script src="assets/form.js?v=2026-12-14-genre" defer></script>
+  <script src="assets/app.js?v=2026-12-15-review" defer></script>
+  <script src="assets/form.js?v=2026-12-15-review" defer></script>
 </body>
 </html>

@@ -10,11 +10,11 @@
 //   - the event it changes is gone from main           -> closes it with a comment
 //
 // Run by hand:  node tools/submissions/refresh.mjs [--dry-run]
-import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { REPO, api, git, gitStatus, openFormPulls } from './github.mjs';
 import { rebaseEvents, addedEvents, stringify } from './lib.mjs';
 import { berlinNow, endOf } from '../lib/event-time.mjs';
+import { checkEvents } from '../check-events.mjs';
 
 const dryRun = process.argv.includes('--dry-run');
 const FILE = 'data/events.json';
@@ -51,8 +51,14 @@ async function main() {
         continue;
       }
 
-      // still merges cleanly: leave it alone
+      // still merges cleanly: leave it alone, unless main has the same change already
+      // (for example the daily cleanup removed the same event): then it changes nothing any more
       if (gitStatus('merge-tree', '--write-tree', 'origin/main', head) === 0) {
+        const merged = git('merge-tree', '--write-tree', 'origin/main', head).split('\n')[0];
+        if (merged === git('rev-parse', 'origin/main^{tree}')) {
+          await close(pr, 'The live site has this change already, so this entry is no longer needed.');
+          continue;
+        }
         console.log(`#${pr.number}: merges cleanly.`);
         continue;
       }
@@ -72,9 +78,13 @@ async function main() {
 
       console.log(`#${pr.number}: had a conflict, rebuilding it on the current main.`);
       if (dryRun) continue;
+      const broken = checkEvents(data);
+      if (broken.length) {
+        console.log(`::warning::#${pr.number} could not be rebuilt, the result has problems. Please solve the conflict on GitHub:\n${broken.join('\n')}`);
+        continue;
+      }
       git('checkout', '-q', '-B', 'form-refresh', 'origin/main');
       writeFileSync(FILE, stringify(data));
-      execFileSync('node', ['tools/check-events.mjs'], { stdio: 'inherit' });
       git('add', FILE);
       git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
         'commit', '-q', '-m', `Neu aufgebaut auf dem aktuellen Stand (#${pr.number})`);

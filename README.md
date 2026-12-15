@@ -1,6 +1,6 @@
 # bassgeht Rhein-Main
 
-**All upcoming raves and club nights in Frankfurt, Offenbach, Mainz, Wiesbaden and Darmstadt, on one page, in the style of a wall of 90s rave flyers.**
+**All upcoming raves and club nights in Frankfurt, Offenbach, Mainz, Wiesbaden, Darmstadt and Hanau, on one page, in the style of a wall of 90s rave flyers.**
 
 👉 **[bassgeht.de](https://bassgeht.de/)**
 
@@ -36,11 +36,15 @@ All events live in one file, [`data/events.json`](data/events.json). Past events
 Every morning at about 5:17 (German time), [`.github/workflows/daily-update.yml`](.github/workflows/daily-update.yml):
 
 1. **Removes past events** with `tools/cleanup-past-events.mjs`. This needs no AI.
-2. **Lets Claude check or research**, following the rules in `CLAUDE.md`:
+2. **Lets Claude check or research**, following the rules in `CLAUDE.md` (Opus 5.5, medium effort for the daily check, high effort for research):
    - **Daily check** ([`tools/update/check.md`](tools/update/check.md)): re-reads the source pages of the next 14 days (the next 7 days every day, days 8 to 14 every second day) and rechecks every shown detail of those events (name, times, place, genres, line-up, organizer, price, links, description) and cancellations.
    - **Research, every third day** ([`tools/update/research.md`](tools/update/research.md)): goes through every club, the crews with their own channels, RA and Xceed, and searches for one-off events (outdoor raves, pop-ups). Adds new nights up to about 10 weeks ahead and grows the list of clubs, crews (with their Instagram) and one-off locations in `data/sources.json`.
 3. **Checks the file** with `tools/check-events.mjs`.
 4. **Opens one pull request**, "Event update ‹date›", listing what is new, changed and removed, plus Claude's notes.
+
+For safety the workflow has two jobs. The first runs Claude with a **read-only** GitHub key, and Claude may only change `data/` (scripts, site and workflows are blocked). Only the two data files and Claude's notes are handed to the second job, which never runs Claude; it checks the files and opens the pull request. So even a web page that tricks Claude can't change the site.
+
+If the open pull request can't be combined with the live site any more (usually because you merged a form entry for the same events), the run starts fresh from the live site and says so at the top of the pull request.
 
 **Nothing goes live until the pull request is merged by hand.** If it is not merged, the next morning's run adds to the same pull request. If it is closed without merging, the changes are dropped and the next run starts fresh.
 
@@ -101,7 +105,7 @@ Keep the events sorted by `start`. When you save, run `node tools/check-events.m
 
 The genre filter is built from the events: a genre gets its own button as soon as one upcoming event uses it, and disappears when none does. So for a Dubstep night, simply write `"genres": ["dubstep"]`.
 
-Use one id per genre: `node tools/check-events.mjs` refuses other spellings of genres in use (`drum-and-bass` instead of `dnb`, `hard-techno` instead of `hardtechno` and so on, see `GENRE_ALIASES` there).
+Use one id per genre: `node tools/check-events.mjs` refuses other spellings of genres in use (`drum-and-bass` instead of `dnb`, `hard-techno` instead of `hardtechno` and so on, see `GENRE_ALIASES` in `worker/bassgeht-submit.mjs`).
 
 A new genre gets a name made from its id (`deep-house` becomes "Deep House") and a free colour. To choose them yourself, add it to the `genres` section at the top of `events.json`:
 
@@ -124,8 +128,8 @@ visitor's browser ──► Cloudflare Worker ──► GitHub "repository_dispa
 ```
 
 - **The form** (`assets/form.js`) checks the fields as you type them, with the same rules as the Worker. A link to a third-party calendar (RA, Xceed and similar, see `THIRD_PARTY_HOSTS`) is refused: only the club's or organizer's own page counts, as in `CLAUDE.md`. `bassgeht.de/#event-melden` opens the form directly, handy to send to clubs and crews.
-- **The Worker** (`worker/bassgeht-submit.mjs`, a free Cloudflare Worker) keeps the GitHub token away from the browser. It only accepts entries from bassgeht.de, checks a hidden honeypot field, Cloudflare Turnstile (an invisible spam check), a limit of 5 entries per visitor per hour and at most 25 open form pull requests, checks every field again, and passes the cleaned entry to GitHub. It stores nothing and passes on no IP address.
-- **The workflow** (`.github/workflows/event-form.yml`) writes the entry into `data/events.json` on a branch `submit/…`, runs `tools/check-events.mjs` and opens the pull request with a summary, warnings (for example "there is already an event at this club that day") and a checklist. New events get the label `einreichung`, corrections `korrektur`. You can fix anything in the pull request before merging (**Files changed → ⋯ → Edit file**), or close it to drop the entry.
+- **The Worker** (`worker/bassgeht-submit.mjs`, a free Cloudflare Worker) keeps the GitHub token away from the browser. It only accepts entries from bassgeht.de, checks a hidden honeypot field, Cloudflare Turnstile (an invisible spam check), a soft limit of 5 entries per visitor per hour (counted in the memory of one Cloudflare server, so Turnstile is the real protection) and at most 25 open form pull requests (only branches of this repository count), checks every field again, and passes the cleaned entry to GitHub. It stores nothing and passes on no IP address.
+- **The workflow** (`.github/workflows/event-form.yml`) writes the entry into `data/events.json` on a branch `submit/…`, runs `tools/check-events.mjs` and opens the pull request with a summary (if the check finds a problem, the pull request is opened as a draft with the problem at the top, so no entry is lost), warnings (for example "there is already an event at this club that day") and a checklist. New events get the label `einreichung`, corrections `korrektur`. You can fix anything in the pull request before merging (**Files changed → ⋯ → Edit file**), or close it to drop the entry.
 - **New genres:** both forms have a field "Genre fehlt?" for one genre the list doesn't have yet, such as Dubstep (up to 30 characters, letters, numbers, spaces and `& ' + / -` only, no links). Other spellings of a known genre ("Drum & Bass") count as that genre. A really new one ends the pull request title with "· neues Genre: Dubstep", is marked in the text, and is added to `"genres"` in `data/events.json` with its name and no colour; the site then gives it its own filter with a spare colour. Add `"color"` there for a fixed one.
 - **Keeping them mergeable:** after every change of `data/events.json` on main and once a day, the same workflow rebuilds form pull requests that no longer merge (event by event, keeping your edits) and closes those whose event is over.
 - **Privacy:** Turnstile is only loaded when someone presses "Abschicken". The form tells visitors that entries are public on GitHub. Section 6 of `datenschutz.html` describes all of it.
@@ -195,7 +199,7 @@ npx serve .
 
 **After changing `assets/app.js`, `assets/form.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-8` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page.
 
-**Genre colours and names** are in `GENRE_INFO` at the top of `assets/app.js`. If you add one there, add its id to `KNOWN_GENRES` in `tools/check-events.mjs` too.
+**Genre colours and names** are in `GENRE_INFO` at the top of `assets/app.js`. If you add one there, add its id to `BASE_GENRES` in `worker/bassgeht-submit.mjs` too (the form and `tools/check-events.mjs` both use that list).
 
 ## Impressum and privacy
 

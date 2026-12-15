@@ -47,10 +47,15 @@ const CITIES = ['Frankfurt', 'Offenbach', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Ha
 const BASE_GENRES = ['techno', 'house', 'dnb', 'hardtechno', 'trance', 'bass', 'other'];
 const MAX_GENRES = 4;
 // A visitor may suggest one genre the form does not offer yet ("Dubstep", "UK Garage").
-// Other spellings of genres the site has already are turned into those.
+// Other spellings of the same genre are turned into one id, so the filter doesn't show
+// "Drum & Bass" twice. tools/check-events.mjs uses this same list.
 const GENRE_ALIASES = {
-  'drum-and-bass': 'dnb', 'drum-bass': 'dnb', 'drum-n-bass': 'dnb', 'drumnbass': 'dnb', 'd-b': 'dnb', 'drum-n-b': 'dnb',
-  'hard-techno': 'hardtechno', 'psy-trance': 'psytrance', 'psy': 'psytrance', 'sonstiges': 'other', 'andere': 'other'
+  'drum-and-bass': 'dnb', 'drum-bass': 'dnb', 'drum-n-bass': 'dnb', 'drumnbass': 'dnb', 'drumandbass': 'dnb',
+  'd-b': 'dnb', 'dn-b': 'dnb', 'drum-n-b': 'dnb', 'd-n-b': 'dnb',
+  'hard-techno': 'hardtechno', 'psy-trance': 'psytrance', 'psy': 'psytrance', 'hard-core': 'hardcore',
+  'hard-house': 'hardhouse', 'techhouse': 'tech-house', 'deephouse': 'deep-house', 'ukgarage': 'uk-garage',
+  'afrohouse': 'afro-house', 'melodictechno': 'melodic-techno', 'break-beat': 'breakbeat', 'dub-step': 'dubstep',
+  'sonstiges': 'other', 'andere': 'other'
 };
 // letters, numbers, spaces and & ' + / - only: no dots, so no web addresses
 const GENRE_NAME = /^[\p{L}\p{N}][\p{L}\p{N} &'’+\/-]*$/u;
@@ -121,25 +126,31 @@ function cleanText(value, multiLine) {
 
 const LINK_IN_TEXT = /(https?:\/\/|www\.)\S/i;
 
+// Price texts that are not one exact price (rule 6 in CLAUDE.md): the price is then unknown.
+// tools/check-events.mjs refuses the same texts in data/events.json.
+const NOT_EXACT_PRICE = {
+  soldOut: /ausverkauft|sold\s*out|restkarten/i,
+  from: /\b(ab|from)\s*(€\s*)?\d+(?:[.,]\d+)?\s*(€|eur(?:o)?(?![a-z]))|\b(ab|from)\s*€/i,
+  range: /\d\s*(€\s*)?[–—-]\s*(€\s*)?\d+(?:[.,]\d+)?\s*(€|eur(?:o)?(?![a-z]))/i
+};
+
 // Price text from the form -> { price, priceNote } like in data/events.json.
 // "12", "12 €", "12,50 €" -> price only; "frei" -> 0;
-// not an exact price ("ausverkauft", "ab 10 €", "13–19 €") -> unknown (rule 6 in CLAUDE.md);
-// anything else ("VVK 10 € / AK 12 €") stays as priceNote, with price = the first amount in it.
-const NOT_EXACT_PRICE = [
-  /ausverkauft|sold\s*out|restkarten/i,
-  /\b(ab|from)\s*(€\s*)?\d+(?:[.,]\d+)?\s*(€|eur(?:o)?(?![a-z]))|\b(ab|from)\s*€/i,
-  /\d\s*(€\s*)?[–—-]\s*(€\s*)?\d+(?:[.,]\d+)?\s*(€|eur(?:o)?(?![a-z]))/i,
-];
+// not an exact price ("ausverkauft", "ab 10 €", "13–19 €") -> unknown;
+// a text with an amount in it ("VVK 10 € / AK 12 €") stays as priceNote, with price = the first amount;
+// a text without an amount in euros ("Spende", "AK 10", "TBA") -> unknown.
 function parsePrice(text) {
   const s = cleanText(text, false);
   if (!s) return { price: null, priceNote: null };
-  if (NOT_EXACT_PRICE.some((re) => re.test(s))) return { price: null, priceNote: null };
+  if (Object.values(NOT_EXACT_PRICE).some((re) => re.test(s))) return { price: null, priceNote: null };
   if (/^(frei|free|kostenlos|gratis|umsonst|eintritt frei|free entry|0|0 ?€|€ ?0)$/i.test(s)) return { price: 0, priceNote: null };
   const plain = /^(?:€\s*)?(\d{1,3})(?:[.,](\d{1,2}))?\s*(?:€|eur|euro)?$/i.exec(s);
   if (plain) return { price: Number(plain[1] + (plain[2] ? '.' + plain[2] : '')), priceNote: null };
-  if (/^(frei|free|eintritt frei)\b/i.test(s)) return { price: 0, priceNote: s };
-  const first = /(\d{1,3})(?:[.,](\d{1,2}))?\s*(?:–|-|€|eur)/i.exec(s);
-  return { price: first ? Number(first[1] + (first[2] ? '.' + first[2] : '')) : null, priceNote: s };
+  if (/^(frei|free|eintritt frei|kostenlos|gratis)\b/i.test(s)) return { price: 0, priceNote: s };
+  if (/\d\s*[–—-]\s*\d/.test(s)) return { price: null, priceNote: null }; // "15-20": a range, also without €
+  const first = /(\d{1,3})(?:[.,](\d{1,2}))?\s*(?:€|eur)/i.exec(s);
+  if (!first) return { price: null, priceNote: null };
+  return { price: Number(first[1] + (first[2] ? '.' + first[2] : '')), priceNote: s };
 }
 
 // The price as the form shows it: the reverse of parsePrice
@@ -345,7 +356,10 @@ function formToEvent(fields, kind) {
 
 // ---------- The Worker ----------
 
-const RATE = { limit: 5, windowMs: 60 * 60 * 1000 }; // per visitor: 5 entries per hour
+const MAX_BODY = 32 * 1024; // bytes per entry
+// Per visitor: 5 entries per hour. Kept in the memory of one Cloudflare server only, so it is a
+// soft limit; the real spam protection is Turnstile.
+const RATE = { limit: 5, windowMs: 60 * 60 * 1000 };
 const recent = new Map(); // IP address -> times of the last entries (memory only, never stored)
 
 function overLimit(ip) {
@@ -420,11 +434,14 @@ async function openEntries(cfg) {
   const r = await github(cfg, 'GET', `/repos/${cfg.repo}/pulls?state=open&per_page=100`);
   if (!r.ok) return 0;
   const list = await r.json();
-  return list.filter((p) => p.head && typeof p.head.ref === 'string' && p.head.ref.indexOf('submit/') === 0).length;
+  // only branches of this repository: pull requests from other people's copies (forks) don't count
+  return list.filter((p) => p.head && typeof p.head.ref === 'string' && p.head.ref.indexOf('submit/') === 0 &&
+    p.head.repo && typeof p.head.repo.full_name === 'string' &&
+    p.head.repo.full_name.toLowerCase() === cfg.repo.toLowerCase()).length;
 }
 
 const rules = {
-  CITIES, BASE_GENRES, MAX_GENRES, THIRD_PARTY_HOSTS, LIMITS, FORM_FIELDS,
+  CITIES, BASE_GENRES, MAX_GENRES, GENRE_ALIASES, GENRE_ID, NOT_EXACT_PRICE, THIRD_PARTY_HOSTS, LIMITS, FORM_FIELDS,
   berlinDate, addDays, slug, parsePrice, priceToText, checkUrl, splitLineup, checkNewGenre, normalizeSubmission, formToEvent
 };
 
@@ -466,8 +483,9 @@ export default {
     if (!cfg.token || !cfg.turnstileSecret) return reply(503, { ok: false, error: 'setup' });
 
     try {
+      if (Number(request.headers.get('Content-Length')) > MAX_BODY) return reply(413, { ok: false, error: 'too-big' });
       const text = await request.text();
-      if (text.length > 32 * 1024) return reply(413, { ok: false, error: 'too-big' });
+      if (new TextEncoder().encode(text).length > MAX_BODY) return reply(413, { ok: false, error: 'too-big' });
       let body;
       try { body = JSON.parse(text); } catch (err) { return reply(400, { ok: false, error: 'invalid' }); }
       if (!body || typeof body !== 'object') return reply(400, { ok: false, error: 'invalid' });
@@ -476,10 +494,10 @@ export default {
       if (body.website) return reply(200, { ok: true });
 
       const ip = request.headers.get('CF-Connecting-IP') || '';
-      if (overLimit(ip)) return reply(429, { ok: false, error: 'rate' });
-
       if (typeof body.token !== 'string' || !body.token || body.token.length > 4096) return reply(403, { ok: false, error: 'captcha' });
       if (!(await verifyTurnstile(cfg, body.token, ip))) return reply(403, { ok: false, error: 'captcha' });
+      // counted only after the spam check, so a failed check doesn't use up a visitor's entries
+      if (overLimit(ip)) return reply(429, { ok: false, error: 'rate' });
 
       const data = await liveData(cfg);
       const { errors, payload } = normalizeSubmission(body, {

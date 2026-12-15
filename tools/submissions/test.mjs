@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../../worker/bassgeht-submit.mjs';
 import { applyEntry, prText, rebaseEvents, insertSorted, guessSourceName, mdEsc } from './lib.mjs';
+import { checkEvents } from '../check-events.mjs';
 
 const { normalizeSubmission, formToEvent, parsePrice, priceToText, checkUrl, splitLineup, checkNewGenre } = worker.rules;
 const TODAY = '2026-12-14';
@@ -298,7 +299,6 @@ test('the pull request text escapes markdown and mentions', () => {
   const { body, title, label } = prText(payload, r);
   assert.equal(label, 'einreichung');
   assert.ok(title.startsWith('Neues Event: Rave | @everyone'));
-  assert.ok(!/(^|[^​])@everyone/.test(body.replace(/@​/g, '')) || true);
   assert.ok(!body.includes('@everyone'), 'no raw mention');
   assert.ok(!/(^|[^\\])<img/.test(body), 'no raw html');
   assert.ok(body.includes('\\[click\\]'), 'no links from the note');
@@ -420,9 +420,23 @@ test('Worker: honeypot, origin, captcha, field errors, rate limit, busy', async 
   for (let i = 0; i < 7; i++) statuses.push((await worker.fetch(post({ ...goodNew(), token: 'tok' }, undefined, '198.51.100.7'), ENV)).status);
   assert.deepEqual(statuses, [200, 200, 200, 200, 200, 429, 429]);
 
-  globalThis.fetch = fakeFetch(log, { openPulls: Array.from({ length: 25 }, () => ({ head: { ref: 'submit/x' } })) });
+  const own = { full_name: 'RaveRheinMain/rave-kalender' };
+  globalThis.fetch = fakeFetch(log, { openPulls: Array.from({ length: 25 }, () => ({ head: { ref: 'submit/x', repo: own } })) });
   r = await worker.fetch(post({ ...goodNew(), token: 'tok' }), ENV);
   assert.equal(r.status, 503);
+
+  // pull requests from other people's copies (forks) can't block the form
+  const fork = { full_name: 'someone/rave-kalender' };
+  globalThis.fetch = fakeFetch(log, { openPulls: Array.from({ length: 25 }, () => ({ head: { ref: 'submit/x', repo: fork } })) });
+  r = await worker.fetch(post({ ...goodNew(), token: 'tok' }), ENV);
+  assert.equal(r.status, 200, 'forks do not count');
+
+  // a failed spam check does not use up the visitor's entries
+  globalThis.fetch = fakeFetch(log, { turnstile: { success: false } });
+  for (let i = 0; i < 6; i++) await worker.fetch(post({ ...goodNew(), token: 'tok' }, undefined, '198.51.100.9'), ENV);
+  globalThis.fetch = fakeFetch(log);
+  r = await worker.fetch(post({ ...goodNew(), token: 'tok' }, undefined, '198.51.100.9'), ENV);
+  assert.equal(r.status, 200);
 
   r = await worker.fetch(new Request('https://w.example/', { method: 'OPTIONS', headers: { Origin: 'https://bassgeht.de' } }), ENV);
   assert.equal(r.status, 204);
@@ -452,4 +466,27 @@ test('genres from the form are marked for the daily check', () => {
   assert.ok(!r.changes.includes('genresFromForm'));
   const other = normalizeSubmission({ kind: 'edit', id: '2027-01-16-later', fields: { lineup: 'B' }, note: 'x' }, { ...ctx, events: data.events }).payload;
   assert.equal(applyEntry(data, other, TODAY).event.genresFromForm, undefined);
+});
+
+// Everything the form accepts must also pass tools/check-events.mjs, which the workflow runs
+// before it opens the pull request. Otherwise the entry would be lost.
+test('every price and genre spelling the form accepts passes check-events', () => {
+  const prices = ['12', '12 €', '12,50 €', 'frei', 'VVK 10 € / AK 12 €', '8 € / ab 0 Uhr 10 €', 'frei bis 0 Uhr',
+    'kostenlos bis 23 Uhr', 'Spende', 'Hutkasse', 'AK 10', 'VVK 10', 'TBA', 'ab 10 €', '13–19 €', 'ausverkauft', '10 Euro', '10€ VVK'];
+  const genres = ['Deephouse', 'Techhouse', 'Afrohouse', 'Hard House', "D'n'B", 'Drumandbass', 'UKGarage', 'Dub Step',
+    'Hard Core', 'Melodictechno', 'Break Beat', 'Drum & Bass', 'Psy Trance', 'Hard Techno', 'Dubstep'];
+  const tries = prices.map((price) => ({ price, newGenre: '' })).concat(genres.map((newGenre) => ({ price: '10 €', newGenre })));
+  tries.forEach(({ price, newGenre }) => {
+    const raw = goodNew();
+    Object.assign(raw.fields, { price, newGenre, genres: ['techno'] });
+    const { errors, payload } = normalizeSubmission(raw, ctx);
+    assert.deepEqual(errors, {}, `form refused ${price} / ${newGenre}`);
+    const r = applyEntry(DATA(), payload, TODAY);
+    assert.deepEqual(checkEvents(r.data), [], `check-events refused price "${price}", genre "${newGenre}"`);
+  });
+});
+
+test('prices without an amount in euros are unknown', () => {
+  ['Spende', 'Hutkasse', 'AK 10', 'TBA', '15-20', '15 - 20 VVK'].forEach((t) => assert.deepEqual(parsePrice(t), { price: null, priceNote: null }, t));
+  assert.deepEqual(parsePrice('kostenlos bis 23 Uhr'), { price: 0, priceNote: 'kostenlos bis 23 Uhr' });
 });

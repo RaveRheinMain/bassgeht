@@ -204,9 +204,15 @@ export function prText(entry, result) {
     timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
   }).format(sent);
   const out = [];
+  const warnings = result.warnings.slice();
   let title;
   let label;
   let commit;
+  // a price text that is not one exact amount ("Spende", "AK 10") becomes "unknown": show what was written
+  const sentPrice = entry.fields && typeof entry.fields.price === 'string' ? entry.fields.price : '';
+  if (sentPrice && (e.price === null || e.price === undefined) && !e.priceNote) {
+    warnings.push(`The sender wrote the price as "${mdEsc(sentPrice)}". That is not one exact amount, so the price is unknown (rule 6 in CLAUDE.md). Add it by hand if the source states it.`);
+  }
 
   if (entry.kind === 'new') {
     title = `Neues Event: ${e.name} · ${where}`;
@@ -225,7 +231,7 @@ export function prText(entry, result) {
     out.push(`| **Organizer** | ${e.promoter ? mdEsc(e.promoter) : '–'} |`);
     out.push(`| **Description** | ${e.description ? mdEsc(e.description) : '–'} |`);
     out.push(`| **id** | \`${e.id}\` |`);
-    if (e.description) result.warnings.push('The description must be German and in our own words, not copied from the club\'s text. Rewrite it if needed.');
+    if (e.description) warnings.push('The description must be German and in our own words, not copied from the club\'s text. Rewrite it if needed.');
   } else if (result.removed) {
     title = `Korrektur (entfernen): ${e.name} · ${where}`;
     label = 'korrektur';
@@ -244,15 +250,15 @@ export function prText(entry, result) {
       out.push(`| ${LABELS[k] || k} | ${cell(k, result.before[k])} | ${cell(k, e[k], result.newGenre)} |`);
     });
     out.push('', `Current source: ${url(result.before.sourceUrl)}`);
-    if (result.changes.indexOf('sourceName') !== -1) result.warnings.push('The source name was guessed from the new link. Fix it if needed.');
+    if (result.changes.indexOf('sourceName') !== -1) warnings.push('The source name was guessed from the new link. Fix it if needed.');
   }
 
   if (entry.note) {
     out.push('', entry.kind === 'new' ? '**Message from the sender:**' : '**What is wrong, according to the sender:**', '', quote(entry.note));
   }
-  if (result.warnings.length) {
+  if (warnings.length) {
     out.push('', '### ⚠️ Please check', '');
-    result.warnings.forEach((w) => out.push('- ' + w));
+    warnings.forEach((w) => out.push('- ' + w));
   }
   out.push(...FOOT);
   if (result.newGenre) title += ` · neues Genre: ${result.newGenre.name}`;
