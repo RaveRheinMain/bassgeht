@@ -112,7 +112,6 @@
       ],
       "price": null,
       "description": "House und Disco House in der Bar im zweiten Stock der Centralstation.",
-      "ticketUrl": "https://www.ztix.de/centralstation/events/in-der-bar-mit-buergerhouse-iOIriO",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/event/in-der-bar-mit-buergerhouse/",
       "lastChecked": "2026-12-15"
@@ -237,7 +236,6 @@
       "address": "Gutleutstraße 320",
       "genres": [
         "techno",
-        "trance",
         "house"
       ],
       "lineup": [
@@ -530,7 +528,7 @@
       "lineup": [
         "Samuel Deep",
         "Doudou MD",
-        "DJ Senc",
+        "dj senc",
         "SAFA",
         "Simon Carney"
       ],
