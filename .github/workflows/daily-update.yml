@@ -1,6 +1,13 @@
 # Every morning: removes past events, lets Claude check (daily) or research (every 3rd day)
 # the events, and proposes the result as ONE pull request. Nothing goes live until you merge it.
 #
+# Two jobs, for safety:
+#   1. "update"  runs Claude. It only gets a READ-ONLY GitHub key, so even if a web page
+#                tricked Claude, nothing could be pushed to the site from there.
+#                It hands over only the two data files and Claude's notes.
+#   2. "propose" never runs Claude. It takes the data files, checks them, and opens or
+#                updates the pull request with a key that may push.
+#
 # Needs, once:
 #   1. Repository secret CLAUDE_CODE_OAUTH_TOKEN (from "claude setup-token", uses your Claude plan)
 #   2. Settings → Actions → General → Workflow permissions:
@@ -20,10 +27,7 @@ on:
         options: [auto, check, research, cleanup-only]
         default: auto
 
-permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: daily-update
@@ -31,16 +35,29 @@ concurrency:
 
 env:
   BRANCH: auto/event-update
-  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write # used by the Claude action to sign in
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      today: ${{ steps.mode.outputs.today }}
+      pr: ${{ steps.branch.outputs.pr }}
+      branch_sha: ${{ steps.branch.outputs.branch_sha }}
+      remote_sha: ${{ steps.branch.outputs.remote_sha }}
+      main_sha: ${{ steps.branch.outputs.main_sha }}
+      fresh: ${{ steps.branch.outputs.fresh }}
+      claude: ${{ steps.claude.outcome }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
@@ -48,8 +65,9 @@ jobs:
 
       - name: Pick today's mode
         id: mode
+        env:
+          MODE: ${{ inputs.mode || 'auto' }}
         run: |
-          MODE="${{ inputs.mode || 'auto' }}"
           if [ "$MODE" = "auto" ]; then
             DAY=$(( $(date -u +%s) / 86400 ))
             # research on 14 Dec 2026 and every 3rd day after it
@@ -61,20 +79,30 @@ jobs:
 
       - name: Continue the open update, or start fresh from main
         id: branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MAIN_SHA=$(git rev-parse origin/main)
+          echo "main_sha=$MAIN_SHA" >> "$GITHUB_OUTPUT"
+          # the update branch as it is now; the push at the end only goes through if nobody changed it meanwhile
+          echo "remote_sha=$(git rev-parse -q --verify "origin/$BRANCH" || true)" >> "$GITHUB_OUTPUT"
           PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           echo "pr=$PR" >> "$GITHUB_OUTPUT"
           if [ -n "$PR" ] && git rev-parse --verify -q "origin/$BRANCH" >/dev/null; then
-            git checkout -B "$BRANCH" "origin/$BRANCH"
-            if ! git merge --no-edit origin/main; then
+            BRANCH_SHA=$(git rev-parse "origin/$BRANCH")
+            git checkout -B "$BRANCH" "$BRANCH_SHA"
+            if git merge --no-edit "$MAIN_SHA"; then
+              echo "branch_sha=$BRANCH_SHA" >> "$GITHUB_OUTPUT"
+            else
               echo "::warning::The open update could not be combined with main. Starting fresh."
               git merge --abort || true
-              git checkout -B "$BRANCH" origin/main
+              git checkout -B "$BRANCH" "$MAIN_SHA"
+              echo "fresh=1" >> "$GITHUB_OUTPUT"
             fi
           else
-            git checkout -B "$BRANCH" origin/main
+            git checkout -B "$BRANCH" "$MAIN_SHA"
           fi
           mkdir -p .update
 
@@ -85,57 +113,133 @@ jobs:
         if: steps.mode.outputs.mode != 'cleanup-only'
         run: npx -y @playwright/mcp@0.0.87 --help > /dev/null
 
+      # Claude may only change data/ and .update/: everything else is blocked below
+      # (the scripts it may run, the site, the workflows), and the next step undoes anything else.
       - name: Claude ${{ steps.mode.outputs.mode }}
         id: claude
         if: steps.mode.outputs.mode != 'cleanup-only'
         continue-on-error: true
+        timeout-minutes: 130 # a timeout counts as "Claude failed", so its changes so far still go forward
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Today is ${{ steps.mode.outputs.today }} (German time). This is the ${{ steps.mode.outputs.mode }} run.
-            Read CLAUDE.md, then read tools/update/${{ steps.mode.outputs.mode }}.md and follow it.
+            Follow CLAUDE.md and tools/update/${{ steps.mode.outputs.mode }}.md.
           claude_args: |
             --model claude-opus-5-5
-            --effort high
+            --effort ${{ steps.mode.outputs.mode == 'research' && 'high' || 'medium' }}
             --max-turns ${{ steps.mode.outputs.mode == 'research' && '1000' || '600' }}
             --permission-mode acceptEdits
             --mcp-config tools/update/mcp.json
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,mcp__playwright,Bash(node tools/check-events.mjs),Bash(node tools/update/upcoming.mjs:*)"
+            --disallowedTools "Edit(tools/**),Edit(worker/**),Edit(assets/**),Edit(.github/**),Edit(*.html),Edit(CLAUDE.md),Edit(README.md),Edit(.claude/**),Edit(.mcp.json),Edit(.git/**),Read(.git/**),Read(//proc/**)"
 
-      # Claude may only change the data files. Undo anything else it changed or created
-      # (for example if a web page tricked it into editing a script) BEFORE any script of
-      # this repo runs again, because the next steps run with permission to push.
+      # Undo anything Claude changed or created outside the data files
+      # (for example if a web page tricked it into editing a script).
       - name: Keep only the data changes
         run: |
           git checkout -- . ':!data'
           git clean -fdq -e .update -e data
-          rm -f .update/*.mjs .update/*.js .update/*.sh
+          mkdir -p "$RUNNER_TEMP/result"
+          cp data/events.json data/sources.json "$RUNNER_TEMP/result/"
+          if [ -f .update/notes.md ]; then cp .update/notes.md "$RUNNER_TEMP/result/notes.md"; fi
+
+      - name: Hand the data files to the next job
+        uses: actions/upload-artifact@v4
+        with:
+          name: update-result
+          path: ${{ runner.temp }}/result/
+          retention-days: 3
+          overwrite: true
+
+  propose:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      MODE: ${{ needs.update.outputs.mode }}
+      TODAY: ${{ needs.update.outputs.today }}
+      PR: ${{ needs.update.outputs.pr }}
+      BRANCH_SHA: ${{ needs.update.outputs.branch_sha }}
+      REMOTE_SHA: ${{ needs.update.outputs.remote_sha }}
+      MAIN_SHA: ${{ needs.update.outputs.main_sha }}
+      FRESH: ${{ needs.update.outputs.fresh }}
+      CLAUDE: ${{ needs.update.outputs.claude }}
+      LOG: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: update-result
+          path: ${{ runner.temp }}/result
+
+      # The same starting point as in the first job, then only the data files from it
+      - name: Put the new data files on the update branch
+        id: put
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # merged or closed while Claude was working: these changes no longer fit, the next run starts fresh
+          if [ -n "$PR" ] && [ "$(gh pr view "$PR" --json state --jq .state)" != "OPEN" ]; then
+            echo "::warning::The update pull request was merged or closed during this run. Today's changes are dropped; the next run starts fresh."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "$BRANCH_SHA" ]; then
+            git checkout -B "$BRANCH" "$BRANCH_SHA"
+            git merge --no-edit "$MAIN_SHA"
+          else
+            git checkout -B "$BRANCH" "$MAIN_SHA"
+          fi
+          cp "$RUNNER_TEMP/result/events.json" "$RUNNER_TEMP/result/sources.json" data/
+          mkdir -p .update
+          if [ -f "$RUNNER_TEMP/result/notes.md" ]; then cp "$RUNNER_TEMP/result/notes.md" .update/notes.md; fi
 
       - name: Check the events file
+        if: steps.put.outputs.skip != '1'
         run: node tools/check-events.mjs
 
       - name: Open or update the pull request
+        if: steps.put.outputs.skip != '1'
         run: |
           # only the data files go into the pull request
           git add data/events.json data/sources.json
           if ! git diff --cached --quiet; then
-            git commit -q -m "Event update ${{ steps.mode.outputs.today }} (${{ steps.mode.outputs.mode }})"
+            git commit -q -m "Event update $TODAY ($MODE)"
           fi
-          if git diff --quiet origin/main -- data/; then
+          if git diff --quiet "$MAIN_SHA" -- data/; then
             echo "No changes compared with the live site. No pull request needed."
             exit 0
           fi
-          git push --force-with-lease origin "$BRANCH"
+          # only if the branch is still as it was when this run started (keeps your own edits in the pull request)
+          if ! git push --force-with-lease="refs/heads/$BRANCH:$REMOTE_SHA" origin "HEAD:refs/heads/$BRANCH"; then
+            echo "::error::The update pull request was changed while this run was working (maybe by you). Nothing was overwritten. The next run continues from your version."
+            exit 1
+          fi
 
-          git show origin/main:data/events.json > "$RUNNER_TEMP/old-events.json"
-          git show origin/main:data/sources.json > "$RUNNER_TEMP/old-sources.json" || true
-          PR="${{ steps.branch.outputs.pr }}"
-          if [ -n "$PR" ]; then gh pr view "$PR" --json body --jq .body > "$RUNNER_TEMP/old-body.md"; fi
-          RUN="${{ steps.mode.outputs.today }} · ${{ steps.mode.outputs.mode }} run"
-          LOG="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          if [ "${{ steps.claude.outcome }}" = "failure" ]; then
+          git show "$MAIN_SHA:data/events.json" > "$RUNNER_TEMP/old-events.json"
+          git show "$MAIN_SHA:data/sources.json" > "$RUNNER_TEMP/old-sources.json" || true
+          RUN="$TODAY · $MODE run"
+          if [ -n "$PR" ] && [ -z "$FRESH" ]; then
+            gh pr view "$PR" --json body --jq .body > "$RUNNER_TEMP/old-body.md"
+          fi
+          if [ -n "$FRESH" ]; then
+            RUN="$RUN · ⚠️ the earlier changes in this pull request could not be combined with the live site and were dropped, so this run started fresh"
+          fi
+          if [ "$CLAUDE" = "failure" ]; then
             if [ -s .update/notes.md ]; then
               RUN="$RUN · ⚠️ Claude finished with an error, its changes are included ([log]($LOG))"
             else
