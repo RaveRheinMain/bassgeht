@@ -18,7 +18,7 @@
 
    Setup (once, in the Cloudflare dashboard): paste this whole file
    into a new Worker and add two secrets:
-     GITHUB_TOKEN      fine-grained token, only RaveRheinMain/rave-kalender,
+     GITHUB_TOKEN      fine-grained token, only RaveRheinMain/bassgeht,
                        permission "Contents: Read and write"
      TURNSTILE_SECRET  secret key of the Turnstile widget for bassgeht.de
    Optional variables (the defaults below fit the live site):
@@ -34,7 +34,7 @@
 // ---------- Settings ----------
 
 const DEFAULTS = {
-  GITHUB_REPO: 'RaveRheinMain/rave-kalender',
+  GITHUB_REPO: 'RaveRheinMain/bassgeht',
   SITE_URL: 'https://bassgeht.de',
   ALLOWED_ORIGINS: 'https://bassgeht.de,https://www.bassgeht.de',
   MAX_OPEN: '25' // open form pull requests at the same time; more are refused until some are merged or closed

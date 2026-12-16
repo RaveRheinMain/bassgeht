@@ -420,13 +420,13 @@ test('Worker: honeypot, origin, captcha, field errors, rate limit, busy', async 
   for (let i = 0; i < 7; i++) statuses.push((await worker.fetch(post({ ...goodNew(), token: 'tok' }, undefined, '198.51.100.7'), ENV)).status);
   assert.deepEqual(statuses, [200, 200, 200, 200, 200, 429, 429]);
 
-  const own = { full_name: 'RaveRheinMain/rave-kalender' };
+  const own = { full_name: 'RaveRheinMain/bassgeht' };
   globalThis.fetch = fakeFetch(log, { openPulls: Array.from({ length: 25 }, () => ({ head: { ref: 'submit/x', repo: own } })) });
   r = await worker.fetch(post({ ...goodNew(), token: 'tok' }), ENV);
   assert.equal(r.status, 503);
 
   // pull requests from other people's copies (forks) can't block the form
-  const fork = { full_name: 'someone/rave-kalender' };
+  const fork = { full_name: 'someone/bassgeht' };
   globalThis.fetch = fakeFetch(log, { openPulls: Array.from({ length: 25 }, () => ({ head: { ref: 'submit/x', repo: fork } })) });
   r = await worker.fetch(post({ ...goodNew(), token: 'tok' }), ENV);
   assert.equal(r.status, 200, 'forks do not count');
@@ -441,7 +441,7 @@ test('Worker: honeypot, origin, captcha, field errors, rate limit, busy', async 
   r = await worker.fetch(new Request('https://w.example/', { method: 'OPTIONS', headers: { Origin: 'https://bassgeht.de' } }), ENV);
   assert.equal(r.status, 204);
   r = await worker.fetch(new Request('https://w.example/'), {});
-  assert.deepEqual(await r.json(), { service: 'bassgeht event form', ready: false, githubToken: 'MISSING', turnstileSecret: 'MISSING', repo: 'RaveRheinMain/rave-kalender', allowedOrigins: ['https://bassgeht.de', 'https://www.bassgeht.de'] });
+  assert.deepEqual(await r.json(), { service: 'bassgeht event form', ready: false, githubToken: 'MISSING', turnstileSecret: 'MISSING', repo: 'RaveRheinMain/bassgeht', allowedOrigins: ['https://bassgeht.de', 'https://www.bassgeht.de'] });
 });
 
 test('Worker: Cloudflare accepts only request handlers as exports', async () => {

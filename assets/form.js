@@ -35,7 +35,7 @@
   var ENDPOINT = metaValue('bassgeht-form-endpoint');
   var SITEKEY = metaValue('bassgeht-turnstile-sitekey');
   var CONTACT = 'bassgeht@protonmail.com';
-  var RULES_URL = 'worker/bassgeht-submit.mjs?v=2026-12-15-review';
+  var RULES_URL = 'worker/bassgeht-submit.mjs?v=2026-12-16-checks';
   var enabled = Boolean(app && /^(https:\/\/|http:\/\/localhost[:/])[^\s]+$/.test(ENDPOINT) && SITEKEY); // http only for local tests
 
   // what app.js and the page need to know

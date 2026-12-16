@@ -3,7 +3,7 @@
 // never into a shell command line.
 import { execFileSync } from 'node:child_process';
 
-export const REPO = process.env.GITHUB_REPOSITORY || 'RaveRheinMain/rave-kalender';
+export const REPO = process.env.GITHUB_REPOSITORY || 'RaveRheinMain/bassgeht';
 const API = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/+$/, '');
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 
