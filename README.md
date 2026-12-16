@@ -188,10 +188,12 @@ Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-s
 │   └── wrangler.toml         Only for deploying it from the command line
 ├── docs/screenshot.jpg       The picture at the top of this page
 ├── docs/superpowers/         Designs and plans of larger changes
-└── .github/workflows/
-    ├── checks.yml            Runs all checks and tests on every change
-    ├── daily-update.yml      The daily update
-    └── event-form.yml        Turns form entries into pull requests and keeps them mergeable
+└── .github/
+    ├── dependabot.yml        Monthly update pull requests for the Actions and the test tool
+    └── workflows/
+        ├── checks.yml        Runs all checks and tests on every change
+        ├── daily-update.yml  The daily update
+        └── event-form.yml    Turns form entries into pull requests and keeps them mergeable
 ```
 
 ## Working on the site

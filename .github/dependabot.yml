@@ -1,0 +1,23 @@
+# Dependabot: at most two pull requests a month, one with updates for the GitHub Actions
+# in .github/workflows and one for the browser test tool (Playwright, tools/tests).
+# The site itself loads no outside code, so nothing here changes what visitors get.
+# Every update runs the Checks workflow, so a red cross means the update broke something:
+# then just close the pull request. Security fixes come on their own, as soon as they exist,
+# once "Dependabot security updates" is on (Settings → Advanced Security).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "npm"
+    directory: "/tools/tests"
+    schedule:
+      interval: "monthly"
+    groups:
+      test-tools:
+        patterns: ["*"]
