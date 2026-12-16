@@ -1,0 +1,12 @@
+{
+  "name": "bassgeht-tests",
+  "private": true,
+  "description": "Browser tests for bassgeht. Only used by the checks workflow and on your computer, never by the site.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

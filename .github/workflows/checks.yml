@@ -1,0 +1,70 @@
+# Checks every change before or right after it goes live:
+#   - data/events.json (tools/check-events.mjs)
+#   - the event form's rules and workflow (tools/submissions/test.mjs)
+#   - the ?v= tags: a changed script or style needs a new tag (tools/check-version-tags.mjs)
+#   - the site itself in a real browser, on a phone and a desktop screen (tools/tests/)
+#
+# Runs on every pull request, on every push to main (merges, uploads, edits with the pencil icon)
+# and by hand (Actions → Checks → Run workflow). A red cross on the pull request or commit means
+# something failed; open it to see which step and why. GitHub also sends an email.
+#
+# Pull requests opened by the daily update or the event form don't start this workflow
+# (GitHub doesn't let a workflow's own key start other workflows). They check events.json
+# themselves, and this workflow runs again after the merge.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# a newer push to a pull request cancels its older run; every push to main gets its own run
+# that always finishes, because each one only checks the changes since the push before it
+concurrency:
+  group: checks-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # every check runs even when one before it failed, so one red step doesn't hide the others
+      - name: Check the events file
+        run: node tools/check-events.mjs
+
+      - name: Test the event form
+        if: ${{ !cancelled() }}
+        run: node tools/submissions/test.mjs
+
+      - name: Check the ?v= tags
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node tools/check-version-tags.mjs "$BASE"
+
+      - name: Install the test browser
+        id: browser
+        if: ${{ !cancelled() }}
+        working-directory: tools/tests
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Test the site in the browser
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        working-directory: tools/tests
+        run: npm test
