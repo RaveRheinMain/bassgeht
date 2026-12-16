@@ -225,6 +225,7 @@ Pull requests from the daily update and the event form don't start Checks (GitHu
 ```
 node tools/check-events.mjs
 node tools/submissions/test.mjs
+node tools/check-version-tags.mjs
 cd tools/tests
 npm ci
 npx playwright install chromium

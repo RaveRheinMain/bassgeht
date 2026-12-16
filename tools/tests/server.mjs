@@ -13,7 +13,8 @@ const TYPES = {
 // Serves the folder `root` on a free port of localhost. Returns its address and a way to stop it.
 export function startServer(root) {
   const server = createServer(async (req, res) => {
-    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let path;
+    try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
     if (path.endsWith('/')) path += 'index.html';
     const file = normalize(join(root, path));
     if (!file.startsWith(root + sep)) { res.writeHead(403).end(); return; }

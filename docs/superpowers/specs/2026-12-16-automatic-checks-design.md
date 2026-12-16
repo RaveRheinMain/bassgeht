@@ -1,6 +1,6 @@
 # Automatic checks on every change (design)
 
-Approved by David on 16.12.2026 ("do 1 and 2 now", ideas 1 and 2 of the improvement list).
+Approved by the site owner on 16.12.2026 (ideas 1 and 2 of the improvement list).
 
 ## Why
 

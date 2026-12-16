@@ -22,9 +22,11 @@ on:
 permissions:
   contents: read
 
+# a newer push to a pull request cancels its older run; every push to main gets its own run
+# that always finishes, because each one only checks the changes since the push before it
 concurrency:
-  group: checks-${{ github.ref }}
-  cancel-in-progress: true
+  group: checks-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
@@ -40,23 +42,29 @@ jobs:
         with:
           node-version: 22
 
+      # every check runs even when one before it failed, so one red step doesn't hide the others
       - name: Check the events file
         run: node tools/check-events.mjs
 
       - name: Test the event form
+        if: ${{ !cancelled() }}
         run: node tools/submissions/test.mjs
 
       - name: Check the ?v= tags
+        if: ${{ !cancelled() }}
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: node tools/check-version-tags.mjs "$BASE"
 
       - name: Install the test browser
+        id: browser
+        if: ${{ !cancelled() }}
         working-directory: tools/tests
         run: |
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
 
       - name: Test the site in the browser
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         working-directory: tools/tests
         run: npm test

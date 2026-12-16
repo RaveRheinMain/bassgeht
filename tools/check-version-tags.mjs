@@ -1,5 +1,6 @@
 // Checks that every changed script or style is loaded with a new "?v=" tag.
-// Run it with:  node tools/check-version-tags.mjs <commit to compare with>
+// Run it with:  node tools/check-version-tags.mjs [commit to compare with]
+// Without a commit it compares with where your branch left origin/main.
 // The Checks workflow (.github/workflows/checks.yml) runs it on every pull request and push to main.
 //
 // Phones keep assets/app.js, assets/style.css and so on in their cache. The pages load them as
@@ -42,6 +43,16 @@ function git(...args) {
 }
 
 function main(base) {
+  // on your computer without a commit: compare with where this branch left main
+  if (!base && !process.env.GITHUB_ACTIONS) {
+    try { base = git('merge-base', 'origin/main', 'HEAD').trim(); } catch { /* no origin/main */ }
+  }
+  if (base && !/^0+$/.test(base)) {
+    try { git('cat-file', '-e', `${base}^{commit}`); } catch {
+      console.log(`::warning::Commit ${base} is not in this copy (main was force-pushed?): skipping the ?v= check.`);
+      return 0;
+    }
+  }
   if (!base || /^0+$/.test(base)) {
     console.log('No commit to compare with (new branch or first push): skipping the ?v= check.');
     return 0;
