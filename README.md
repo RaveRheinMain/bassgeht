@@ -159,6 +159,7 @@ Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-s
 ├── impressum.html            Impressum (legal notice), German and English
 ├── datenschutz.html          Privacy policy, German and English
 ├── CLAUDE.md                 Rules for the automatic updates (which events belong on the site)
+├── .nojekyll                 Tells GitHub Pages to serve the files as they are (no Jekyll)
 ├── LICENSE                   MIT License for the code
 ├── assets/
 │   ├── app.js                Loads the events, draws the flyers, filters, language, detail view
