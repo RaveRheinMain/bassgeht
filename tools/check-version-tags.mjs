@@ -70,7 +70,7 @@ function main(base) {
     console.error('The ?v= tags need a raise:\n' + problems.map((p) => '  - ' + p).join('\n'));
     return 1;
   }
-  console.log(`?v= tags are fine (${changed.length} files changed since ${base.slice(0, 7)}).`);
+  console.log(`?v= tags are fine (${changed.length} files changed since ${/^[0-9a-f]{40}$/.test(base) ? base.slice(0, 7) : base}).`);
   return 0;
 }
 
