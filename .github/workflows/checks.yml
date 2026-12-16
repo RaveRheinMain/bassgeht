@@ -1,0 +1,62 @@
+# Checks every change before or right after it goes live:
+#   - data/events.json (tools/check-events.mjs)
+#   - the event form's rules and workflow (tools/submissions/test.mjs)
+#   - the ?v= tags: a changed script or style needs a new tag (tools/check-version-tags.mjs)
+#   - the site itself in a real browser, on a phone and a desktop screen (tools/tests/)
+#
+# Runs on every pull request, on every push to main (merges, uploads, edits with the pencil icon)
+# and by hand (Actions → Checks → Run workflow). A red cross on the pull request or commit means
+# something failed; open it to see which step and why. GitHub also sends an email.
+#
+# Pull requests opened by the daily update or the event form don't start this workflow
+# (GitHub doesn't let a workflow's own key start other workflows). They check events.json
+# themselves, and this workflow runs again after the merge.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check the events file
+        run: node tools/check-events.mjs
+
+      - name: Test the event form
+        run: node tools/submissions/test.mjs
+
+      - name: Check the ?v= tags
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node tools/check-version-tags.mjs "$BASE"
+
+      - name: Install the test browser
+        working-directory: tools/tests
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Test the site in the browser
+        working-directory: tools/tests
+        run: npm test

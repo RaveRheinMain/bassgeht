@@ -171,8 +171,10 @@ Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-s
 │   └── sources.json          Clubs, crews, calendars, one-off locations, search terms and looked-up artists
 ├── tools/
 │   ├── check-events.mjs      Checks events.json for mistakes
+│   ├── check-version-tags.mjs  Checks that changed scripts and styles got a new ?v= tag
 │   ├── cleanup-past-events.mjs  Removes events that are over
 │   ├── lib/event-time.mjs    Shared time rules ("when is an event over?")
+│   ├── tests/                Browser tests of the site (see Checks), with their own test data
 │   ├── submissions/          The event form's side on GitHub: open-pr.mjs, refresh.mjs, lib.mjs, github.mjs, test.mjs
 │   └── update/               Instructions and helpers for the daily update
 │       ├── check.md          Task of the daily check
@@ -184,7 +186,9 @@ Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-s
 │   ├── bassgeht-submit.mjs   The Cloudflare Worker behind the event form (and its field rules)
 │   └── wrangler.toml         Only for deploying it from the command line
 ├── docs/screenshot.jpg       The picture at the top of this page
+├── docs/superpowers/         Designs and plans of larger changes
 └── .github/workflows/
+    ├── checks.yml            Runs all checks and tests on every change
     ├── daily-update.yml      The daily update
     └── event-form.yml        Turns form entries into pull requests and keeps them mergeable
 ```
@@ -197,9 +201,35 @@ Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-s
 npx serve .
 ```
 
-**After changing `assets/app.js`, `assets/form.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-8` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page.
+**After changing `assets/app.js`, `assets/form.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-8` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page. The same goes for `worker/bassgeht-submit.mjs` and the `?v=` of `RULES_URL` in `assets/form.js`. The [checks](#checks) remind you if a tag was forgotten.
 
 **Genre colours and names** are in `GENRE_INFO` at the top of `assets/app.js`. If you add one there, add its id to `BASE_GENRES` in `worker/bassgeht-submit.mjs` too (the form and `tools/check-events.mjs` both use that list).
+
+## Checks
+
+Every pull request and every push to `main` (merges, uploads and edits with the pencil icon on GitHub) runs the workflow **Checks** ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)). A green tick means all of it passed. A red cross means something is wrong: open it to see the step and the reason, and GitHub also sends an email.
+
+| Step | What it checks |
+| --- | --- |
+| Check the events file | `node tools/check-events.mjs` |
+| Test the event form | `node tools/submissions/test.mjs`: the Worker's field rules and the form workflow |
+| Check the ?v= tags | `node tools/check-version-tags.mjs`: every changed script or style is loaded with a new `?v=` tag |
+| Test the site in the browser | `tools/tests/`: the real pages in Chromium, on a phone-size and a desktop-size screen. The list, the filters, search, an opened event and the back button, shared links, English, the event form, Impressum and Datenschutz. It also checks that the page loads nothing from other sites, and that every upcoming event in `data/events.json` shows. |
+
+The browser tests use their own small events file (`tools/tests/fixtures/events.json`) with the clock set to Wednesday 10.03.2027, 18:00, so they give the same result on every day.
+
+Pull requests from the daily update and the event form don't start Checks (GitHub doesn't let one workflow start another with its own key). They check `events.json` themselves, and Checks runs again after you merge.
+
+**Run the checks on your computer** (needs [Node.js](https://nodejs.org) 22):
+
+```
+node tools/check-events.mjs
+node tools/submissions/test.mjs
+cd tools/tests
+npm ci
+npx playwright install chromium
+npm test
+```
 
 ## Impressum and privacy
 
