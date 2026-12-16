@@ -1,0 +1,38 @@
+{
+  "updated": "2027-03-10",
+  "note": "Test data for tools/tests/site.test.mjs. The tests run with the clock at Wednesday 10.03.2027, 18:00 (Berlin).",
+  "events": [
+    {
+      "id": "2027-03-09-over", "name": "Schon Vorbei", "start": "2027-03-09T23:00", "end": "2027-03-10T06:00",
+      "city": "Frankfurt", "venue": "Robert Johnson", "genres": ["techno"], "lineup": [], "price": 10,
+      "sourceName": "Robert Johnson", "sourceUrl": "https://example.org/over", "lastChecked": "2027-03-09"
+    },
+    {
+      "id": "2027-03-10-mittwoch", "name": "Mittwochsmesse", "start": "2027-03-10T22:00", "end": "2027-03-11T05:00",
+      "city": "Frankfurt", "venue": "Robert Johnson", "address": "Nordring 131", "genres": ["techno"],
+      "lineup": ["NØAH", "Zweite DJ"], "price": 12.5, "description": "Testnacht mitten in der Woche.",
+      "ticketUrl": "https://example.org/tickets", "sourceName": "Robert Johnson", "sourceUrl": "https://example.org/mittwoch", "lastChecked": "2027-03-10"
+    },
+    {
+      "id": "2027-03-12-bass-freitag", "name": "Bass Freitag", "start": "2027-03-12T23:00",
+      "city": "Mainz", "venue": "Haus Mainusch", "genres": ["dnb", "bass"], "lineup": ["Rolla"],
+      "price": null, "priceNote": "VVK 10 € / AK 12 €",
+      "sourceName": "Haus Mainusch", "sourceUrl": "https://example.org/bass", "lastChecked": "2027-03-10"
+    },
+    {
+      "id": "2027-03-13-samstag-ohne-zeit", "name": "Samstag Ohne Zeit", "start": "2027-03-13",
+      "city": "Offenbach", "venue": "MTW", "genres": ["house"], "lineup": [], "price": 0,
+      "sourceName": "MTW", "sourceUrl": "https://example.org/samstag", "lastChecked": "2027-03-10"
+    },
+    {
+      "id": "2027-03-18-naechste-woche", "name": "Nächste Woche Hart", "start": "2027-03-18T23:00", "end": "2027-03-19T07:00",
+      "city": "Frankfurt", "venue": "Tanzhaus West", "genres": ["hardtechno", "techno"], "lineup": ["A", "B", "C"], "price": 15,
+      "sourceName": "Tanzhaus West", "sourceUrl": "https://example.org/hart", "lastChecked": "2027-03-10"
+    },
+    {
+      "id": "2027-04-03-april-house", "name": "April House", "start": "2027-04-03T23:00",
+      "city": "Darmstadt", "venue": "Centralstation", "genres": ["house"], "lineup": [], "price": null,
+      "sourceName": "Centralstation", "sourceUrl": "https://example.org/april", "lastChecked": "2027-03-10"
+    }
+  ]
+}

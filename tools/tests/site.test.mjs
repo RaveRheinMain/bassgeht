@@ -1,0 +1,204 @@
+// Browser tests of the event list, with the test data in fixtures/events.json
+// and the clock fixed at Wednesday 10.03.2027, 18:00 (Berlin).
+// Run with:  cd tools/tests && npm test   (see README → Checks)
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { setUp, tearDown, openPage, shownIds, PHONE, DESKTOP } from './browser.mjs';
+
+before(setUp);
+after(tearDown);
+
+const UPCOMING = [
+  '2027-03-10-mittwoch',
+  '2027-03-12-bass-freitag',
+  '2027-03-13-samstag-ohne-zeit',
+  '2027-03-18-naechste-woche',
+  '2027-04-03-april-house'
+];
+
+const param = (page, name) => new URL(page.url()).searchParams.get(name);
+const detailOpen = (page) => page.$eval('#detail', (d) => d.open);
+// closing also goes back in the history, which updates the address a moment later
+const waitClosed = (page) => page.waitForFunction(() => !document.getElementById('detail').open && !new URL(location.href).searchParams.has('event'));
+
+// The search waits 150 ms after the last key before it filters
+async function search(page, text) {
+  await page.fill('#search', text);
+  await page.waitForFunction((q) => new URL(location.href).searchParams.get('q') === q, text);
+}
+
+test('the list shows the upcoming events in order, without the one that is over', async () => {
+  const { page, errors, foreign, close } = await openPage();
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  const groups = await page.$$eval('.group-title', (hs) => hs.map((h) => h.firstChild.textContent.trim()));
+  assert.deepEqual(groups, ['Heute', 'Dieses Wochenende', 'Nächste Woche', 'April 2027']);
+  assert.equal(await page.textContent('#result-count'), '5 Events');
+  assert.equal(await page.textContent('#updated'), 'Daten zuletzt aktualisiert: 10.03.2027');
+  assert.deepEqual(errors, []);
+  assert.deepEqual(foreign, [], 'the page must not load anything from other sites');
+  await close();
+});
+
+test('flyers show time, price and genres', async () => {
+  const { page, close } = await openPage();
+  const flyer = (id) => page.locator('.flyer', { has: page.locator(`[data-event="${id}"]`) });
+  assert.equal(await flyer('2027-03-10-mittwoch').locator('.flyer-time').textContent(), '22:00 – 05:00');
+  assert.equal(await flyer('2027-03-10-mittwoch').locator('.flyer-price').textContent(), '12,50 €');
+  assert.equal(await flyer('2027-03-12-bass-freitag').locator('.flyer-price').textContent(), 'VVK 10 € / AK 12 €');
+  assert.equal(await flyer('2027-03-13-samstag-ohne-zeit').locator('.flyer-time').textContent(), 'Uhrzeit unbekannt');
+  assert.equal(await flyer('2027-03-13-samstag-ohne-zeit').locator('.flyer-price').textContent(), 'Frei');
+  assert.equal(await flyer('2027-04-03-april-house').locator('.flyer-price').count(), 0, 'unknown price: no price on the flyer');
+  assert.deepEqual(await flyer('2027-03-12-bass-freitag').locator('.sticker').allTextContents(), ['Drum & Bass', 'Bass']);
+  await close();
+});
+
+test('genre filter on a phone: fewer flyers, the address remembers it, reset brings all back', async () => {
+  const { page, errors, close } = await openPage('', { viewport: PHONE });
+  await page.click('#filter-toggle');
+  await page.click('[data-genre="dnb"]');
+  assert.deepEqual(await shownIds(page), ['2027-03-12-bass-freitag']);
+  assert.equal(param(page, 'genre'), 'dnb');
+  assert.equal(await page.textContent('#filter-badge'), '1');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('data-genre')), 'dnb', 'focus stays on the chip');
+  await page.click('#reset');
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  assert.equal(param(page, 'genre'), null);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('city and club filters', async () => {
+  const { page, close } = await openPage('', { viewport: DESKTOP });
+  await page.click('[data-city="Frankfurt"]');
+  assert.deepEqual(await shownIds(page), ['2027-03-10-mittwoch', '2027-03-18-naechste-woche']);
+  assert.equal(param(page, 'city'), 'frankfurt');
+  await page.selectOption('#venue-select', 'frankfurt-tanzhaus-west');
+  assert.deepEqual(await shownIds(page), ['2027-03-18-naechste-woche']);
+  assert.equal(param(page, 'club'), 'frankfurt-tanzhaus-west');
+  await close();
+});
+
+test('on a desktop the filters are open without the Filter button', async () => {
+  const { page, close } = await openPage('', { viewport: DESKTOP });
+  assert.equal(await page.isVisible('#filter-toggle'), false);
+  assert.equal(await page.isVisible('[data-genre="techno"]'), true);
+  await close();
+});
+
+test('search ignores accents and finds genre names', async () => {
+  const { page, close } = await openPage();
+  await search(page, 'noah');
+  assert.deepEqual(await shownIds(page), ['2027-03-10-mittwoch']);
+  await search(page, 'drum');
+  assert.deepEqual(await shownIds(page), ['2027-03-12-bass-freitag']);
+  await search(page, 'mainusch rolla');
+  assert.deepEqual(await shownIds(page), ['2027-03-12-bass-freitag']);
+  await search(page, 'gibtsnicht');
+  assert.deepEqual(await shownIds(page), []);
+  assert.match(await page.textContent('#events'), /Nix gefunden/);
+  await close();
+});
+
+test('"Wann" filters from a shared link', async () => {
+  const cases = { today: ['2027-03-10-mittwoch'], weekend: ['2027-03-12-bass-freitag', '2027-03-13-samstag-ohne-zeit'], week: UPCOMING.slice(0, 3) };
+  for (const [when, ids] of Object.entries(cases)) {
+    const { page, close } = await openPage('?when=' + when);
+    assert.deepEqual(await shownIds(page), ids, 'when=' + when);
+    await close();
+  }
+  const { page, close } = await openPage('?when=range&from=2027-03-13&to=2027-03-18');
+  assert.deepEqual(await shownIds(page), ['2027-03-13-samstag-ohne-zeit', '2027-03-18-naechste-woche']);
+  await close();
+});
+
+test('an event opens, shows its details, and the back button closes it', async () => {
+  const { page, errors, close } = await openPage();
+  await page.click('[data-event="2027-03-10-mittwoch"]');
+  assert.equal(await detailOpen(page), true);
+  assert.equal(param(page, 'event'), '2027-03-10-mittwoch');
+  assert.equal(await page.textContent('#detail-title'), 'Mittwochsmesse');
+  assert.deepEqual(await page.locator('.detail-lineup li').allTextContents(), ['NØAH', 'Zweite DJ']);
+  assert.match(await page.textContent('.detail-facts'), /Robert Johnson, Nordring 131, Frankfurt/);
+  assert.match(await page.textContent('.detail-facts'), /12,50 €/);
+  assert.deepEqual(await page.locator('.detail-actions a').evaluateAll((as) => as.map((a) => a.getAttribute('href'))), [
+    'https://example.org/mittwoch',
+    'https://example.org/tickets',
+    'https://www.google.com/maps/search/?api=1&query=Robert%20Johnson%2C%20Nordring%20131%2C%20Frankfurt'
+  ]);
+  assert.match(await page.textContent('.detail-source'), /zuletzt geprüft am 10\.03\.2027/);
+  await page.goBack();
+  await waitClosed(page);
+  assert.equal(param(page, 'event'), null);
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('Escape and the close button close an event', async () => {
+  const { page, close } = await openPage();
+  await page.click('[data-event="2027-03-12-bass-freitag"]');
+  await page.keyboard.press('Escape');
+  await waitClosed(page);
+  assert.equal(param(page, 'event'), null);
+  await page.click('[data-event="2027-03-12-bass-freitag"]');
+  await page.click('#detail-close');
+  await waitClosed(page);
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('data-event')), '2027-03-12-bass-freitag', 'focus returns to the flyer');
+  await close();
+});
+
+test('a shared link to an event opens it; one to an event that is over shows the list', async () => {
+  let { page, close } = await openPage('?event=2027-03-18-naechste-woche');
+  assert.equal(await detailOpen(page), true);
+  assert.equal(await page.textContent('#detail-title'), 'Nächste Woche Hart');
+  await close();
+
+  ({ page, close } = await openPage('?event=2027-03-09-over&club=gibts-nicht'));
+  assert.equal(await detailOpen(page), false);
+  assert.equal(param(page, 'event'), null);
+  assert.deepEqual(await shownIds(page), UPCOMING, 'an unknown club shows all clubs');
+  await close();
+});
+
+test('English: texts switch and the choice is remembered', async () => {
+  const { page, close } = await openPage();
+  await page.click('#lang-toggle');
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  assert.equal(param(page, 'lang'), 'en');
+  assert.equal(await page.textContent('#updated'), 'Data last updated: 10.03.2027');
+  assert.equal(await page.locator('.group-title').first().evaluate((h) => h.firstChild.textContent.trim()), 'Today');
+  await page.goto(page.url().split('?')[0]);
+  await page.waitForSelector('#events[aria-busy="false"]');
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  await close();
+});
+
+test('the event form opens, refuses an empty entry and sends nothing', async () => {
+  const { page, errors, foreign, close } = await openPage();
+  await page.click('#fab');
+  await page.waitForSelector('#form-sheet[open] .form-submit');
+  await page.click('.form-submit');
+  await page.waitForSelector('#form-sheet [aria-invalid="true"]');
+  assert.ok(await page.locator('#form-sheet [aria-invalid="true"]').count() >= 3, 'name, date and the other required fields are marked');
+  assert.deepEqual(foreign, [], 'nothing went to the Worker or to Cloudflare');
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('"Fehler melden" in an event opens the form with its details', async () => {
+  const { page, close } = await openPage('?event=2027-03-12-bass-freitag');
+  await page.click('#detail-fix');
+  await page.waitForSelector('#form-sheet[open] .form-submit');
+  assert.ok(await page.locator('#form-sheet input[value="Bass Freitag"]').count() === 1, 'the name is filled in');
+  await close();
+});
+
+test('Impressum and Datenschutz load without errors, in both languages', async () => {
+  for (const path of ['impressum.html', 'datenschutz.html', 'impressum.html?lang=en', 'datenschutz.html?lang=en']) {
+    const { page, errors, foreign, close } = await openPage(path, { ready: 'main' });
+    assert.equal(await page.getAttribute('html', 'lang'), path.endsWith('en') ? 'en' : 'de', path);
+    assert.deepEqual(errors, [], path);
+    assert.deepEqual(foreign, [], path);
+    await close();
+  }
+});
