@@ -242,6 +242,26 @@ test('once Rhein-Neckar is visible, the switch shows and the region is remembere
   await close();
 });
 
+test('the region stickers keep clear of the logo at every screen width', async () => {
+  // The logo's letters and their pink shadow reach about 3 px below the logo's box,
+  // so 6 px between the box and the highest sticker leaves a visible gap.
+  for (const width of [320, 390, 519, 520, 600, 759, 760, 1024, 1280, 1920]) {
+    const { page, close } = await openPage('?region=rhein-neckar', { viewport: { width, height: 800 } });
+    const { gap, hitsLang } = await page.evaluate(() => {
+      const logo = document.querySelector('.logo').getBoundingClientRect();
+      const lang = document.getElementById('lang-toggle').getBoundingClientRect();
+      const chips = [...document.querySelectorAll('.region-chip')].map((b) => b.getBoundingClientRect());
+      return {
+        gap: Math.min(...chips.map((c) => c.top)) - logo.bottom,
+        hitsLang: chips.some((c) => c.right > lang.left && c.left < lang.right && c.bottom > lang.top && c.top < lang.bottom)
+      };
+    });
+    assert.ok(gap >= 6, `${width}px wide: the stickers are ${gap.toFixed(1)} px below the logo's box`);
+    assert.equal(hitsLang, false, `${width}px wide: a sticker covers the language button`);
+    await close();
+  }
+});
+
 test('a remembered region that is not visible yet is not used', async () => {
   const { page, close } = await openPage();
   await page.evaluate(() => localStorage.setItem('region', 'rhein-neckar'));
