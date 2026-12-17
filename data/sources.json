@@ -15,7 +15,12 @@
       "Open Air Techno Darmstadt",
       "Rave Hanau <Monat>",
       "Glühweinrave Rhein-Main",
-      "Waldrave Hessen"
+      "Waldrave Hessen",
+      "Open Air Rave Mannheim",
+      "Rave Heidelberg <Monat>",
+      "Techno Open Air Rhein-Neckar",
+      "Free Rave Neckarwiese",
+      "Rave Ludwigshafen <Monat>"
     ],
     "newCrews": [
       "Techno Kollektiv Frankfurt",
@@ -25,7 +30,12 @@
       "Techno Kollektiv Mainz",
       "Rave Kollektiv Wiesbaden",
       "Techno Hanau",
-      "Techno Offenbach Kollektiv"
+      "Techno Offenbach Kollektiv",
+      "Techno Kollektiv Mannheim",
+      "Techno Kollektiv Heidelberg",
+      "Drum and Bass Mannheim",
+      "Psytrance Rhein-Neckar",
+      "Rave Kollektiv Ludwigshafen"
     ]
   },
   "calendars": [
@@ -78,6 +88,33 @@
       "url": "https://xceed.me/de/frankfurt/events",
       "howToRead": "browser",
       "notes": "Needs a browser. Tokonoma, MTW and Tanzhaus ticketing. Mostly overlaps with RA. The whole list (about 15 events) shows after scrolling to the bottom. Also lists Kinky Galore at K39 (has a playroom, so it stays out).",
+      "status": "ok",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "Resident Advisor – Mannheim",
+      "type": "calendar",
+      "cities": [
+        "Mannheim",
+        "Heidelberg",
+        "Ludwigshafen"
+      ],
+      "url": "https://ra.co/events/de/mannheim",
+      "howToRead": "browser",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Same date parameters as the other RA areas. Not tried yet; check whether Heidelberg venues are listed here, otherwise also look at https://ra.co/events/de/heidelberg. RA blocked the runner on 14.12. and 17.12.2026 (Cloudflare 403). Lists bus trips to Time Warp and similar: skip those.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "Techno Airlines – Mannheim und Heidelberg",
+      "type": "calendar",
+      "cities": [
+        "Mannheim",
+        "Heidelberg"
+      ],
+      "url": "https://www.technoairlines.com/events/mannheim",
+      "howToRead": "fetch",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Rhein-Neckar has no Xceed page and RA blocks the runner, so this is the fallback for finding nights there (the Darmstadt page stays retired). Readable with WebFetch on 17.12.2026: lists Das Zimmer, Disco Zwei and Hafen 49 nights up to April. Heidelberg: https://www.technoairlines.com/events/heidelberg (also by month, /events/heidelberg/2026-12). Only for finding nights: check each on the club's own page.",
       "status": "ok",
       "lastChecked": "2026-12-17"
     }
@@ -544,6 +581,114 @@
       "howToRead": "fb",
       "notes": "AKZ Metzgerstraße, culture centre. Facebook only, no own website found. The Facebook events page opens in the browser without login (17.12.2026): only past punk, hardcore and rock concerts, nothing upcoming and no electronic nights. No Hanau crew or electronic club night was found on 14.12. or 17.12.2026.",
       "status": "nothing-found",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "Das Zimmer",
+      "type": "club",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "https://www.daszimmer.com/programm/",
+      "howToRead": "fetch",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Electronic club, Q5 14-22 (Q5 Passage), open Thu 22-05, Fri/Sat 23-05. The home page lists the next three nights; the full programme is on /programm/, each night has its own page (eventNNN). Tickets on shop.paylogic.com. Crews: Supersonic, Shifted Grooves. Best single source in Mannheim.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "Disco Zwei",
+      "type": "club",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "https://www.discozwei.de/program",
+      "howToRead": "fetch",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Club at T6 14. Programme page found by David; readable with WebFetch on 17.12.2026: each night with doors time, price, line-up and genre tags. Mixed: techno and house nights (Die Nacht, Raserei, Schwarz, Stoffwechsel, Basskantine for drum & bass) next to pop and chart nights (Ponyclub) which stay out. Some nights are invitation only, with no price. No ticket links on the page.",
+      "status": "ok",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "Hafen 49",
+      "type": "club",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Open-air club by the harbour, techno, roughly May to September. Own website or Instagram not found yet: look it up. Until an own link is found its nights stay out; then set status no-own-link if none exists.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "MS Connexion Complex",
+      "type": "club",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "https://www.msconnexion.com",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Angelstr. 33 (entrance Alte Seilerei 1). msconnexion.de redirects here. Mostly goth/wave (\"Super Schwarzes Mannheim\"), 80s and concerts, which stay out; a few techno nights a year (on listings: \"SLVSTR Hard\" 31.12.2026, \"Face 2 Face: 360° Techno Experience\" 16.05.2027).",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "halle02",
+      "type": "club",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "https://www.halle02.de/programm",
+      "howToRead": "fetch",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Club and concert hall, Zollhofgarten 2. Readable with WebFetch. Mostly 90s/2000s and other mainstream parties, which stay out; electronic nights now and then (DnB Allstars, Speedboys, the Lock series with tickets on lock.ticket.io). Event pages give start time, price and genre tags (\"elektronisch\", \"techno & house\"). Prices are usually \"ab … €\", so null.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "Karlstorbahnhof",
+      "type": "club",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "https://www.karlstorbahnhof.de/musik/",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Kulturhaus, Marlene-Dietrich-Platz 3; club nights in the \"Klub\" room. Series Takeover and Mixed Frequencies; Gitter presents nights. Also concerts and other parties: check the music of each night.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "Grün & Gold",
+      "type": "club",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "https://www.gruenundgold.de",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Am Karlstor 1. On listings: On the Run Sessions, Dubbing Panda & Friends.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "Villa Nachttanz",
+      "type": "club",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "https://www.vntnz.de",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Im Klingenbühl 6 (Pfaffengrund). Electrolegacy nights and Gartentanz open airs in summer.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    },
+    {
+      "name": "UGZWO im Betriebswerk",
+      "type": "club",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "https://betriebswerk.de/ugzwo/",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Am Bahnbetriebswerk 5 (Bahnstadt). Club programme, live music and performances: music unclear, check.",
+      "status": "not-checked",
       "lastChecked": "2026-12-17"
     }
   ],
@@ -1081,9 +1226,154 @@
       "status": "no-own-link",
       "lastChecked": "2026-12-17",
       "visit": false
+    },
+    {
+      "name": "Ozone Kollektiv",
+      "type": "crew",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Runs the RADIANT Open-Air (and RADIANCE indoor/open air nights). Own Instagram not looked up yet.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": true,
+      "oneOffs": true
+    },
+    {
+      "name": "Supersonic",
+      "type": "crew",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Presents nights at Das Zimmer (\"Supersonic presents\").",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false
+    },
+    {
+      "name": "Shifted Grooves",
+      "type": "crew",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Presents nights at Das Zimmer.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false
+    },
+    {
+      "name": "Basskantine",
+      "type": "crew",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Drum & bass nights at Disco Zwei.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false,
+      "dnb": true
+    },
+    {
+      "name": "Die Nacht",
+      "type": "crew",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Techno/house series at Disco Zwei.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false
+    },
+    {
+      "name": "Raserei",
+      "type": "crew",
+      "cities": [
+        "Mannheim"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Techno series at Disco Zwei.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false
+    },
+    {
+      "name": "Gitter",
+      "type": "crew",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Presents nights at Karlstorbahnhof.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false
+    },
+    {
+      "name": "Electrolegacy",
+      "type": "crew",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Electronic nights at Villa Nachttanz and halle02.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false
+    },
+    {
+      "name": "On the Run Sessions",
+      "type": "crew",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Nights at Grün & Gold (also with NOX).",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false
+    },
+    {
+      "name": "Dubbing Panda & Friends",
+      "type": "crew",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Nights at Grün & Gold.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17",
+      "visit": false
     }
   ],
-  "locations": [],
+  "locations": [
+    {
+      "name": "Metropolink",
+      "type": "location",
+      "cities": [
+        "Heidelberg"
+      ],
+      "url": "https://www.metropolink.art/",
+      "howToRead": "unknown",
+      "notes": "Added to start Rhein-Neckar (17.12.2026). Street-art festival site in Patrick-Henry-Village (South-Gettysburg-Avenue 46) with parties and live music, mostly in summer. Check for electronic nights.",
+      "status": "not-checked",
+      "lastChecked": "2026-12-17"
+    }
+  ],
   "artistsRule": "Artists of line-ups whose genres were looked up on their own profiles (SoundCloud, RA artist page, Instagram, Bandcamp, own website). Runs read this list first and look an artist up again only when the entry is older than 180 days. genres: [] means the profile was read but names no genre. Keep the list sorted by name.",
   "artists": [
     {

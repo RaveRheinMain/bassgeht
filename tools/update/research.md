@@ -34,7 +34,7 @@ Open only the crews with `"visit": true`. Crews with `"visit": false` play at cl
 
 ## 4. Calendars: what the clubs and crews missed
 
-Read the four calendars in `calendars` (Resident Advisor Frankfurt and Rheinland-Pfalz, Xceed Frankfurt and Mainz). Follow their notes (for example RA: one week at a time with `?startDate=…&endDate=…`). For each night you do not have yet, look for it on the venue's or organizer's **own** page. Add it only if you find it there, and link that own page. Nights you find only on third-party sites stay out; list the bigger ones in the notes in one line each.
+Read the calendars in `calendars` (for Rhein-Main: Resident Advisor Frankfurt and Rheinland-Pfalz, Xceed Frankfurt and Mainz; for Rhein-Neckar: Resident Advisor Mannheim and Techno Airlines Mannheim and Heidelberg). Follow their notes (for example RA: one week at a time with `?startDate=…&endDate=…`). For each night you do not have yet, look for it on the venue's or organizer's **own** page. Add it only if you find it there, and link that own page. Nights you find only on third-party sites stay out; list the bigger ones in the notes in one line each.
 
 ## 5. One-off events and their locations
 
@@ -49,7 +49,7 @@ Club programmes miss these. Collectives announce them on Instagram or Facebook, 
 
 The goal is a complete list of the area's clubs, crews and collectives, each with its own socials, built up over several runs.
 
-- Run the searches in `searches.newCrews`, and look at the organizers named on RA/Xceed and in the club programmes you read today. Give Hanau, drum & bass and psytrance extra attention; the site is still thin there.
+- Run the searches in `searches.newCrews`, and look at the organizers named on RA/Xceed and in the club programmes you read today. Give Rhein-Neckar (Mannheim, Heidelberg, Ludwigshafen), Hanau, drum & bass and psytrance extra attention; the site is still thin there. Rhein-Neckar is new: for its clubs and crews with `status` `not-checked`, find the own page or Instagram first and fill in `url`, `howToRead` and `notes`, so later runs can read them directly.
 - For every crew or collective that runs electronic nights in the area and is not in `crews` yet: search once for its own channels, **Instagram first**, then Facebook and website. Add it to `crews` with `url` (Instagram if found, else Facebook, else website, else the RA/Xceed page as a last resort), `instagram` / `facebook` / `website` for each one found, `cities`, `howToRead`, `notes` (music, where they play, where they announce), `status`, `lastChecked`, and `"oneOffs": true` if they run their own outdoor raves or pop-ups.
 - Set `"visit": true` if the crew announces nights on its own channel that the club pages may miss (own parties, changing venues, one-offs). Set `"visit": false` if it only plays regular nights at clubs that are already in `clubs`.
 - Existing crews without `instagram`: look up their Instagram for up to 5 of them per run and fill it in.
