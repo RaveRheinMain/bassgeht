@@ -15,7 +15,7 @@ after(tearDown);
 
 test('every upcoming event in data/events.json shows as a flyer', async () => {
   const data = JSON.parse(readFileSync(new URL('../../data/events.json', import.meta.url), 'utf8'));
-  const { page, errors, foreign, close } = await openPage('', { viewport: DESKTOP, fixture: false });
+  const { page, errors, foreign, close } = await openPage('?region=alle', { viewport: DESKTOP, fixture: false });
   const now = berlinNow();
   // an event that ends within a minute or two of now may be counted either way: leave it out of the comparison
   const borderline = new Set(data.events.filter((e) => Math.abs(minutes(endOf(e)) - minutes(now)) <= 2).map((e) => e.id));

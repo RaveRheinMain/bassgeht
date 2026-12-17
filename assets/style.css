@@ -175,9 +175,20 @@ a { color: inherit; }
   padding: 18px 18px 4px;
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-areas: "smiley text lang";
-  gap: 14px;
+  grid-template-areas:
+    "smiley text lang"
+    "smiley region lang"
+    "smiley tagline lang";
+  gap: 0 14px;
   align-items: center;
+}
+/* on small phones the region switch gets the whole width under the logo */
+@media (max-width: 519px) {
+  .masthead-inner {
+    grid-template-areas:
+      "smiley text lang"
+      "region region region";
+  }
 }
 
 .smiley {
@@ -227,7 +238,41 @@ a { color: inherit; }
   box-shadow: 4px 4px 0 #000;
 }
 
+.logo-sub[hidden] { display: none; }
+
+/* Region switch: the pink sticker becomes a row of stickers, the chosen one stuck on */
+.region-switch {
+  grid-area: region;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+.region-switch[hidden] { display: none; }
+.region-chip {
+  font-family: var(--f-block);
+  font-size: clamp(10px, 2.7vw, 18px);
+  line-height: 1.2;
+  padding: 3px 8px 1px;
+  background: transparent;
+  color: var(--pink);
+  border: 2px solid var(--pink);
+  cursor: pointer;
+}
+.region-chip[aria-pressed="true"] {
+  background: var(--pink);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 #000;
+}
+@media (hover: hover) and (pointer: fine) {
+  .region-chip[aria-pressed="false"]:hover { background: rgba(255, 79, 168, .15); }
+}
+.region-chip:focus-visible { outline: 3px solid var(--acid); outline-offset: 2px; }
+
 .tagline {
+  grid-area: tagline;
   margin: 10px 0 0;
   color: var(--muted);
   font-size: 12px;
@@ -256,7 +301,7 @@ a { color: inherit; }
 }
 
 @media (min-width: 760px) {
-  .masthead-inner { padding-top: 40px; gap: 6px 22px; }
+  .masthead-inner { padding-top: 40px; gap: 0 22px; }
   .smiley { width: 120px; }
   .lang-toggle { font-size: 14px; padding: 8px 12px; box-shadow: 4px 4px 0 var(--acid); }
 }

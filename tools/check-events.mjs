@@ -13,7 +13,7 @@ import worker from '../worker/bassgeht-submit.mjs';
 // other genres are fine (for example "dubstep") and get their own filter automatically. This check
 // only lists genres that are neither here nor in the "genres" section, so a typo like "tecno" is easy to spot.
 // GENRE_ALIASES: other spellings of the same genre ("drum-and-bass" is "dnb"), see CLAUDE.md, "Genres".
-const { BASE_GENRES: KNOWN_GENRES, GENRE_ID, MAX_GENRES, GENRE_ALIASES, NOT_EXACT_PRICE } = worker.rules;
+const { BASE_GENRES: KNOWN_GENRES, GENRE_ID, MAX_GENRES, GENRE_ALIASES, NOT_EXACT_PRICE, CITIES } = worker.rules;
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -42,6 +42,8 @@ export function checkEvents(data, newGenres = new Set()) {
     const where = `event #${i + 1} (${e.id || e.name || 'no id'})`;
     const need = (key) => { if (e[key] === undefined || e[key] === '') problems.push(`${where}: "${key}" is missing`); };
     ['id', 'name', 'start', 'city', 'venue', 'genres'].forEach(need);
+    // every city belongs to a region (REGIONS in worker/bassgeht-submit.mjs); a district goes into venue or address
+    if (e.city && !CITIES.includes(e.city)) problems.push(`${where}: city "${e.city}" is not one of ${CITIES.join(', ')} (a district goes into "venue" or "address")`);
     if (e.id && ids.has(e.id)) problems.push(`${where}: id is used twice`);
     if (e.id) ids.add(e.id);
     if (e.id && !/^[a-z0-9-]+$/.test(e.id)) problems.push(`${where}: id may only use a-z, 0-9 and -`);

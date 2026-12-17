@@ -9,6 +9,10 @@
    The filters live in the URL (?genre=techno&city=mainz …),
    so every view can be shared as a link.
 
+   Regions: the site covers more than one region (Rhein-Main,
+   Rhein-Neckar). Every event belongs to the region of its city
+   (REGIONS below); the page shows one region at a time, or all.
+
    After changing this file, raise the ?v= tag in index.html
    so phones load the new version.
    ========================================================== */
@@ -33,9 +37,20 @@
   };
   // bright colours that keep black text readable, used for new genres
   var SPARE_COLOURS = ['#ffd23f', '#7cffcb', '#ff9de2', '#a0ff3d', '#ffb347', '#8fd3ff', '#ff7e7e', '#d4ff8a', '#f5a3ff', '#5ef2d6'];
-  // usual order of the city filters (a city only gets a filter once it has events);
-  // the first five are also the tagline and tape when no events could be loaded
-  var CITIES = ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'];
+  // The regions and their cities, in the usual order of the city filters (a city only
+  // gets a filter once it has events). The first five cities of a region are also its
+  // tagline and tape when no events could be loaded. Keep the cities in sync with
+  // REGIONS in worker/bassgeht-submit.mjs (the form and tools/check-events.mjs use that one).
+  // visible: false keeps a region out of the switch while it is being filled; it can still
+  // be previewed with ?region=<id>. The first region is the default.
+  var REGIONS = [
+    { id: 'rhein-main', name: 'Rhein-Main', visible: true,
+      cities: ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'] },
+    { id: 'rhein-neckar', name: 'Rhein-Neckar', visible: false,
+      cities: ['Mannheim', 'Heidelberg', 'Ludwigshafen'] }
+  ];
+  var ALL_REGIONS = 'alle'; // ?region=alle shows every region at once
+  var CITIES = [].concat.apply([], REGIONS.map(function (r) { return r.cities; }));
   var DEFAULT_LENGTH_HOURS = 8; // used when an event has no end time
   var DATA_URL = 'data/events.json';
   var LINEUP_MAX_CHARS = 64;  // flyer line-up: roughly three lines on a phone
@@ -47,6 +62,8 @@
     de: {
       skip: 'Zu den Events springen',
       tagline: function (cities) { return 'Raves & Clubnächte in ' + cities; },
+      region: 'Region',
+      allRegions: 'Beide',
       langButton: 'EN',
       langLabel: 'Switch to English',
       filterTitle: 'Filter',
@@ -107,6 +124,8 @@
     en: {
       skip: 'Skip to events',
       tagline: function (cities) { return 'Raves & club nights in ' + cities; },
+      region: 'Region',
+      allRegions: 'Both',
       langButton: 'DE',
       langLabel: 'Auf Deutsch umschalten',
       filterTitle: 'Filters',
@@ -183,6 +202,7 @@
   function defaultState() {
     return {
       lang: 'de',
+      region: REGIONS[0].id,
       genres: [],
       cities: [],
       venue: '',
@@ -312,6 +332,40 @@
     return hm(e._start) + ' – ' + hm(e._end);
   }
 
+  // ---------- Regions ----------
+
+  function regionById(id) {
+    return REGIONS.filter(function (r) { return r.id === id; })[0];
+  }
+
+  // the region a city belongs to (a city in no region counts as the first one, so it still shows)
+  function regionOf(city) {
+    return REGIONS.filter(function (r) { return r.cities.indexOf(city) !== -1; })[0] || REGIONS[0];
+  }
+
+  function inRegion(city) {
+    return state.region === ALL_REGIONS || regionOf(city).id === state.region;
+  }
+
+  // the regions the switch offers: the visible ones, or all of them while one that is not
+  // visible yet is being previewed (?region=rhein-neckar or ?region=alle)
+  function shownRegions() {
+    var visible = REGIONS.filter(function (r) { return r.visible; });
+    var current = regionById(state.region);
+    if (state.region === ALL_REGIONS && visible.length < 2) return REGIONS;
+    if (current && !current.visible) return REGIONS;
+    return visible;
+  }
+
+  // the switch only shows when there is more than one region to choose from
+  function switchShown() { return shownRegions().length > 1; }
+
+  // "Rhein-Main", or "Rhein-Main & Rhein-Neckar" when all regions are shown
+  function regionName() {
+    var r = regionById(state.region);
+    return r ? r.name : cityList(shownRegions().map(function (x) { return x.name; }));
+  }
+
   // ---------- Loading ----------
 
   function loadData() {
@@ -375,7 +429,7 @@
   }
 
   // ---------- URL <-> state ----------
-  // ?lang=en  &genre=techno,house  &city=mainz  &club=<venue id>
+  // ?lang=en  &region=rhein-neckar|alle  &genre=techno,house  &city=mainz  &club=<venue id>
   // &when=today|weekend|week|range  &from=YYYY-MM-DD  &to=YYYY-MM-DD  &q=<search>  &event=<id>
 
   function readURL() {
@@ -384,6 +438,15 @@
     var stored = null;
     try { stored = localStorage.getItem('lang'); } catch (err) { /* private mode */ }
     s.lang = p.get('lang') === 'en' || (!p.get('lang') && stored === 'en') ? 'en' : 'de';
+    // region: from the link, else the one picked last on this device (if it is in the switch)
+    var storedRegion = null;
+    try { storedRegion = localStorage.getItem('region'); } catch (err) { /* private mode */ }
+    var visible = REGIONS.filter(function (r) { return r.visible; });
+    var linked = p.get('region');
+    if (linked && (linked === ALL_REGIONS || regionById(linked))) s.region = linked;
+    else if (storedRegion && visible.length > 1 &&
+             (storedRegion === ALL_REGIONS || visible.some(function (r) { return r.id === storedRegion; }))) s.region = storedRegion;
+    state = s; // allCities() below depends on the region
     s.genres = (p.get('genre') || '').split(',').filter(function (g) { return genreList.indexOf(g) !== -1; });
     s.cities = (p.get('city') || '').split(',').filter(Boolean).map(function (c) {
       return allCities().filter(function (x) { return slug(x) === c; })[0];
@@ -402,6 +465,8 @@
   function buildURL(withEvent) {
     var p = new URLSearchParams();
     if (state.lang === 'en') p.set('lang', 'en');
+    // always in the link once there is a switch, so a shared link shows the same region
+    if (state.region !== REGIONS[0].id || switchShown()) p.set('region', state.region);
     if (state.genres.length) p.set('genre', state.genres.join(','));
     if (state.cities.length) p.set('city', state.cities.map(slug).join(','));
     if (state.venue) p.set('club', state.venue);
@@ -420,9 +485,9 @@
 
   // ---------- Filtering ----------
 
-  // cities that upcoming events take place in: the usual order first, then new ones A–Z.
-  // Like the genres, a city without events gets no filter button.
-  function allCities() { return cities; }
+  // cities of the chosen region that upcoming events take place in: the usual order first,
+  // then new ones A–Z. Like the genres, a city without events gets no filter button.
+  function allCities() { return cities.filter(inRegion); }
 
   // [from, until) of the "Wann" filter; until may be null (open). null = no time filter.
   function whenRange() {
@@ -451,6 +516,7 @@
   // { genre: true } to count how many events each genre chip would show.
   function matches(e, ignore) {
     ignore = ignore || {};
+    if (!inRegion(e.city)) return false; // the region is not a filter: other regions never count
     if (!ignore.genre && state.genres.length &&
         !e.genres.some(function (g) { return state.genres.indexOf(g) !== -1; })) return false;
     if (!ignore.city && state.cities.length && state.cities.indexOf(e.city) === -1) return false;
@@ -535,10 +601,15 @@
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-label')));
     });
     // the tagline and the moving tape list the cities that have events
-    var shown = events.length ? allCities() : CITIES.slice(0, 5);
+    var shown = allCities();
+    if (!shown.length) {
+      var r = regionById(state.region);
+      shown = r ? r.cities.slice(0, 5) : REGIONS.map(function (x) { return x.cities[0]; });
+    }
     var tapeText = shown.map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
     document.querySelector('[data-tape]').textContent = new Array(9).join(tapeText);
     $('tagline').textContent = t('tagline')(cityList(shown));
+    renderRegions();
     var lt = $('lang-toggle');
     lt.textContent = t('langButton');
     lt.setAttribute('aria-label', t('langButton') + ' – ' + t('langLabel'));
@@ -550,6 +621,27 @@
       a.href = a.getAttribute('data-legal') + (state.lang === 'en' ? '?lang=en' : '');
     });
   }
+
+  // the region sticker under the logo, or the switch when there is more than one region
+  function renderRegions() {
+    var name = regionName();
+    document.title = 'bassgeht ' + name;
+    $('region-name').textContent = nbHyphen(name);
+    var box = $('region-switch');
+    var on = switchShown();
+    $('region-name').hidden = on;
+    box.hidden = !on;
+    box.setAttribute('aria-label', t('region'));
+    if (!on) { box.innerHTML = ''; return; }
+    var options = shownRegions().map(function (r) { return [r.id, r.name]; }).concat([[ALL_REGIONS, t('allRegions')]]);
+    box.innerHTML = options.map(function (o) {
+      return '<button type="button" class="region-chip" aria-pressed="' + (state.region === o[0]) + '" data-region="' + esc(o[0]) + '">' +
+        esc(nbHyphen(o[1])) + '</button>';
+    }).join('');
+  }
+
+  // "Rhein-Main" with a hyphen that never breaks the line (as in the page's own sticker)
+  function nbHyphen(s) { return s.replace(/-/g, '\u2011'); }
 
   // ['Frankfurt', 'Mainz', 'Hanau'] -> "Frankfurt, Mainz & Hanau"
   function cityList(cities) {
@@ -761,6 +853,17 @@
     return Boolean(window.bassgehtForm && window.bassgehtForm.enabled);
   }
 
+  // A shared link to an event of another region: show that region behind it.
+  // Returns true when the region changed (the list then needs a redraw).
+  function followEventRegion(id) {
+    var e = findEvent(id);
+    if (!e || inRegion(e.city)) return false;
+    state.region = regionOf(e.city).id;
+    state.cities = [];
+    state.venue = '';
+    return true;
+  }
+
   // push = add a history entry, so the phone's back button closes the view
   function openDetail(id, push) {
     var e = findEvent(id);
@@ -884,13 +987,28 @@
     });
 
     $('reset').addEventListener('click', function () {
-      var lang = state.lang;
+      var lang = state.lang, region = state.region;
       clearTimeout(typing);
       typing = null;
       state = defaultState();
       state.lang = lang;
+      state.region = region;
       render();
       refocus('when-chips', 'data-when', 'all'); // the reset button itself is hidden now
+    });
+
+    $('region-switch').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-region]');
+      if (!b) return;
+      var id = b.getAttribute('data-region');
+      if (id === state.region) return;
+      state.region = id;
+      // cities and clubs of the other region don't apply here
+      state.cities = [];
+      state.venue = '';
+      try { localStorage.setItem('region', id); } catch (err) { /* ignore */ }
+      render();
+      refocus('region-switch', 'data-region', id);
     });
 
     $('lang-toggle').addEventListener('click', function () {
@@ -929,6 +1047,7 @@
       detailOpenedByUs = false;
       var before = buildURL('');
       readURL();
+      if (state.event) followEventRegion(state.event);
       if (buildURL('') !== before) render(); // only redraw when the filters changed
       if (state.event) openDetail(state.event, false);
       else closeDetail();
@@ -960,7 +1079,16 @@
     isoDate: isoDate,
     addDays: addDays,
     pad: pad,
-    cities: CITIES
+    // the cities the form offers: those of the chosen region first, then the other regions in the switch
+    cities: function () {
+      var list = [];
+      var current = regionById(state.region);
+      if (current) list = current.cities.slice();
+      (switchShown() ? shownRegions() : []).forEach(function (r) {
+        r.cities.forEach(function (c) { if (list.indexOf(c) === -1) list.push(c); });
+      });
+      return list;
+    }
   };
 
   // ---------- Start ----------
@@ -972,6 +1100,7 @@
     loadData().then(function (data) {
       prepare(data);
       readURL(); // again, now that cities from the data are known
+      if (state.event) followEventRegion(state.event);
       render();
       if (state.event) openDetail(state.event, false);
     }).catch(function (err) {

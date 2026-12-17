@@ -40,8 +40,14 @@ const DEFAULTS = {
   MAX_OPEN: '25' // open form pull requests at the same time; more are refused until some are merged or closed
 };
 
-// Must match CITIES in assets/app.js. Mainz-Kastel, -Kostheim and -Amöneburg count as Wiesbaden.
-const CITIES = ['Frankfurt', 'Offenbach', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Hanau'];
+// The regions and their cities. Must match REGIONS in assets/app.js (same cities; the order
+// there is the order of the filters). Mainz-Kastel, -Kostheim and -Amöneburg count as Wiesbaden.
+// The form and tools/check-events.mjs accept every city here, also of a region the site doesn't show yet.
+const REGIONS = {
+  'rhein-main': ['Frankfurt', 'Offenbach', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Hanau'],
+  'rhein-neckar': ['Mannheim', 'Heidelberg', 'Ludwigshafen']
+};
+const CITIES = Object.values(REGIONS).flat();
 
 // Genres the form offers. More can come from the "genres" section of data/events.json.
 const BASE_GENRES = ['techno', 'house', 'dnb', 'hardtechno', 'trance', 'bass', 'other'];
@@ -441,7 +447,7 @@ async function openEntries(cfg) {
 }
 
 const rules = {
-  CITIES, BASE_GENRES, MAX_GENRES, GENRE_ALIASES, GENRE_ID, NOT_EXACT_PRICE, THIRD_PARTY_HOSTS, LIMITS, FORM_FIELDS,
+  REGIONS, CITIES, BASE_GENRES, MAX_GENRES, GENRE_ALIASES, GENRE_ID, NOT_EXACT_PRICE, THIRD_PARTY_HOSTS, LIMITS, FORM_FIELDS,
   berlinDate, addDays, slug, parsePrice, priceToText, checkUrl, splitLineup, checkNewGenre, normalizeSubmission, formToEvent
 };
 
