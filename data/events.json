@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -227,6 +227,31 @@
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hard-bock-drauf-48/",
       "lastChecked": "2026-12-16",
       "price": null
+    },
+    {
+      "id": "2026-12-18-elfer-fluidity-feel",
+      "name": "Fluidity Feel Vol. 1",
+      "start": "2026-12-18T23:00",
+      "end": "2026-12-19T05:00",
+      "city": "Frankfurt",
+      "venue": "Elfer Club",
+      "address": "Kleine Rittergasse 14-20",
+      "genres": [
+        "trance",
+        "bounce"
+      ],
+      "lineup": [
+        "Lex1ted",
+        "Hervegooo b2b DJ Bling",
+        "Yungpelikan b2b Int.asf"
+      ],
+      "promoter": "Flieg Events",
+      "price": null,
+      "description": "Erste eigene Party von Yungpelikan: genreoffene Sets von treibendem Groove bis bouncigem Trance.",
+      "ticketUrl": "https://fluidityfeel.ticket.io/",
+      "sourceName": "Elfer Club",
+      "sourceUrl": "https://elferclub.de/events/a377715e-c0d1-4f12-a1ac-7906783122f3",
+      "lastChecked": "2026-12-17"
     },
     {
       "id": "2026-12-18-circle",
@@ -976,7 +1001,7 @@
       "ticketUrl": "https://peoplepleaser.ticket.io/6bUWzBoM/",
       "sourceName": "Elfer Club",
       "sourceUrl": "https://elferclub.de/events/a36a2ff8-b95b-4619-816f-ffb8d9f51e3f",
-      "lastChecked": "2026-12-16"
+      "lastChecked": "2026-12-17"
     },
     {
       "id": "2026-12-26-tanz-in-frankfurt-silbergold",
@@ -1385,6 +1410,34 @@
       "ticketUrl": "https://www.eventim-light.com/de/a/699c48b12a1b6440e5b4722c/e/6b19876cc29714bfdbaefb58"
     },
     {
+      "id": "2027-01-09-bellini-restart",
+      "name": "Restart 2027 – Freerave",
+      "start": "2027-01-09T22:00",
+      "end": "2027-01-10T07:00",
+      "city": "Mainz",
+      "venue": "Bellini Club",
+      "address": "Rheinallee 159",
+      "genres": [
+        "techno",
+        "melodic-techno"
+      ],
+      "lineup": [
+        "Phonoart",
+        "Daryl Johnson",
+        "Swen Baez",
+        "Miss Hakani",
+        "Contact TNT",
+        "Monica de Alvarez",
+        "Lady_Zeki"
+      ],
+      "price": 0,
+      "priceNote": "frei bis 0 Uhr",
+      "description": "Freerave zum Jahresstart mit melodischem und treibendem Techno der Bellini-Residents. Später Abendkasse.",
+      "sourceName": "Bellini Club auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/4684251508485736/",
+      "lastChecked": "2026-12-17"
+    },
+    {
       "id": "2027-01-15-rj-pressure-traxx",
       "name": "Pressure Traxx",
       "start": "2027-01-15",
@@ -1447,6 +1500,40 @@
       "sourceName": "Kreativfabrik",
       "sourceUrl": "https://kreativfabrik-wiesbaden.de/veranstaltung/dunkle-dizko-axion-3/",
       "lastChecked": "2026-12-14"
+    },
+    {
+      "id": "2027-01-15-hard-bock-drauf",
+      "name": "HARD BOCK DRAUF – Phase 001",
+      "start": "2027-01-15T23:00",
+      "city": "Frankfurt",
+      "venue": "Tanzhaus West",
+      "address": "Gutleutstraße 294",
+      "genres": [
+        "hardtechno",
+        "techno"
+      ],
+      "lineup": [
+        "Anxhela",
+        "DeGuzman",
+        "Kacy",
+        "Niikita",
+        "Sodabass",
+        "Tanja Miju",
+        "Belgii",
+        "Charnaux",
+        "Josh Yob.",
+        "Nina:W",
+        "Paranormila",
+        "Juneberry b2b Trendy Andy",
+        "DJ Clumsy b2b Kass",
+        "Eddytude"
+      ],
+      "price": null,
+      "description": "Die Frankfurter Reihe startet ins neue Jahr, mit hartem, kompromisslosem Sound.",
+      "ticketUrl": "https://stagedates.com/events/hard-bock-drauf-tanzhaus-west-20270115-boUlU",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hard-bock-drauf-49/",
+      "lastChecked": "2026-12-17"
     },
     {
       "id": "2027-01-16-techno-pride",
@@ -1726,6 +1813,33 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "id": "2027-01-30-berliner-naechte",
+      "name": "BERLINER NAECHTE – Rebellion der Träumer* Showcase",
+      "start": "2027-01-30T23:00",
+      "city": "Frankfurt",
+      "venue": "Tanzhaus West",
+      "address": "Gutleutstraße 294",
+      "genres": [
+        "house",
+        "techno",
+        "disco"
+      ],
+      "lineup": [
+        "Atric",
+        "Carlo Bonanza",
+        "Ele Luz",
+        "Horst Haller",
+        "Nina Hepburn"
+      ],
+      "promoter": "Rebellion der Träumer*",
+      "price": null,
+      "description": "Showcase des Kollektivs Rebellion der Träumer* mit House, Techno, Minimal, Italo und Disco. Residents und weitere Acts folgen.",
+      "ticketUrl": "https://milchsackfabrik.ticket.io/suvRBsbL/",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/berliner-naechte-27/",
+      "lastChecked": "2026-12-17"
+    },
+    {
       "id": "2027-01-30-circle",
       "name": "Circle",
       "start": "2027-01-30T23:59",
@@ -1965,6 +2079,29 @@
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-14"
+    },
+    {
+      "id": "2027-02-19-heat-half-night-long",
+      "name": "Heat x Half Night Long x Paraçek & DJ Dreckisch",
+      "start": "2027-02-19T23:00",
+      "city": "Frankfurt",
+      "venue": "ZOOM",
+      "address": "Carl-Benz-Straße 21",
+      "genres": [
+        "trance",
+        "techno",
+        "bounce"
+      ],
+      "lineup": [
+        "Paraçek",
+        "DJ Dreckisch"
+      ],
+      "promoter": "We Are Together Frankfurt",
+      "price": null,
+      "description": "Heat-Nacht im ZOOM mit Paraçek und DJ Dreckisch, Einlass ab 23 Uhr.",
+      "sourceName": "ZOOM",
+      "sourceUrl": "https://zoomfrankfurt.com/programm/we-are-together-presents-heat-x-half-night-long-x-paracek-dj-dreckisch",
+      "lastChecked": "2026-12-17"
     },
     {
       "id": "2027-02-19-tokonoma-aos",
