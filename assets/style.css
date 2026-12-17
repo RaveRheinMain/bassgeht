@@ -240,36 +240,52 @@ a { color: inherit; }
 
 .logo-sub[hidden] { display: none; }
 
-/* Region switch: the pink sticker becomes a row of stickers, the chosen one stuck on */
+/* Region switch: a little sheet of stickers under the logo. The chosen region is stuck on
+   (solid pink with a shadow, like the single "Rhein-Main" sticker); the others still sit on
+   the backing sheet, shown by the dashed cut line. Each sticker has its own small tilt
+   around its own middle, so the row never climbs into the logo (a whole tilted row would
+   rise at its right end). The top margin clears the logo's glyphs and their pink shadow. */
 .region-switch {
   grid-area: region;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 8px 0 0;
-  transform: rotate(-2deg);
-  transform-origin: left center;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 14px 0 0;
+  padding-left: 2px;
 }
 .region-switch[hidden] { display: none; }
 .region-chip {
   font-family: var(--f-block);
-  font-size: clamp(10px, 2.7vw, 18px);
+  font-size: clamp(11px, 2.2vw, 18px); /* small enough that all three fit next to the smiley */
   line-height: 1.2;
-  padding: 3px 8px 1px;
+  padding: 4px 9px 2px;
   background: transparent;
   color: var(--pink);
-  border: 2px solid var(--pink);
+  border: 2px dashed var(--pink);
   cursor: pointer;
+  transform: rotate(var(--tilt, -2deg));
 }
+.region-chip:nth-child(2) { --tilt: 1.5deg; }
+.region-chip:nth-child(3) { --tilt: -1deg; }
 .region-chip[aria-pressed="true"] {
   background: var(--pink);
   color: var(--ink);
+  border-style: solid;
+  border-color: #000;
   box-shadow: 4px 4px 0 #000;
+  cursor: default;
 }
+.region-chip[aria-pressed="false"]:active { transform: rotate(var(--tilt, -2deg)) translate(1px, 1px); }
 @media (hover: hover) and (pointer: fine) {
-  .region-chip[aria-pressed="false"]:hover { background: rgba(255, 79, 168, .15); }
+  .region-chip[aria-pressed="false"]:hover { border-style: solid; background: rgba(255, 79, 168, .14); }
 }
-.region-chip:focus-visible { outline: 3px solid var(--acid); outline-offset: 2px; }
+.region-chip:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
+/* on small phones the stickers have the whole width under the smiley and logo */
+@media (max-width: 519px) {
+  .region-switch { margin-top: 14px; gap: 8px 10px; }
+  .region-chip { font-size: clamp(11px, 2.9vw, 18px); }
+}
 
 .tagline {
   grid-area: tagline;
