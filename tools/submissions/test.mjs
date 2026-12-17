@@ -52,6 +52,21 @@ test('required fields, past dates, wrong city and genres are refused', () => {
   assert.deepEqual(errors, { name: 'required', date: 'past', city: 'invalid', genres: 'invalid', sourceUrl: 'required' });
 });
 
+test('every city of every region is accepted, also of a region the site does not show yet', () => {
+  for (const city of ['Frankfurt', 'Hanau', 'Mannheim', 'Heidelberg', 'Ludwigshafen']) {
+    const raw = goodNew();
+    raw.fields.city = city;
+    assert.deepEqual(normalizeSubmission(raw, ctx).errors, {}, city);
+  }
+  assert.deepEqual(worker.rules.CITIES, Object.values(worker.rules.REGIONS).flat());
+});
+
+test('check-events refuses a city that is in no region', () => {
+  const event = { id: '2027-01-15-x', name: 'X', start: '2027-01-15T23:00', city: 'Mainz-Kastel', venue: 'Y', genres: ['techno'], lineup: [], price: null, sourceName: 'x', sourceUrl: 'https://a.de', lastChecked: '2026-12-12' };
+  assert.match(checkEvents({ events: [event] }).join('\n'), /city "Mainz-Kastel" is not one of/);
+  assert.deepEqual(checkEvents({ events: [{ ...event, city: 'Mannheim' }] }), []);
+});
+
 test('dates too far ahead, end without start and bad times are refused', () => {
   const raw = goodNew();
   Object.assign(raw.fields, { date: '2028-06-01', startTime: '', endTime: '25:00' });

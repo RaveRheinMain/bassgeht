@@ -20,6 +20,11 @@
       "sourceName": "Haus Mainusch", "sourceUrl": "https://example.org/bass", "lastChecked": "2027-03-10"
     },
     {
+      "id": "2027-03-12-zimmer-freitag", "name": "Zimmer Freitag", "start": "2027-03-12T23:00", "end": "2027-03-13T05:00",
+      "city": "Mannheim", "venue": "Das Zimmer", "address": "Q5 14-22", "genres": ["house"], "lineup": ["Gast DJ"], "price": 15,
+      "sourceName": "Das Zimmer", "sourceUrl": "https://example.org/zimmer", "lastChecked": "2027-03-10"
+    },
+    {
       "id": "2027-03-13-samstag-ohne-zeit", "name": "Samstag Ohne Zeit", "start": "2027-03-13",
       "city": "Offenbach", "venue": "MTW", "genres": ["house"], "lineup": [], "price": 0,
       "sourceName": "MTW", "sourceUrl": "https://example.org/samstag", "lastChecked": "2027-03-10"
@@ -28,6 +33,11 @@
       "id": "2027-03-18-naechste-woche", "name": "Nächste Woche Hart", "start": "2027-03-18T23:00", "end": "2027-03-19T07:00",
       "city": "Frankfurt", "venue": "Tanzhaus West", "genres": ["hardtechno", "techno"], "lineup": ["A", "B", "C"], "price": 15,
       "sourceName": "Tanzhaus West", "sourceUrl": "https://example.org/hart", "lastChecked": "2027-03-10"
+    },
+    {
+      "id": "2027-03-20-klub-samstag", "name": "Klub Samstag", "start": "2027-03-20T23:00",
+      "city": "Heidelberg", "venue": "Karlstorbahnhof", "genres": ["techno"], "lineup": [], "price": null,
+      "sourceName": "Karlstorbahnhof", "sourceUrl": "https://example.org/klub", "lastChecked": "2027-03-10"
     },
     {
       "id": "2027-04-03-april-house", "name": "April House", "start": "2027-04-03T23:00",

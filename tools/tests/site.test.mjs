@@ -173,6 +173,112 @@ test('English: texts switch and the choice is remembered', async () => {
   await close();
 });
 
+// ---------- Regions ----------
+// Rhein-Neckar is not visible yet (REGIONS in assets/app.js): the page looks like a
+// Rhein-Main-only site, and ?region=rhein-neckar previews the new region.
+
+const NECKAR = ['2027-03-12-zimmer-freitag', '2027-03-20-klub-samstag'];
+const regionChips = (page) => page.$$eval('#region-switch [data-region]', (bs) => bs.map((b) => b.getAttribute('data-region') + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')));
+
+test('while Rhein-Neckar is hidden, the page shows only Rhein-Main and no switch', async () => {
+  const { page, close } = await openPage('', { viewport: DESKTOP });
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  assert.equal(await page.isVisible('#region-switch'), false);
+  assert.equal(await page.textContent('#region-name'), 'Rhein\u2011Main');
+  assert.equal(await page.title(), 'bassgeht Rhein-Main');
+  assert.equal(await page.locator('[data-city="Mannheim"]').count(), 0, 'no city chip of the hidden region');
+  assert.equal(await page.locator('#venue-select option[value="mannheim-das-zimmer"]').count(), 0);
+  assert.equal(param(page, 'region'), null, 'links stay as they were');
+  assert.doesNotMatch(await page.textContent('#tagline'), /Mannheim/);
+  await close();
+});
+
+test('?region=rhein-neckar previews the new region, with a switch to go back', async () => {
+  const { page, errors, close } = await openPage('?region=rhein-neckar', { viewport: DESKTOP });
+  assert.deepEqual(await shownIds(page), NECKAR);
+  assert.deepEqual(await regionChips(page), ['rhein-main', 'rhein-neckar*', 'alle']);
+  assert.equal(await page.isVisible('#region-name'), false);
+  assert.equal(await page.title(), 'bassgeht Rhein-Neckar');
+  assert.equal(await page.textContent('#tagline'), 'Raves & Clubnächte in Mannheim & Heidelberg');
+  await page.click('[data-city="Heidelberg"]');
+  assert.deepEqual(await shownIds(page), ['2027-03-20-klub-samstag']);
+  assert.equal(param(page, 'region'), 'rhein-neckar');
+  // "Beide" shows both regions, and links name the region while the switch is on screen
+  await page.click('[data-region="alle"]');
+  assert.deepEqual(await shownIds(page), [...UPCOMING, ...NECKAR].sort());
+  assert.equal(param(page, 'region'), 'alle');
+  assert.deepEqual(await regionChips(page), ['rhein-main', 'rhein-neckar', 'alle*']);
+  // back to Rhein-Main: the city of the other region is dropped, the choice is remembered,
+  // and the page is the plain Rhein-Main page again (the hidden region has no switch)
+  await page.click('[data-region="rhein-neckar"]');
+  await page.click('[data-city="Heidelberg"]');
+  await page.click('[data-region="rhein-main"]');
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  assert.equal(param(page, 'city'), null);
+  assert.equal(param(page, 'region'), null);
+  assert.equal(await page.isVisible('#region-switch'), false);
+  assert.equal(await page.evaluate(() => localStorage.getItem('region')), 'rhein-main');
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('once Rhein-Neckar is visible, the switch shows and the region is remembered', async () => {
+  const { page, close } = await openPage('', { viewport: DESKTOP });
+  // the same page with Rhein-Neckar switched on, as after the launch
+  await page.route('**/assets/app.js*', async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace("name: 'Rhein-Neckar', visible: false", "name: 'Rhein-Neckar', visible: true");
+    await route.fulfill({ response: res, body });
+  });
+  await page.reload();
+  await page.waitForSelector('#events[aria-busy="false"]');
+  assert.deepEqual(await regionChips(page), ['rhein-main*', 'rhein-neckar', 'alle']);
+  assert.equal(param(page, 'region'), 'rhein-main', 'with a switch on screen, links name the region');
+  await page.click('[data-region="rhein-neckar"]');
+  assert.deepEqual(await shownIds(page), NECKAR);
+  await page.goto(page.url().split('?')[0]);
+  await page.waitForSelector('#events[aria-busy="false"]');
+  assert.deepEqual(await shownIds(page), NECKAR, 'the remembered region opens');
+  await close();
+});
+
+test('a remembered region that is not visible yet is not used', async () => {
+  const { page, close } = await openPage();
+  await page.evaluate(() => localStorage.setItem('region', 'rhein-neckar'));
+  await page.reload();
+  await page.waitForSelector('#events[aria-busy="false"]');
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  await close();
+});
+
+test('a shared link to an event of the other region shows that region', async () => {
+  const { page, close } = await openPage('?event=2027-03-12-zimmer-freitag');
+  assert.equal(await detailOpen(page), true);
+  assert.equal(await page.textContent('#detail-title'), 'Zimmer Freitag');
+  assert.equal(param(page, 'region'), 'rhein-neckar');
+  await page.click('#detail-close');
+  await waitClosed(page);
+  assert.deepEqual(await shownIds(page), NECKAR);
+  await close();
+});
+
+test('the form offers the cities of the region on screen first', async () => {
+  let { page, close } = await openPage();
+  await page.click('#fab');
+  await page.waitForSelector('#form-sheet[open] .form-submit');
+  let cities = await page.$$eval('#form-sheet input[name="city"]', (is) => is.map((i) => i.value));
+  assert.deepEqual(cities, ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'], 'no Rhein-Neckar city while the region is hidden');
+  await close();
+
+  ({ page, close } = await openPage('?region=rhein-neckar'));
+  await page.click('#fab');
+  await page.waitForSelector('#form-sheet[open] .form-submit');
+  cities = await page.$$eval('#form-sheet input[name="city"]', (is) => is.map((i) => i.value));
+  assert.deepEqual(cities.slice(0, 3), ['Mannheim', 'Heidelberg', 'Ludwigshafen']);
+  assert.ok(cities.includes('Frankfurt'));
+  await close();
+});
+
 test('the event form opens, refuses an empty entry and sends nothing', async () => {
   const { page, errors, foreign, close } = await openPage();
   await page.click('#fab');

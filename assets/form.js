@@ -35,7 +35,7 @@
   var ENDPOINT = metaValue('bassgeht-form-endpoint');
   var SITEKEY = metaValue('bassgeht-turnstile-sitekey');
   var CONTACT = 'bassgeht@protonmail.com';
-  var RULES_URL = 'worker/bassgeht-submit.mjs?v=2026-12-16-checks';
+  var RULES_URL = 'worker/bassgeht-submit.mjs?v=2026-12-17-regions';
   var enabled = Boolean(app && /^(https:\/\/|http:\/\/localhost[:/])[^\s]+$/.test(ENDPOINT) && SITEKEY); // http only for local tests
 
   // what app.js and the page need to know
@@ -214,7 +214,6 @@
     }
   };
 
-  var CITIES = app.cities; // the same list and order as the city filters
   var LIMITS = { name: 120, venue: 80, address: 120, promoter: 80, price: 60, newGenre: 30, description: 400, note: 1000, sourceUrl: 500, ticketUrl: 500 };
   var FIELDS = ['name', 'date', 'startTime', 'endTime', 'city', 'venue', 'address', 'genres', 'newGenre', 'lineup', 'price', 'sourceUrl', 'ticketUrl', 'promoter', 'description'];
 
@@ -415,6 +414,15 @@
     '</div>';
   }
 
+  // the cities of the region on screen first, then those of the other regions; a city an
+  // event already has stays offered (e.g. when fixing an event of a region not shown yet)
+  function cityChoices() {
+    var list = app.cities();
+    var chosen = current.values.city;
+    if (chosen && list.indexOf(chosen) === -1) list.push(chosen);
+    return list;
+  }
+
   function venueOptions() {
     var city = current.values.city;
     var seen = {};
@@ -477,7 +485,7 @@
         '<p class="form-hint">' + esc(t('timeHint')) + '</p>'
       ) +
       group('groupWhere', '03',
-        chipGroup('city', 'radio', CITIES, function (c) { return c; }, function () { return 'var(--acid)'; }) +
+        chipGroup('city', 'radio', cityChoices(), function (c) { return c; }, function () { return 'var(--acid)'; }) +
         field('venue', textInput('venue', 'text', { required: true, hint: true, attrs: ' list="venue-list" autocomplete="off"' }), { required: true, hint: 'venueHint' }) +
         '<datalist id="venue-list">' + venueOptions() + '</datalist>' +
         field('address', textInput('address', 'text', { attrs: ' autocomplete="off"' }))

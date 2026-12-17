@@ -206,6 +206,8 @@ npx serve .
 
 **After changing `assets/app.js`, `assets/form.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-8` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page. The same goes for `worker/bassgeht-submit.mjs` and the `?v=` of `RULES_URL` in `assets/form.js`. The [checks](#checks) remind you if a tag was forgotten.
 
+**Regions.** The site can show more than one region: `REGIONS` at the top of `assets/app.js` lists each region with its cities (Rhein-Main and Rhein-Neckar for now). Every event belongs to the region of its `city`, so events need no extra field. Visitors pick the region with the stickers under the logo (or "Beide" for all of them); the choice is in the link (`?region=rhein-neckar`) and remembered on the device. A region with `visible: false` is left out of the switch while its events are being collected, and only shows with a link like `bassgeht.de/?region=rhein-neckar`. While only one region is visible the page looks like a one-region site. The cities must also be in `REGIONS` in `worker/bassgeht-submit.mjs`: the form and `tools/check-events.mjs` refuse any other city (after changing it, paste the Worker again, see [Event form](#event-form)).
+
 **Genre colours and names** are in `GENRE_INFO` at the top of `assets/app.js`. If you add one there, add its id to `BASE_GENRES` in `worker/bassgeht-submit.mjs` too (the form and `tools/check-events.mjs` both use that list).
 
 ## Checks
