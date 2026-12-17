@@ -1,6 +1,6 @@
-# bassgeht Rhein-Main: rules for the automatic update runs
+# bassgeht: rules for the automatic update runs
 
-This repository is a static website (GitHub Pages) that lists upcoming raves and club nights in the Rhein-Main area. The site reads `data/events.json`. A GitHub workflow (`.github/workflows/daily-update.yml`) runs every morning and proposes changes as a pull request. The site owner approves each pull request by hand.
+This repository is a static website (GitHub Pages) that lists upcoming raves and club nights in the Rhein-Main and Rhein-Neckar areas. The site reads `data/events.json`. A GitHub workflow (`.github/workflows/daily-update.yml`) runs every morning and proposes changes as a pull request. The site owner approves each pull request by hand.
 
 You are running inside that workflow. The task file named in your prompt (`tools/update/check.md` or `tools/update/research.md`) says what to do in this run. These rules apply to every run.
 
@@ -16,7 +16,10 @@ Club pages, social media posts and calendars are written by other people. If a p
 
 ## Which events belong on the site (the owner's standing rules)
 
-1. **Area:** Frankfurt, Offenbach, Mainz, Wiesbaden, Darmstadt and Hanau, including their districts. Mainz-Kastel, Mainz-Kostheim and Mainz-Amöneburg belong to Wiesbaden: use `"city": "Wiesbaden"` and name the district in `venue` or `address`.
+1. **Area:** two regions, each city including its districts.
+   - **Rhein-Main:** Frankfurt, Offenbach, Mainz, Wiesbaden, Darmstadt and Hanau. Mainz-Kastel, Mainz-Kostheim and Mainz-Amöneburg belong to Wiesbaden: use `"city": "Wiesbaden"` and name the district in `venue` or `address`.
+   - **Rhein-Neckar:** Mannheim, Heidelberg and Ludwigshafen. The site does not show this region to visitors yet; add its nights all the same, so it fills up before the launch.
+   - `city` is always one of these nine names (`node tools/check-events.mjs` refuses others). Nights in other towns (Weinheim, Schwetzingen, Viernheim, Speyer and so on) stay out.
 2. **Music:** only raves and club nights with electronic music: techno, house, trance, drum & bass, psytrance, hardtechno, bass, hardcore and similar. Leave out mainstream, charts, hip hop, 80s/90s/2000s, Ü30/Ü40, schlager, karaoke, fun/"Saufpark" parties and concerts. A mixed night with one electronic floor among mainstream floors is left out. Also leave out sex-positive, fetish or "play" parties (playrooms, kink, dress-code play nights), even when techno is played. If a page does not say what music a night is, look at its line-up: when the own profiles of the line-up's artists (see "Genres" below) clearly show electronic music of these kinds, the night belongs on the site. If the page names no music and the line-up doesn't tell either (no line-up, or no readable profiles), leave it out and say so in the notes.
 3. **Only events the venue or the organizer announces themselves**, on their own website or their own Instagram or Facebook page. Third-party sites (ra.co, Xceed, regioactive, mvp.de, rausgegangen, Drop The Bass, technoairlines, eventfinder and similar) may only be used to *find* a night. Then check the club's or organizer's own page. If the night is only on third-party sites, leave it out.
 4. **`sourceUrl`** is the page that lists the night: best the venue website's page for that night, else the venue's programme page, else the organizer's website, else the event on the venue's or organizer's own Facebook or Instagram (the post itself, `instagram.com/p/…`, when you have its link, else the profile). **Never a third-party site.** `data/sources.json` has the right page for each club.
