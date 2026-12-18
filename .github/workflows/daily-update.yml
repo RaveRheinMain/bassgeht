@@ -149,6 +149,25 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
 
+      # A short version in the log: each tool Claude used, what it said, and what was refused.
+      - name: Show what Claude did
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          [ -f "$TRANSCRIPT" ] || exit 0
+          jq -r '.[]
+            | if .type == "assistant" then
+                (.message.content[]? | if .type == "tool_use" then "→ \(.name) \(.input | tostring | .[0:160])"
+                  elif .type == "text" then "Claude: \(.text | .[0:400])" else empty end)
+              elif .type == "user" then
+                (.message.content | if type == "array" then .[] else empty end
+                  | select(.type == "tool_result" and .is_error == true)
+                  | "  ✗ \(.content | if type == "array" then (map(.text? // "") | join(" ")) else tostring end | .[0:240])")
+              elif .type == "result" then
+                "Result: \(.subtype), \(.num_turns) turns", (.permission_denials[]? | "  refused: \(.tool_name) \(.tool_input | tostring | .[0:160])")
+              else empty end' "$TRANSCRIPT" || true
+
       # Undo anything Claude changed or created outside the data files
       # (for example if a web page tricked it into editing a script).
       - name: Keep only the data changes
