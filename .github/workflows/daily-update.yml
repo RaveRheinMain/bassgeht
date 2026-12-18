@@ -136,6 +136,19 @@ jobs:
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,mcp__playwright,Bash(node tools/check-events.mjs),Bash(node tools/update/upcoming.mjs:*)"
             --disallowedTools "Edit(tools/**),Edit(worker/**),Edit(assets/**),Edit(.github/**),Edit(*.html),Edit(CLAUDE.md),Edit(README.md),Edit(.claude/**),Edit(.mcp.json),Edit(.git/**),Read(.git/**),Read(//proc/**)"
 
+      # Claude's full transcript of this run, for finding out why a run went wrong.
+      # Kept 3 days. Anyone who can see the repository can download it, so it holds
+      # only what Claude read and wrote: web pages and the data files, no keys.
+      - name: Keep Claude's transcript
+        if: always() && steps.claude.outputs.execution_file != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: claude-transcript
+          path: ${{ steps.claude.outputs.execution_file }}
+          retention-days: 3
+          if-no-files-found: ignore
+          overwrite: true
+
       # Undo anything Claude changed or created outside the data files
       # (for example if a web page tricked it into editing a script).
       - name: Keep only the data changes
