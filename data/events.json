@@ -47,30 +47,6 @@
   },
   "events": [
     {
-      "id": "2026-12-17-feierabend-circle-069",
-      "name": "feierabend. x THE CIRCLE 069",
-      "start": "2026-12-17T20:00",
-      "end": "2026-12-18T01:00",
-      "city": "Frankfurt",
-      "venue": "Pracht",
-      "address": "Niddastraße 54",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Ennio",
-        "JUCI VISION",
-        "Kalovis",
-        "NØAH"
-      ],
-      "description": "Feierabend-Clubnacht mit Groove, Tech House und Melodic House.",
-      "sourceName": "Pracht",
-      "sourceUrl": "https://pracht.bar/event/2603120",
-      "lastChecked": "2026-12-16",
-      "price": null
-    },
-    {
       "id": "2026-12-18-rj-solis",
       "name": "SOLIS",
       "start": "2026-12-18",
