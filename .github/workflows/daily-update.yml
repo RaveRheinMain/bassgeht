@@ -134,7 +134,39 @@ jobs:
             --permission-mode acceptEdits
             --mcp-config tools/update/mcp.json
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,mcp__playwright,Bash(node tools/check-events.mjs),Bash(node tools/update/upcoming.mjs:*)"
-            --disallowedTools "Edit(tools/**),Edit(worker/**),Edit(assets/**),Edit(.github/**),Edit(*.html),Edit(CLAUDE.md),Edit(README.md),Edit(.claude/**),Edit(.mcp.json),Edit(.git/**),Read(.git/**),Read(//proc/**)"
+            --disallowedTools "Agent,Task,Edit(tools/**),Edit(worker/**),Edit(assets/**),Edit(.github/**),Edit(*.html),Edit(CLAUDE.md),Edit(README.md),Edit(.claude/**),Edit(.mcp.json),Edit(.git/**),Read(.git/**),Read(//proc/**)"
+
+      # Claude's full transcript of this run, for finding out why a run went wrong.
+      # Kept 3 days. Anyone who can see the repository can download it, so it holds
+      # only what Claude read and wrote: web pages and the data files, no keys.
+      - name: Keep Claude's transcript
+        if: always() && steps.claude.outputs.execution_file != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: claude-transcript
+          path: ${{ steps.claude.outputs.execution_file }}
+          retention-days: 3
+          if-no-files-found: ignore
+          overwrite: true
+
+      # A short version in the log: each tool Claude used, what it said, and what was refused.
+      - name: Show what Claude did
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          [ -f "$TRANSCRIPT" ] || exit 0
+          jq -r '.[]
+            | if .type == "assistant" then
+                (.message.content[]? | if .type == "tool_use" then "→ \(.name) \(.input | tostring | .[0:160])"
+                  elif .type == "text" then "Claude: \(.text | .[0:400])" else empty end)
+              elif .type == "user" then
+                (.message.content | if type == "array" then .[] else empty end
+                  | select(.type == "tool_result" and .is_error == true)
+                  | "  ✗ \(.content | if type == "array" then (map(.text? // "") | join(" ")) else tostring end | .[0:240])")
+              elif .type == "result" then
+                "Result: \(.subtype), \(.num_turns) turns", (.permission_denials[]? | "  refused: \(.tool_name) \(.tool_input | tostring | .[0:160])")
+              else empty end' "$TRANSCRIPT" || true
 
       # Undo anything Claude changed or created outside the data files
       # (for example if a web page tricked it into editing a script).

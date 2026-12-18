@@ -4,6 +4,8 @@ This repository is a static website (GitHub Pages) that lists upcoming raves and
 
 You are running inside that workflow. The task file named in your prompt (`tools/update/check.md` or `tools/update/research.md`) says what to do in this run. These rules apply to every run.
 
+**Do all the work yourself, in this one session, and finish it before you stop.** Don't start subagents or background tasks and don't wait for anything to "report back": the run ends the moment you end your turn, and whatever is still running is lost. Read the pages one after another (you may fetch several in one step), make the edits, run the check and write the notes, all before your final message.
+
 ## What you may change
 
 - `data/events.json` and `data/sources.json` (including its `artists` list), and you write your notes to `.update/notes.md`.
