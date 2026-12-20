@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -43,178 +43,21 @@
     "tekk": {
       "de": "Tekk",
       "en": "Tekk"
+    },
+    "hardgroove": {
+      "de": "Hardgroove",
+      "en": "Hardgroove"
+    },
+    "dubstep": {
+      "de": "Dubstep",
+      "en": "Dubstep"
+    },
+    "tech-house": {
+      "de": "Tech House",
+      "en": "Tech House"
     }
   },
   "events": [
-    {
-      "id": "2026-12-18-rj-solis",
-      "name": "SOLIS",
-      "start": "2026-12-18",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "techno",
-        "house",
-        "bass"
-      ],
-      "lineup": [
-        "Cosima",
-        "Dr Dubplate",
-        "Malugi",
-        "Eileen",
-        "Dominik Keller",
-        "Beste Hira",
-        "Peter Eilmes",
-        "Quelza"
-      ],
-      "description": "Drei Räume: Robert Johnson, Neu! und MTW. Startzeit steht nicht auf der Club-Website.",
-      "ticketUrl": "https://robertjohnson.ticket.io/P6rY6e7u/",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-18",
-      "price": 23,
-      "priceNote": "VVK 23 €"
-    },
-    {
-      "city": "Darmstadt",
-      "venue": "Galerie Kurzweil",
-      "address": "Bismarckstraße 133A",
-      "sourceName": "Galerie Kurzweil",
-      "sourceUrl": "https://www.krzwl.de/",
-      "id": "2026-12-18-kurzweil-forever-in-daze",
-      "name": "Forever in Daze",
-      "start": "2026-12-18T22:00",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Acid Pauli",
-        "Jonathan Kaspar",
-        "Simon Dörken"
-      ],
-      "lastChecked": "2026-12-18",
-      "price": null
-    },
-    {
-      "id": "2026-12-18-eddytude-george-radsport",
-      "name": "Eddytude & Friends x Adam Riese with George Radsport",
-      "start": "2026-12-18T23:00",
-      "end": "2026-12-19T06:00",
-      "city": "Frankfurt",
-      "venue": "Adam Riese",
-      "address": "Mainzer Landstraße 229",
-      "genres": [
-        "trance",
-        "techno",
-        "bounce"
-      ],
-      "lineup": [
-        "George Radsport",
-        "DJ Bierbauch",
-        "Domina",
-        "DJ Clumsy",
-        "Eddytude",
-        "Fratello",
-        "Kakuzi",
-        "Maxic",
-        "Nomi",
-        "Unruh"
-      ],
-      "price": 18,
-      "priceNote": "VVK 18 €",
-      "promoter": "Eddytude",
-      "description": "Techno, Trance und Bounce.",
-      "ticketUrl": "https://eddytude.ticket.io/hKjec9DH/",
-      "sourceName": "Eddytude & Friends (Veranstalter)",
-      "sourceUrl": "https://eddytude.ticket.io/hKjec9DH/",
-      "lastChecked": "2026-12-18"
-    },
-    {
-      "id": "2026-12-18-hard-bock-drauf",
-      "name": "HARD BOCK DRAUF invites Airport & Bloodmoon",
-      "start": "2026-12-18T23:00",
-      "city": "Frankfurt",
-      "venue": "Tanzhaus West",
-      "address": "Gutleutstraße 294",
-      "genres": [
-        "hardtechno"
-      ],
-      "lineup": [
-        "Luke Madness",
-        "Riot Shift",
-        "SVN*K",
-        "DeGuzman b2b The Belgian Stallion",
-        "Cassa Cristano",
-        "DARO",
-        "Greekz b2b Josh Yob.",
-        "Kole",
-        "Lillivee",
-        "Marcare",
-        "Paranormila",
-        "Jazzmin b2b Vany",
-        "Tomatot b2b Naturtalent",
-        "UNRUH b2b Scar"
-      ],
-      "description": "Letzte Hard-Bock-Drauf-Nacht 2026, Gäste aus Würzburg, Bloodmoon übernimmt das Café.",
-      "ticketUrl": "https://stagedates.com/events/hard-bock-drauf-end-of-2026-tanzhaus-west-20261218-shupL",
-      "sourceName": "Tanzhaus West",
-      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hard-bock-drauf-48/",
-      "lastChecked": "2026-12-18",
-      "price": null
-    },
-    {
-      "id": "2026-12-18-circle",
-      "name": "Circle",
-      "start": "2026-12-18T23:59",
-      "end": "2026-12-19T08:00",
-      "city": "Frankfurt",
-      "venue": "Tokonoma Club",
-      "address": "Gutleutstraße 320",
-      "genres": [
-        "techno",
-        "house"
-      ],
-      "lineup": [
-        "UFO95",
-        "Olsvanger",
-        "Bliss Inc.",
-        "Nastaran",
-        "Tereza",
-        "Phillip Kluge"
-      ],
-      "price": null,
-      "sourceName": "Tokonoma",
-      "sourceUrl": "https://www.tokonoma.club/#/event/circle-45/253318",
-      "lastChecked": "2026-12-18"
-    },
-    {
-      "id": "2026-12-18-emom-2-years",
-      "name": "EMOM (2 Year Anniversary)",
-      "start": "2026-12-18T23:59",
-      "city": "Frankfurt",
-      "venue": "Silbergold",
-      "address": "Heiligkreuzgasse 22",
-      "genres": [
-        "other"
-      ],
-      "lineup": [
-        "IFFY",
-        "Frank Frank",
-        "Harzach",
-        "Patrick 9000",
-        "Tustra & Mokra",
-        "V.B.Kühl",
-        "Vangemusic & Robin Weber"
-      ],
-      "price": 12,
-      "priceNote": "12 € / Studierende 7 €",
-      "description": "Nur Live-Performances mit elektronischer Hardware.",
-      "sourceName": "Silbergold",
-      "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-18"
-    },
     {
       "id": "2026-12-19-the-final-impuls",
       "name": "THE FINAL IMPULS",
@@ -268,49 +111,6 @@
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/p-u-r-e-psy-sangoma-night-19-12-26/",
       "lineup": [],
-      "lastChecked": "2026-12-19",
-      "price": null
-    },
-    {
-      "id": "2026-12-19-early-clubbing",
-      "name": "EARLY CLUBBING (Electronic Memories)",
-      "start": "2026-12-19T18:00",
-      "city": "Frankfurt",
-      "venue": "Silbergold",
-      "address": "Heiligkreuzgasse 22",
-      "genres": [
-        "house"
-      ],
-      "lineup": [
-        "Christian Kellner",
-        "Dennis Dohl"
-      ],
-      "price": 12,
-      "description": "Electro House und Indie Dance, früh am Abend.",
-      "sourceName": "Silbergold",
-      "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-19"
-    },
-    {
-      "id": "2026-12-19-prachtnacht-lupe-republic",
-      "name": "PrachtNACHT with Lupe Republic",
-      "start": "2026-12-19T22:00",
-      "end": "2026-12-20T05:00",
-      "city": "Frankfurt",
-      "venue": "Pracht",
-      "address": "Niddastraße 54",
-      "genres": [
-        "house",
-        "melodic-techno"
-      ],
-      "lineup": [
-        "Lupe Republic",
-        "kornël",
-        "Ms. Romanow"
-      ],
-      "description": "Deep House und Melodic House mit Lupe Republic aus Barcelona als Gast.",
-      "sourceName": "Pracht",
-      "sourceUrl": "https://pracht.bar/event/2600357",
       "lastChecked": "2026-12-19",
       "price": null
     },
@@ -539,6 +339,33 @@
       "price": null
     },
     {
+      "id": "2026-12-24-disco-zwei-zweinachten",
+      "name": "zweinachten",
+      "start": "2026-12-24T23:00",
+      "city": "Mannheim",
+      "venue": "Disco Zwei",
+      "genres": [
+        "techno",
+        "house",
+        "breakbeat",
+        "trance"
+      ],
+      "lineup": [
+        "bock? b2b sem.tas",
+        "adamo",
+        "Mojo",
+        "Atenea b2b Valeria",
+        "kichi b2b Lolo Kontrollo",
+        "Sigfrieder & Rü",
+        "Poppins b2b Dr. Musmuki"
+      ],
+      "price": 12,
+      "description": "Weihnachtsnacht mit DJs aus mehreren Crews der Region: Techno, House, Dub House, Breakbeat und Trance. Wer mag, zahlt ein Supporter-Ticket für 15 €.",
+      "sourceName": "Disco Zwei",
+      "sourceUrl": "https://www.discozwei.de/program/zweinachten-26",
+      "lastChecked": "2026-12-20"
+    },
+    {
       "id": "2026-12-24-fuenfsinn-family-affair",
       "name": "Kollektiv Fünfsinn pres. Family Affair",
       "start": "2026-12-24T23:59",
@@ -680,6 +507,53 @@
       ],
       "lastChecked": "2026-12-19",
       "price": null
+    },
+    {
+      "id": "2026-12-25-halle02-cube",
+      "name": "Cube",
+      "start": "2026-12-25T23:00",
+      "city": "Heidelberg",
+      "venue": "halle02",
+      "address": "Zollhofgarten 2",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Move D",
+        "Twist",
+        "Bouillabass",
+        "Auge 69"
+      ],
+      "price": 11,
+      "priceNote": "VVK 11 € / AK 13 €",
+      "description": "Das Fest für Eingeweihte am ersten Weihnachtstag: House die ganze Nacht mit Move D.",
+      "sourceName": "halle02",
+      "sourceUrl": "https://www.halle02.de/programm/cube-dez26/",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2026-12-25-karlstorbahnhof-gitter-lucia-lu",
+      "name": "Gitter presents: Lucia Lu",
+      "start": "2026-12-25T23:00",
+      "city": "Heidelberg",
+      "venue": "Karlstorbahnhof (Klub)",
+      "address": "Marlene-Dietrich-Platz 3",
+      "genres": [
+        "techno",
+        "breakbeat"
+      ],
+      "lineup": [
+        "Lucia Lu",
+        "L3OO",
+        "dj https"
+      ],
+      "promoter": "Gitter",
+      "price": 16,
+      "description": "Weihnachtsnacht im Klub K mit Techno und Breakbeat. 16 € an der Abendkasse, im Vorverkauf gibt es günstigere Ticketphasen.",
+      "sourceName": "Karlstorbahnhof",
+      "sourceUrl": "https://www.karlstorbahnhof.de/programm/veranstaltung/gitter-presents-lucia-lu/",
+      "lastChecked": "2026-12-20"
     },
     {
       "id": "2026-12-25-circle-winter-bloom",
@@ -914,6 +788,94 @@
       "lastChecked": "2026-12-19"
     },
     {
+      "id": "2026-12-26-disco-zwei-schwarz",
+      "name": "Schwarz w/ Nanzhen Yang, Ceasul, Jörg Lüttringhaus",
+      "start": "2026-12-26T23:00",
+      "city": "Mannheim",
+      "venue": "Disco Zwei",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Nanzhen Yang",
+        "Ceasul",
+        "Jörg Lüttringhaus"
+      ],
+      "price": 10,
+      "priceNote": "10 € / ab 0 Uhr 13 €",
+      "description": "Techno-Nacht der Reihe Schwarz. Nanzhen Yang holt den verschobenen Auftritt nach.",
+      "sourceName": "Disco Zwei",
+      "sourceUrl": "https://www.discozwei.de/program/schwarz-w-nanzhen-yang",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2026-12-26-zimmer-david-loehlein",
+      "name": "David Löhlein",
+      "start": "2026-12-26T23:00",
+      "end": "2026-12-27T05:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "David Löhlein",
+        "Nika",
+        "Raphael Dincsoy"
+      ],
+      "price": 15,
+      "description": "David Löhlein ist zurück in Mannheim. Studierende bekommen ermäßigte Tickets.",
+      "ticketUrl": "https://shop.paylogic.com/e17ad43a35e849dc877ac7ccd48b0783",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event905/",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2026-12-26-halle02-felix-kroecher",
+      "name": "Felix Kröcher – We Are The Night",
+      "start": "2026-12-26T23:00",
+      "city": "Heidelberg",
+      "venue": "halle02",
+      "address": "Zollhofgarten 2",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Felix Kröcher",
+        "Lottanza"
+      ],
+      "price": null,
+      "description": "Techno im Club mit Felix Kröcher, eröffnet von Lottanza aus der Region.",
+      "sourceName": "halle02",
+      "sourceUrl": "https://www.halle02.de/programm/we-are-the-night-dez26/",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2026-12-26-gruen-gold-going-nuts",
+      "name": "Dubbing Panda & Friends presents: Going Nuts! Xmas Special",
+      "start": "2026-12-26T23:00",
+      "end": "2026-12-27T05:00",
+      "city": "Heidelberg",
+      "venue": "Grün & Gold",
+      "address": "Am Karlstor 1",
+      "genres": [
+        "dnb",
+        "dubstep"
+      ],
+      "lineup": [
+        "Dubbing Panda",
+        "Project P",
+        "Malte Montana"
+      ],
+      "promoter": "Dubbing Panda & Friends",
+      "price": null,
+      "description": "Weihnachtsausgabe mit Drum & Bass, Jungle und Dubstep, neuen Tracks und Klassikern.",
+      "sourceName": "Grün & Gold",
+      "sourceUrl": "https://www.gruenundgold.de/details-registrierung/dubbing-panda-friends-presents-going-nuts-xmas-special",
+      "lastChecked": "2026-12-20"
+    },
+    {
       "id": "2026-12-26-tanz-in-frankfurt-silbergold",
       "name": "Tanz in Frankfurt",
       "start": "2026-12-26T23:59",
@@ -953,6 +915,39 @@
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/event/vater-mutter-kind-djs-von-gestern-und-morgen-sonix-bojus-2026-12-28/",
       "lastChecked": "2026-12-18"
+    },
+    {
+      "id": "2026-12-30-ms-connexion-slvstr-hard",
+      "name": "SLVSTR – Hard ins neue Jahr",
+      "start": "2026-12-30T23:00",
+      "end": "2026-12-31T11:00",
+      "city": "Mannheim",
+      "venue": "MS Connexion Complex",
+      "address": "Angelstraße 33",
+      "genres": [
+        "hardtechno",
+        "dnb",
+        "hardcore",
+        "techno"
+      ],
+      "lineup": [
+        "Seimen Dexter",
+        "Jack Aura",
+        "Poupinator",
+        "General Rush",
+        "Mark Mayu",
+        "Schranzmeier",
+        "Teher",
+        "Dead Sin",
+        "Uptempo Rangers",
+        "Terrortempo"
+      ],
+      "price": null,
+      "description": "Fünf Floors vor Silvester: Hard und Industrial Techno, Drum & Bass, Schranz und Hardtechno sowie Hardcore.",
+      "ticketUrl": "https://dexittechno.ditix.shop/event/59v1o9rw5hzm39ni",
+      "sourceName": "MS Connexion Complex",
+      "sourceUrl": "https://www.msconnexion.com/event/slvstr-hard-ins-neue-jahr-3.html",
+      "lastChecked": "2026-12-20"
     },
     {
       "id": "2026-12-31-rj-nye",
@@ -1214,6 +1209,55 @@
       "lastChecked": "2026-12-18"
     },
     {
+      "id": "2027-01-01-zimmer-silvester-joscot",
+      "name": "Silvester im Zimmer presented by JOSCOT",
+      "start": "2027-01-01T01:00",
+      "end": "2027-01-01T09:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "bounce",
+        "trance",
+        "hardgroove"
+      ],
+      "lineup": [
+        "DR.DIEMAH",
+        "L.S.RAW",
+        "LENSCH",
+        "POSTMANN",
+        "TLNMR"
+      ],
+      "promoter": "JOSCOT",
+      "price": 10,
+      "description": "Neujahrsnacht ab 1 Uhr mit Bounce, Trance und Hardgroove. Ab 5 Uhr gibt es Early-Morning-Tickets.",
+      "ticketUrl": "https://shop.paylogic.com/e2f98a9790204f61a664ad86decd8450",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event894/",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-01-05-disco-zwei-spontane-euphorie",
+      "name": "Spontane Euphorie w/ Albert.",
+      "start": "2027-01-05T23:00",
+      "city": "Mannheim",
+      "venue": "Disco Zwei",
+      "genres": [
+        "bass",
+        "techno",
+        "house",
+        "breakbeat"
+      ],
+      "lineup": [
+        "Albert."
+      ],
+      "price": null,
+      "description": "Dienstagsnacht mit Bass, Techno, House, Breaks und Grime.",
+      "sourceName": "Disco Zwei",
+      "sourceUrl": "https://www.discozwei.de/program/spontane-euphorie-2027",
+      "lastChecked": "2026-12-20"
+    },
+    {
       "id": "2027-01-06-hard-feierabend",
       "name": "HARD FEIERABEND.",
       "start": "2027-01-06T21:00",
@@ -1257,6 +1301,57 @@
       "sourceName": "Beben auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2543480649504982/",
       "lastChecked": "2026-12-14"
+    },
+    {
+      "id": "2027-01-08-tanzhaus-forward",
+      "name": "FORWARD",
+      "start": "2027-01-08T23:00",
+      "city": "Frankfurt",
+      "venue": "Tanzhaus West",
+      "address": "Gutleutstraße 294",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "BRUCHRILLE",
+        "JD DEEW",
+        "HÜBNOTICA",
+        "ARIX",
+        "F.A.B.I (RNO)",
+        "HELSKI",
+        "DER TONTECHNIKER"
+      ],
+      "price": null,
+      "description": "Kompromissloser Techno mit treibenden Beats und hypnotischen Sounds.",
+      "ticketUrl": "https://move-events.stgdts.com/events/b648cc8c-8dbc-4343-a0b4-0d611872cbef",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/forward-8/",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-01-08-zimmer-gerd-janson",
+      "name": "Gerd Janson – Extended Night",
+      "start": "2027-01-08T23:00",
+      "end": "2027-01-09T07:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "house",
+        "disco"
+      ],
+      "lineup": [
+        "Gerd Janson",
+        "Ljubav",
+        "Masha Iva b2b Nomis",
+        "Mariush b2b Alessio Troncone b2b Mvchacho"
+      ],
+      "price": 15,
+      "description": "Verlängerte Nacht bis 7 Uhr mit House, Disco, Classic House und Minimal.",
+      "ticketUrl": "https://shop.paylogic.com/8ee95e749c60413cb4d43bcf41036870",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event910/",
+      "lastChecked": "2026-12-20"
     },
     {
       "city": "Darmstadt",
@@ -1346,6 +1441,54 @@
       "sourceName": "Bellini Club auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/4684251508485736/",
       "lastChecked": "2026-12-17"
+    },
+    {
+      "id": "2027-01-09-halle02-electrolegacy",
+      "name": "Electrolegacy – Still Ravin'",
+      "start": "2027-01-09T22:00",
+      "city": "Heidelberg",
+      "venue": "halle02",
+      "address": "Zollhofgarten 2",
+      "genres": [
+        "techno",
+        "house",
+        "electro"
+      ],
+      "lineup": [
+        "Pauli Pocket",
+        "Danjo & Verena",
+        "Feydh Rotan"
+      ],
+      "promoter": "Electrolegacy",
+      "price": null,
+      "description": "Die Rave-Reihe Electrolegacy meldet sich zurück: House, Elektro und Techno.",
+      "sourceName": "halle02",
+      "sourceUrl": "https://www.halle02.de/programm/electrolegacy-jan27/",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-01-09-disco-zwei-stoffwechsel",
+      "name": "Stoffwechsel in der Zwei",
+      "start": "2027-01-09T23:00",
+      "city": "Mannheim",
+      "venue": "Disco Zwei",
+      "genres": [
+        "house",
+        "bounce"
+      ],
+      "lineup": [
+        "Leo Stussy",
+        "S'leu b2b zabazzim",
+        "Niju",
+        "Adamo",
+        "Blue Eyes"
+      ],
+      "promoter": "Stoffwechsel",
+      "price": 12,
+      "description": "Die Stoffwechsel-Crew mit Gästen: bouncy House.",
+      "sourceName": "Disco Zwei",
+      "sourceUrl": "https://www.discozwei.de/program/stoffwechsel-in-der-zwei",
+      "lastChecked": "2026-12-20"
     },
     {
       "id": "2027-01-15-rj-pressure-traxx",
@@ -1446,6 +1589,27 @@
       "lastChecked": "2026-12-17"
     },
     {
+      "id": "2027-01-15-zimmer-druck",
+      "name": "DRUCK",
+      "start": "2027-01-15T23:00",
+      "end": "2027-01-16T05:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "dnb"
+      ],
+      "lineup": [
+        "Silent b.o.b."
+      ],
+      "price": 13,
+      "description": "DRUCK ist zurück und bringt Drum & Bass ins Zimmer.",
+      "ticketUrl": "https://shop.paylogic.com/c8616c3673084d6eacf1ab6659b29d19",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event912/",
+      "lastChecked": "2026-12-20"
+    },
+    {
       "id": "2027-01-16-techno-pride",
       "name": "TECHNO PRIDE",
       "start": "2027-01-16",
@@ -1523,6 +1687,32 @@
       "price": null
     },
     {
+      "id": "2027-01-16-gruen-gold-hive-qzb",
+      "name": "HIVE x QZB",
+      "start": "2027-01-16T23:00",
+      "end": "2027-01-17T05:00",
+      "city": "Heidelberg",
+      "venue": "Grün & Gold",
+      "address": "Am Karlstor 1",
+      "genres": [
+        "dnb"
+      ],
+      "lineup": [
+        "QZB",
+        "Lilak Mind & Minzkönig",
+        "Z-Moz",
+        "Pete Luftikus",
+        "Metaphysics",
+        "MC Yenky"
+      ],
+      "promoter": "HIVE",
+      "price": null,
+      "description": "Deeper, minimalistischer Drum & Bass mit Rollers und Breaks: QZB auf Tour, dazu die HIVE-Residents.",
+      "sourceName": "Grün & Gold",
+      "sourceUrl": "https://www.gruenundgold.de/details-registrierung/hive-x-qzb",
+      "lastChecked": "2026-12-20"
+    },
+    {
       "id": "2027-01-20-hard-feierabend",
       "name": "HARD FEIERABEND.",
       "start": "2027-01-20T21:00",
@@ -1566,20 +1756,70 @@
       "price": null
     },
     {
+      "id": "2027-01-22-gruen-gold-felina",
+      "name": "FELINA Vol. 1",
+      "start": "2027-01-22T22:00",
+      "end": "2027-01-23T04:00",
+      "city": "Heidelberg",
+      "venue": "Grün & Gold",
+      "address": "Am Karlstor 1",
+      "genres": [
+        "house",
+        "tech-house",
+        "techno"
+      ],
+      "lineup": [
+        "Gaben",
+        "Shree"
+      ],
+      "price": 10,
+      "priceNote": "VVK 10 € / AK 12 €",
+      "description": "Neue Reihe mit Deep House, Tech House und Techno, intim und abseits des Mainstreams.",
+      "sourceName": "Grün & Gold",
+      "sourceUrl": "https://www.gruenundgold.de/details-registrierung/felina-vol-1",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-01-22-zimmer-shdw",
+      "name": "SHDW – Extended Set",
+      "start": "2027-01-22T23:00",
+      "end": "2027-01-23T05:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "SHDW",
+        "Lensch",
+        "Saza"
+      ],
+      "promoter": "Shifted Grooves",
+      "price": null,
+      "description": "Shifted Grooves präsentiert SHDW mit einem langen Set: hypnotischer, kompromissloser Techno.",
+      "ticketUrl": "https://shop.paylogic.com/2d2b61d563814a89949259e5408d817b",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event907/",
+      "lastChecked": "2026-12-20"
+    },
+    {
       "id": "2027-01-23-beat-stay-love",
-      "name": "BEAT.STAY.LOVE",
+      "name": "BEAT.STAY.LOVE x Night on Earth",
       "start": "2027-01-23",
       "city": "Darmstadt",
       "venue": "Schlosskeller",
       "genres": [
         "dnb",
-        "techno"
+        "techno",
+        "tech-house",
+        "uk-garage"
       ],
       "lineup": [],
-      "description": "Zwei Floors: Drum & Bass und Techno. Startzeit steht nicht auf der Website.",
+      "description": "Zwei Floors mit Drum & Bass, Tech House, Techno und UK Garage. Startzeit steht nicht auf der Website.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-20",
       "price": null
     },
     {
@@ -1604,6 +1844,32 @@
       "lastChecked": "2026-12-14",
       "end": "2027-01-24T06:00",
       "address": "Rheinallee 159"
+    },
+    {
+      "id": "2027-01-23-gruen-gold-luum-bounce",
+      "name": "LUUM Bounce Edition",
+      "start": "2027-01-23T22:00",
+      "end": "2027-01-24T04:00",
+      "city": "Heidelberg",
+      "venue": "Grün & Gold",
+      "address": "Am Karlstor 1",
+      "genres": [
+        "bounce",
+        "hardhouse",
+        "hardgroove",
+        "tech-house"
+      ],
+      "lineup": [
+        "Thorben b2b Dennis",
+        "CAESAR",
+        "DJ Bügelbrett"
+      ],
+      "promoter": "LUUM",
+      "price": null,
+      "description": "Schnelle Beats von Tech House über Hard House und Hardgroove bis Bouncy Trance.",
+      "sourceName": "Grün & Gold",
+      "sourceUrl": "https://www.gruenundgold.de/details-registrierung/luum-bounce-edition",
+      "lastChecked": "2026-12-20"
     },
     {
       "id": "2027-01-23-heat-harder-night",
@@ -1652,6 +1918,49 @@
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-14",
       "price": null
+    },
+    {
+      "id": "2027-01-29-zimmer-anna-reusch",
+      "name": "Anna Reusch",
+      "start": "2027-01-29T23:00",
+      "end": "2027-01-30T05:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Anna Reusch",
+        "Lorenz Harry"
+      ],
+      "price": 15,
+      "description": "Anna Reusch ist zurück in Mannheim. Studierende bekommen ermäßigte Tickets.",
+      "ticketUrl": "https://shop.paylogic.com/994d410ffaf34778b7cea55cc806c5ba",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event909/",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-01-30-dexit-industrial-cathedral",
+      "name": "DEXIT TECHNO – Industrial Cathedral",
+      "start": "2027-01-30T22:00",
+      "end": "2027-01-31T08:00",
+      "city": "Mannheim",
+      "venue": "MS Connexion Complex",
+      "address": "Angelstraße 33",
+      "genres": [
+        "hardtechno",
+        "techno"
+      ],
+      "lineup": [],
+      "promoter": "DEXIT Techno",
+      "price": null,
+      "description": "Hard und Industrial Techno, roh und düster. Line-up folgt.",
+      "ticketUrl": "https://dexittechno.ditix.shop",
+      "sourceName": "MS Connexion Complex",
+      "sourceUrl": "https://www.msconnexion.com/event/dexit-techno-industrial-cathedral.html",
+      "lastChecked": "2026-12-20"
     },
     {
       "id": "2027-01-30-heat-vendex",
@@ -1750,6 +2059,29 @@
       "lastChecked": "2026-12-17"
     },
     {
+      "id": "2027-01-30-zimmer-deck2deck",
+      "name": "Deck2Deck",
+      "start": "2027-01-30T23:00",
+      "end": "2027-01-31T05:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "bounce"
+      ],
+      "lineup": [
+        "Focus T67",
+        "Ashby",
+        "Rave to Space"
+      ],
+      "price": 12,
+      "description": "Sechs Stunden Back-to-Back: eine Reise von Groove zu Bounce.",
+      "ticketUrl": "https://shop.paylogic.com/ec0ae67e2e2c4b648d00c339d2850b14",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event916/",
+      "lastChecked": "2026-12-20"
+    },
+    {
       "id": "2027-01-30-circle",
       "name": "Circle",
       "start": "2027-01-30T23:59",
@@ -1841,6 +2173,28 @@
       "ticketUrl": "https://www.eventim.de/noapp/event/fluid-x-chris-liebing-anna-reusch-zoom-22450598/"
     },
     {
+      "id": "2027-02-05-zimmer-in-verruf",
+      "name": "In Verruf",
+      "start": "2027-02-05T23:00",
+      "end": "2027-02-06T05:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "hardtechno",
+        "techno"
+      ],
+      "lineup": [
+        "In Verruf"
+      ],
+      "price": 15,
+      "description": "Der Berliner In Verruf spielt im Zimmer. Studierende bekommen ermäßigte Tickets.",
+      "ticketUrl": "https://shop.paylogic.com/064b00edea0845548e7b2f49da1e20e6",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event900/",
+      "lastChecked": "2026-12-20"
+    },
+    {
       "id": "2027-02-06-pappenheimer-raging-night-owls",
       "name": "Raging Night Owls pres. Pappenheimer – 2 Years RNO",
       "start": "2027-02-06T22:00",
@@ -1910,6 +2264,27 @@
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
       "lastChecked": "2026-12-14"
+    },
+    {
+      "id": "2027-02-12-dexit-toxic-turbine",
+      "name": "DEXIT TECHNO – Toxic Turbine",
+      "start": "2027-02-12T22:00",
+      "end": "2027-02-13T08:00",
+      "city": "Mannheim",
+      "venue": "MS Connexion Complex",
+      "address": "Angelstraße 33",
+      "genres": [
+        "hardtechno",
+        "techno"
+      ],
+      "lineup": [],
+      "promoter": "DEXIT Techno",
+      "price": null,
+      "description": "Hard und Industrial Techno in Kolbenhalle und Tanzsaal. Line-up folgt.",
+      "ticketUrl": "https://dexittechno.ditix.shop",
+      "sourceName": "MS Connexion Complex",
+      "sourceUrl": "https://www.msconnexion.com/event/dexit-techno-toxic-turbine.html",
+      "lastChecked": "2026-12-20"
     },
     {
       "id": "2027-02-12-tanz-in-frankfurt-tokonoma",
@@ -2101,6 +2476,49 @@
       "sourceUrl": "https://www.facebook.com/events/1571453091283124/",
       "lineup": [],
       "lastChecked": "2026-12-14"
+    },
+    {
+      "id": "2027-02-26-zimmer-cara-elizabeth",
+      "name": "Cara Elizabeth",
+      "start": "2027-02-26T23:00",
+      "end": "2027-02-27T05:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Cara Elizabeth"
+      ],
+      "price": 15,
+      "description": "Die Berliner DJ Cara Elizabeth im Zimmer. Studierende bekommen ermäßigte Tickets.",
+      "ticketUrl": "https://shop.paylogic.com/4706e45e6e234f57bb42f4c3a477b20e",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event902/",
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-02-26-beben-drift",
+      "name": "Drift",
+      "start": "2027-02-26T23:00",
+      "end": "2027-02-27T05:00",
+      "city": "Mainz",
+      "venue": "Beben",
+      "address": "Hintere Bleiche 8",
+      "genres": [
+        "trance",
+        "bounce",
+        "hardtechno"
+      ],
+      "lineup": [],
+      "promoter": "Drift Kollektiv",
+      "price": 0,
+      "priceNote": "frei bis 0 Uhr",
+      "description": "Das Drift Kollektiv übernimmt das Beben: elektronische Sounds zwischen Trance, Bounce und Hard Techno. Line-up auf dem Instagram des Kollektivs.",
+      "sourceName": "Beben auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/1327070992841073/",
+      "lastChecked": "2026-12-20"
     }
   ]
 }
