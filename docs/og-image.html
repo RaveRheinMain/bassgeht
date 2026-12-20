@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Source of assets/og-image.jpg, the preview image for links to bassgeht.de (1200 × 630).
+     To make a new one: serve the repository (for example "python3 -m http.server" in its folder),
+     open /docs/og-image.html in a browser with a 1200 × 630 window and take a screenshot. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body::before{display:none}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;
+ background: radial-gradient(ellipse at 85% 15%, rgba(255,79,168,.28), transparent 55%),
+             radial-gradient(ellipse at 5% 95%, rgba(41,230,255,.22), transparent 50%), #17121d;}
+.tape{position:absolute;left:-30px;right:-30px;margin:0;padding:9px 0}
+.tape.top{top:22px;transform:rotate(-2deg)}
+.tape.bottom{bottom:24px;transform:rotate(1.6deg)}
+.tape-text{animation:none;font-size:19px;padding:3px 14px 3px 44px}
+.inner{position:absolute;left:92px;top:150px;display:flex;align-items:center;gap:56px}
+.smiley{width:200px;transform:rotate(-12deg);filter:drop-shadow(9px 9px 0 var(--pink))}
+.logo{font-size:206px;text-shadow:7px 7px 0 var(--pink),-5px -5px 0 rgba(41,230,255,.7)}
+.subs{display:flex;gap:18px;margin-top:26px;align-items:center}
+.logo-sub{font-size:30px;margin:0;padding:6px 16px 3px;box-shadow:6px 6px 0 #000}
+.logo-sub + .logo-sub{transform:rotate(1.5deg)}
+.claim{font-family:var(--f-body);font-size:25px;color:var(--paper);margin:26px 0 0;line-height:1.35}
+</style></head><body><div class="card">
+<div class="tape top"><span class="tape-text">✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ MANNHEIM ✶ HEIDELBERG ✶ DARMSTADT ✶ OFFENBACH ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶</span></div>
+<div class="inner">
+<svg class="smiley" viewBox="0 0 120 140"><path d="M60 6A54 54 0 0 1 93 102.7C90.5 106 90 109.5 90.5 115C91 120 92.5 122 92.5 126.5A7.5 7.5 0 0 1 77.5 126.5C77.5 122.5 79.5 120 79.5 116.5C79.5 114 78.5 112.5 76 111.6A54 54 0 0 1 47 112.4C45 114 44.5 116 44.8 118.5C45 120.5 45.8 122 45.8 124A6 6 0 0 1 33.8 124C33.8 121.5 35 120 35.1 117C35.2 114 34.5 110.5 33 106.8A54 54 0 0 1 60 6Z" fill="#e4ff1a" stroke="#000" stroke-width="6" stroke-linejoin="round"/><ellipse cx="42" cy="46" rx="7" ry="13"/><ellipse cx="78" cy="46" rx="7" ry="13"/><path d="M28 70q32 36 64 0" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/></svg>
+<div>
+<p class="logo"><span>Bass</span><span>geht</span></p>
+<div class="subs"><span class="logo-sub">Rhein&#8209;Main</span><span class="logo-sub">Rhein&#8209;Neckar</span></div>
+<p class="claim">Alle Raves &amp; Clubnächte auf einen Blick</p>
+</div></div>
+<div class="tape bottom"><span class="tape-text">✶ TECHNO ✶ HOUSE ✶ TRANCE ✶ DRUM &amp; BASS ✶ HARDTECHNO ✶ PSYTRANCE ✶ TECHNO ✶ HOUSE ✶ TRANCE ✶</span></div>
+</div></body></html>

@@ -1,5 +1,5 @@
 /* ==========================================================
-   bassgeht Rhein-Main – Event form
+   bassgeht – Event form
    "Event melden" (the round + button, bottom right) and
    "Fehler melden" (the ✎ button in an opened event).
 
