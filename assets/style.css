@@ -175,10 +175,12 @@ a { color: inherit; }
   padding: 18px 18px 4px;
   display: grid;
   grid-template-columns: auto 1fr auto;
+  /* The tagline row stays out of the smiley's rows: its length changes with the region
+     (one to three lines), and the smiley, centred on its rows, would jump with it. */
   grid-template-areas:
     "smiley text lang"
     "smiley region lang"
-    "smiley tagline lang";
+    ". tagline lang";
   gap: 0 14px;
   align-items: center;
 }

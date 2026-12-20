@@ -236,6 +236,35 @@ test('the chosen region is remembered on the device', async () => {
   await close();
 });
 
+test('the smiley and the logo stay put when the region changes', async () => {
+  // The tagline is one to three lines long depending on the region; nothing above it may move.
+  for (const width of [520, 760, 1280]) {
+    const { page, close } = await openPage('', { viewport: { width, height: 800 } });
+    const where = () => page.evaluate(() => ['.smiley', '.logo', '#lang-toggle'].map((s) => Math.round(document.querySelector(s).getBoundingClientRect().top)).join(' '));
+    const first = await where();
+    for (const region of ['rhein-neckar', 'alle', 'rhein-main']) {
+      await page.click(`[data-region="${region}"]`);
+      assert.equal(await where(), first, `${width}px wide, ${region}: smiley, logo and EN button stay where they were`);
+    }
+    await close();
+  }
+});
+
+test('the header looks the same before and after the script runs', async () => {
+  // index.html already holds the switch, the tape and the tagline of Rhein-Main, so the
+  // first paint shows no single "Rhein-Main" sticker and nothing moves when app.js has run.
+  const header = (page) => page.evaluate(() => ['.tape', '.smiley', '.logo', '#region-switch', '#tagline']
+    .map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return `${s} ${Math.round(r.top)} ${Math.round(r.height)}`; }).join(' | '));
+  const { page, close } = await openPage('', { viewport: DESKTOP });
+  const after = await header(page);
+  await page.route('**/assets/*.js*', (route) => route.abort());
+  await page.reload({ waitUntil: 'load' });
+  assert.equal(await page.isVisible('#region-name'), false, 'no single region sticker');
+  assert.deepEqual(await regionChips(page), ['rhein-main*', 'rhein-neckar', 'alle']);
+  assert.equal(await header(page), after);
+  await close();
+});
+
 test('a region that is not visible stays out of the switch, and ?region= previews it', async () => {
   let { page, errors, close } = await openWithNeckarHidden('', { viewport: DESKTOP });
   assert.deepEqual(await shownIds(page), UPCOMING);

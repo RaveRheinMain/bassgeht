@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/rubik-mono-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=2026-12-20-rhein-neckar">
+  <link rel="stylesheet" href="assets/style.css?v=2026-12-20-smiley">
   <!-- Event form ("Event melden" / "Fehler melden"), see README → Event form.
        Address of the Cloudflare Worker and the Turnstile site key. While one is empty, the form buttons do not show. -->
   <meta name="bassgeht-form-endpoint" content="https://bassgeht-form.bassgeht.workers.dev">
@@ -35,7 +35,7 @@
 
   <!-- Header: moving tape with the cities, smiley logo, language switch -->
   <header class="masthead">
-    <div class="tape" aria-hidden="true"><span class="tape-text" data-tape></span></div>
+    <div class="tape" aria-hidden="true"><span class="tape-text" data-tape>FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶ FRANKFURT ✶ MAINZ ✶ WIESBADEN ✶ DARMSTADT ✶ OFFENBACH ✶</span></div>
 
     <div class="masthead-inner">
       <svg class="smiley" viewBox="0 0 120 140" aria-hidden="true">
@@ -48,10 +48,11 @@
 
       <div class="masthead-text">
         <h1 class="logo"><span>Bass</span><span>geht</span></h1>
-        <p class="logo-sub" id="region-name">Rhein&#8209;Main</p>
+        <p class="logo-sub" id="region-name" hidden>Rhein&#8209;Main</p>
       </div>
-      <!-- region switch (Rhein-Main / Rhein-Neckar / both), filled by app.js; hidden while there is only one region to choose -->
-      <div class="region-switch" id="region-switch" role="group" aria-label="Region" hidden></div>
+      <!-- region switch (Rhein-Main / Rhein-Neckar / both). It is already here so the first paint shows it;
+           app.js redraws it with the chosen region, and hides it (showing #region-name) while only one region is visible. -->
+      <div class="region-switch" id="region-switch" role="group" aria-label="Region"><button type="button" class="region-chip" aria-pressed="true" data-region="rhein-main">Rhein&#8209;Main</button><button type="button" class="region-chip" aria-pressed="false" data-region="rhein-neckar">Rhein&#8209;Neckar</button><button type="button" class="region-chip" aria-pressed="false" data-region="alle">Beide</button></div>
       <p class="tagline" id="tagline">Raves &amp; Clubnächte in Frankfurt, Mainz, Wiesbaden, Darmstadt &amp; Offenbach</p>
 
       <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
