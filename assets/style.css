@@ -1,5 +1,5 @@
 /* ==========================================================
-   bassgeht Rhein-Main – Styles
+   bassgeht – Styles
    Look: a wall of photocopied 90s rave flyers.
    Used by index.html, impressum.html and datenschutz.html.
 
@@ -239,6 +239,11 @@ a { color: inherit; }
 }
 
 .logo-sub[hidden] { display: none; }
+/* the Impressum and Datenschutz pages: one sticker per region, each with its own tilt */
+.logo-subs { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 0; }
+.logo-subs .logo-sub { margin: 0; }
+.logo-subs .logo-sub + .logo-sub { transform: rotate(1.5deg); }
+.legal-head .logo-subs .logo-sub { font-size: clamp(12px, 3.2vw, 18px); }
 
 /* Region switch: a little sheet of stickers under the logo. The chosen region is stuck on
    (solid pink with a shadow, like the single "Rhein-Main" sticker); the others still sit on

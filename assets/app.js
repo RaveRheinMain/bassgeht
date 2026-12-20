@@ -1,5 +1,5 @@
 /* ==========================================================
-   bassgeht Rhein-Main – App
+   bassgeht – App
    Loads data/events.json, shows the events as flyers and
    handles filters, language and the detail view.
    You normally never need to change this file: new events
@@ -46,7 +46,7 @@
   var REGIONS = [
     { id: 'rhein-main', name: 'Rhein-Main', visible: true,
       cities: ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'] },
-    { id: 'rhein-neckar', name: 'Rhein-Neckar', visible: false,
+    { id: 'rhein-neckar', name: 'Rhein-Neckar', visible: true,
       cities: ['Mannheim', 'Heidelberg', 'Ludwigshafen'] }
   ];
   var ALL_REGIONS = 'alle'; // ?region=alle shows every region at once

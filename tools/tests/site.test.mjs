@@ -174,71 +174,95 @@ test('English: texts switch and the choice is remembered', async () => {
 });
 
 // ---------- Regions ----------
-// Rhein-Neckar is not visible yet (REGIONS in assets/app.js): the page looks like a
-// Rhein-Main-only site, and ?region=rhein-neckar previews the new region.
+// Rhein-Main and Rhein-Neckar are both in the switch (REGIONS in assets/app.js), and
+// Rhein-Main opens first. A region with visible: false (as Rhein-Neckar was before its
+// launch) stays out of the switch and only shows with ?region=<id>.
 
 const NECKAR = ['2027-03-12-zimmer-freitag', '2027-03-20-klub-samstag'];
 const regionChips = (page) => page.$$eval('#region-switch [data-region]', (bs) => bs.map((b) => b.getAttribute('data-region') + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')));
 
-test('while Rhein-Neckar is hidden, the page shows only Rhein-Main and no switch', async () => {
-  const { page, close } = await openPage('', { viewport: DESKTOP });
-  assert.deepEqual(await shownIds(page), UPCOMING);
-  assert.equal(await page.isVisible('#region-switch'), false);
-  assert.equal(await page.textContent('#region-name'), 'Rhein\u2011Main');
-  assert.equal(await page.title(), 'bassgeht Rhein-Main');
-  assert.equal(await page.locator('[data-city="Mannheim"]').count(), 0, 'no city chip of the hidden region');
-  assert.equal(await page.locator('#venue-select option[value="mannheim-das-zimmer"]').count(), 0);
-  assert.equal(param(page, 'region'), null, 'links stay as they were');
-  assert.doesNotMatch(await page.textContent('#tagline'), /Mannheim/);
-  await close();
-});
+// the same page with Rhein-Neckar not visible, as while a new region is being filled
+async function openWithNeckarHidden(query = '', options = {}) {
+  const opened = await openPage(query, options);
+  await opened.page.route('**/assets/app.js*', async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace("name: 'Rhein-Neckar', visible: true", "name: 'Rhein-Neckar', visible: false");
+    await route.fulfill({ response: res, body });
+  });
+  await opened.page.reload();
+  await opened.page.waitForSelector('#events[aria-busy="false"]');
+  return opened;
+}
 
-test('?region=rhein-neckar previews the new region, with a switch to go back', async () => {
-  const { page, errors, close } = await openPage('?region=rhein-neckar', { viewport: DESKTOP });
+test('the page opens on Rhein-Main, with the switch to Rhein-Neckar and both', async () => {
+  const { page, errors, close } = await openPage('', { viewport: DESKTOP });
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  assert.deepEqual(await regionChips(page), ['rhein-main*', 'rhein-neckar', 'alle']);
+  assert.equal(await page.isVisible('#region-name'), false, 'the switch replaces the single sticker');
+  assert.equal(await page.title(), 'bassgeht Rhein-Main');
+  assert.equal(param(page, 'region'), 'rhein-main', 'with a switch on screen, links name the region');
+  assert.equal(await page.locator('[data-city="Mannheim"]').count(), 0, 'no city chip of the other region');
+  assert.doesNotMatch(await page.textContent('#tagline'), /Mannheim/);
+  // Rhein-Neckar: its own events, cities, tagline and title
+  await page.click('[data-region="rhein-neckar"]');
   assert.deepEqual(await shownIds(page), NECKAR);
-  assert.deepEqual(await regionChips(page), ['rhein-main', 'rhein-neckar*', 'alle']);
-  assert.equal(await page.isVisible('#region-name'), false);
   assert.equal(await page.title(), 'bassgeht Rhein-Neckar');
   assert.equal(await page.textContent('#tagline'), 'Raves & Clubnächte in Mannheim & Heidelberg');
   await page.click('[data-city="Heidelberg"]');
   assert.deepEqual(await shownIds(page), ['2027-03-20-klub-samstag']);
-  assert.equal(param(page, 'region'), 'rhein-neckar');
-  // "Beide" shows both regions, and links name the region while the switch is on screen
+  // "Beide" shows both regions
   await page.click('[data-region="alle"]');
   assert.deepEqual(await shownIds(page), [...UPCOMING, ...NECKAR].sort());
   assert.equal(param(page, 'region'), 'alle');
   assert.deepEqual(await regionChips(page), ['rhein-main', 'rhein-neckar', 'alle*']);
-  // back to Rhein-Main: the city of the other region is dropped, the choice is remembered,
-  // and the page is the plain Rhein-Main page again (the hidden region has no switch)
+  // back to Rhein-Main: the city of the other region is dropped
   await page.click('[data-region="rhein-neckar"]');
   await page.click('[data-city="Heidelberg"]');
   await page.click('[data-region="rhein-main"]');
   assert.deepEqual(await shownIds(page), UPCOMING);
   assert.equal(param(page, 'city'), null);
-  assert.equal(param(page, 'region'), null);
-  assert.equal(await page.isVisible('#region-switch'), false);
-  assert.equal(await page.evaluate(() => localStorage.getItem('region')), 'rhein-main');
   assert.deepEqual(errors, []);
   await close();
 });
 
-test('once Rhein-Neckar is visible, the switch shows and the region is remembered', async () => {
+test('the chosen region is remembered on the device', async () => {
   const { page, close } = await openPage('', { viewport: DESKTOP });
-  // the same page with Rhein-Neckar switched on, as after the launch
-  await page.route('**/assets/app.js*', async (route) => {
-    const res = await route.fetch();
-    const body = (await res.text()).replace("name: 'Rhein-Neckar', visible: false", "name: 'Rhein-Neckar', visible: true");
-    await route.fulfill({ response: res, body });
-  });
-  await page.reload();
-  await page.waitForSelector('#events[aria-busy="false"]');
-  assert.deepEqual(await regionChips(page), ['rhein-main*', 'rhein-neckar', 'alle']);
-  assert.equal(param(page, 'region'), 'rhein-main', 'with a switch on screen, links name the region');
   await page.click('[data-region="rhein-neckar"]');
-  assert.deepEqual(await shownIds(page), NECKAR);
+  assert.equal(await page.evaluate(() => localStorage.getItem('region')), 'rhein-neckar');
   await page.goto(page.url().split('?')[0]);
   await page.waitForSelector('#events[aria-busy="false"]');
   assert.deepEqual(await shownIds(page), NECKAR, 'the remembered region opens');
+  assert.deepEqual(await regionChips(page), ['rhein-main', 'rhein-neckar*', 'alle']);
+  await close();
+});
+
+test('a region that is not visible stays out of the switch, and ?region= previews it', async () => {
+  let { page, errors, close } = await openWithNeckarHidden('', { viewport: DESKTOP });
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  assert.equal(await page.isVisible('#region-switch'), false);
+  assert.equal(await page.textContent('#region-name'), 'Rhein\u2011Main');
+  assert.equal(await page.locator('#venue-select option[value="mannheim-das-zimmer"]').count(), 0);
+  assert.equal(param(page, 'region'), null, 'links stay as on a one-region site');
+  await close();
+
+  ({ page, errors, close } = await openWithNeckarHidden('?region=rhein-neckar', { viewport: DESKTOP }));
+  assert.deepEqual(await shownIds(page), NECKAR);
+  assert.deepEqual(await regionChips(page), ['rhein-main', 'rhein-neckar*', 'alle']);
+  // back to Rhein-Main: the plain one-region page again, without a switch
+  await page.click('[data-region="rhein-main"]');
+  assert.deepEqual(await shownIds(page), UPCOMING);
+  assert.equal(param(page, 'region'), null);
+  assert.equal(await page.isVisible('#region-switch'), false);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('a remembered region that is not visible is not used', async () => {
+  const { page, close } = await openWithNeckarHidden();
+  await page.evaluate(() => localStorage.setItem('region', 'rhein-neckar'));
+  await page.reload();
+  await page.waitForSelector('#events[aria-busy="false"]');
+  assert.deepEqual(await shownIds(page), UPCOMING);
   await close();
 });
 
@@ -262,15 +286,6 @@ test('the region stickers keep clear of the logo at every screen width', async (
   }
 });
 
-test('a remembered region that is not visible yet is not used', async () => {
-  const { page, close } = await openPage();
-  await page.evaluate(() => localStorage.setItem('region', 'rhein-neckar'));
-  await page.reload();
-  await page.waitForSelector('#events[aria-busy="false"]');
-  assert.deepEqual(await shownIds(page), UPCOMING);
-  await close();
-});
-
 test('a shared link to an event of the other region shows that region', async () => {
   const { page, close } = await openPage('?event=2027-03-12-zimmer-freitag');
   assert.equal(await detailOpen(page), true);
@@ -287,7 +302,8 @@ test('the form offers the cities of the region on screen first', async () => {
   await page.click('#fab');
   await page.waitForSelector('#form-sheet[open] .form-submit');
   let cities = await page.$$eval('#form-sheet input[name="city"]', (is) => is.map((i) => i.value));
-  assert.deepEqual(cities, ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau'], 'no Rhein-Neckar city while the region is hidden');
+  assert.deepEqual(cities.slice(0, 6), ['Frankfurt', 'Mainz', 'Wiesbaden', 'Darmstadt', 'Offenbach', 'Hanau']);
+  assert.ok(cities.includes('Mannheim'));
   await close();
 
   ({ page, close } = await openPage('?region=rhein-neckar'));

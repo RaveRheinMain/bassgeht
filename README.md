@@ -1,6 +1,6 @@
-# bassgeht Rhein-Main
+# bassgeht
 
-**All upcoming raves and club nights in Frankfurt, Offenbach, Mainz, Wiesbaden, Darmstadt and Hanau, on one page, in the style of a wall of 90s rave flyers.**
+**All upcoming raves and club nights in two regions, on one page, in the style of a wall of 90s rave flyers: Rhein-Main (Frankfurt, Offenbach, Mainz, Wiesbaden, Darmstadt and Hanau) and Rhein-Neckar (Mannheim, Heidelberg and Ludwigshafen).**
 
 👉 **[bassgeht.de](https://bassgeht.de/)**
 
@@ -9,6 +9,7 @@
 ## Features
 
 - **Every night as a flyer**, grouped by *Heute*, *Morgen*, *Dieses Wochenende*, *Nächste Woche* and by month.
+- **Two regions:** Rhein-Main and Rhein-Neckar, switched with the stickers under the logo, or both at once with *Beide*. The choice is remembered on the device.
 - **Filters** for genre, city, date (today, weekend, 7 days or a date range) and club, plus a free-text search for names, clubs and DJs. Every filter shows how many events it would find and hides options that would find nothing.
 - **Shareable links:** the filters and the open event live in the address bar, so any view can be sent to friends.
 - **Detail view** with the full line-up, entry price, a map link and a link to the club's or organizer's own page.
@@ -187,6 +188,7 @@ Optional Worker variables: `GITHUB_REPO`, `SITE_URL`, `ALLOWED_ORIGINS` (comma-s
 │   ├── bassgeht-submit.mjs   The Cloudflare Worker behind the event form (and its field rules)
 │   └── wrangler.toml         Only for deploying it from the command line
 ├── docs/screenshot.jpg       The picture at the top of this page
+├── docs/og-image.html       Source of assets/og-image.jpg, the preview image for shared links
 ├── docs/superpowers/         Designs and plans of larger changes
 └── .github/
     ├── dependabot.yml        Monthly update pull requests for the Actions and the test tool
@@ -206,7 +208,7 @@ npx serve .
 
 **After changing `assets/app.js`, `assets/form.js`, `assets/style.css` or `assets/legal.js`,** raise the version tag after `?v=` in `index.html`, `impressum.html` and `datenschutz.html` (for example `?v=2026-12-11-8` → `?v=2027-01-05-1`). Otherwise phones may keep the old file from their cache next to the new page. The same goes for `worker/bassgeht-submit.mjs` and the `?v=` of `RULES_URL` in `assets/form.js`. The [checks](#checks) remind you if a tag was forgotten.
 
-**Regions.** The site can show more than one region: `REGIONS` at the top of `assets/app.js` lists each region with its cities (Rhein-Main and Rhein-Neckar for now). Every event belongs to the region of its `city`, so events need no extra field. Visitors pick the region with the stickers under the logo (or "Beide" for all of them); the choice is in the link (`?region=rhein-neckar`) and remembered on the device. A region with `visible: false` is left out of the switch while its events are being collected, and only shows with a link like `bassgeht.de/?region=rhein-neckar`. While only one region is visible the page looks like a one-region site. The cities must also be in `REGIONS` in `worker/bassgeht-submit.mjs`: the form and `tools/check-events.mjs` refuse any other city (after changing it, paste the Worker again, see [Event form](#event-form)).
+**Regions.** The site can show more than one region: `REGIONS` at the top of `assets/app.js` lists each region with its cities (Rhein-Main and Rhein-Neckar for now). Every event belongs to the region of its `city`, so events need no extra field. Visitors pick the region with the stickers under the logo (or "Beide" for all of them); the choice is in the link (`?region=rhein-neckar`) and remembered on the device. Both regions are visible. A new region can start with `visible: false`: it is then left out of the switch while its events are being collected, and only shows with a link like `bassgeht.de/?region=<id>`. While only one region is visible the page looks like a one-region site. The cities must also be in `REGIONS` in `worker/bassgeht-submit.mjs`: the form and `tools/check-events.mjs` refuse any other city (after changing it, paste the Worker again, see [Event form](#event-form)).
 
 **Genre colours and names** are in `GENRE_INFO` at the top of `assets/app.js`. If you add one there, add its id to `BASE_GENRES` in `worker/bassgeht-submit.mjs` too (the form and `tools/check-events.mjs` both use that list).
 
