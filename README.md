@@ -93,7 +93,7 @@ Open `data/events.json` on GitHub, click the pencil icon and copy an existing ev
 | `genresFromForm` | Set to `true` by the form workflow when a visitor chose the genres. The daily check changes those genres only when the source clearly contradicts them. |
 | `lineup` | A list of artists, may be empty. |
 | `price`, `priceNote` | `price` is a number in euros, `0` for free, or `null` if unknown. Only exact prices from the source count: "ab 10 €", ranges, open ticket phases and sold-out nights are `null`. `priceNote` is shown instead, written like `8 € / ab 0 Uhr 10 €`, `VVK 10 € / AK 12 €` or `frei bis 0 Uhr`. There is no sold-out label. |
-| `description` | One or two short sentences in German, in your own words. |
+| `description` | Optional. One or two short sentences in German, in your own words, about the night itself (music, concept, guests). Not about missing details: the site shows an unknown time or price by itself. |
 | `sourceName`, `sourceUrl` | The club's or organizer's own page for the night (see the rules above). |
 | `ticketUrl` | Optional, only the club's or organizer's own ticket shop. |
 | `promoter` | Optional, who runs the night. |
@@ -108,7 +108,7 @@ The genre filter is built from the events: a genre gets its own button as soon a
 
 Use one id per genre: `node tools/check-events.mjs` refuses other spellings of genres in use (`drum-and-bass` instead of `dnb`, `hard-techno` instead of `hardtechno` and so on, see `GENRE_ALIASES` in `worker/bassgeht-submit.mjs`).
 
-A new genre gets a name made from its id (`deep-house` becomes "Deep House") and a free colour. To choose them yourself, add it to the `genres` section at the top of `events.json`:
+A new genre gets a name made from its id (`deep-house` becomes "Deep House") and a spare colour. The spare colour is picked from the id, so it stays the same from day to day, and is never one that another genre has as its own; two new genres can still end up with the same one. To choose them yourself, add it to the `genres` section at the top of `events.json`:
 
 ```json
 "genres": {

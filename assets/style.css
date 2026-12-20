@@ -216,6 +216,11 @@ a { color: inherit; }
   text-shadow: 3px 3px 0 var(--pink), -2px -2px 0 rgba(41, 230, 255, .7);
 }
 .logo span:last-child { color: var(--acid); }
+/* very small phones (320–374 px): a smaller smiley and logo, so "GEHT" keeps clear of the EN button */
+@media (max-width: 374px) {
+  .smiley { width: 54px; }
+  .logo { font-size: 11vw; }
+}
 @media (hover: hover) and (pointer: fine) {
   .logo:hover { animation: glitch .35s steps(2, end) 2; }
 }
@@ -439,7 +444,8 @@ main {
   min-width: 0;
 }
 @media (min-width: 760px) {
-  .filter-row { flex-direction: row; align-items: center; gap: 10px; margin-top: 14px; }
+  /* baseline: the label lines up with the first row of its chips, also when they take several rows */
+  .filter-row { flex-direction: row; align-items: baseline; gap: 10px; margin-top: 14px; }
 }
 
 .filter-label {
@@ -854,7 +860,7 @@ main {
 .sticker {
   --c: var(--flyer);
   font-family: var(--f-block);
-  font-size: 9.5px;
+  font-size: 10.5px;
   text-transform: uppercase;
   background: #000;
   color: var(--c);

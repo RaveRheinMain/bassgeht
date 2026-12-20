@@ -14,47 +14,58 @@
     },
     "disco": {
       "de": "Disco",
-      "en": "Disco"
+      "en": "Disco",
+      "color": "#ffd23f"
     },
     "uk-garage": {
       "de": "UK Garage",
-      "en": "UK Garage"
+      "en": "UK Garage",
+      "color": "#8fd3ff"
     },
     "melodic-techno": {
       "de": "Melodic Techno",
-      "en": "Melodic Techno"
+      "en": "Melodic Techno",
+      "color": "#fff59a"
     },
     "hardhouse": {
       "de": "Hard House",
-      "en": "Hard House"
+      "en": "Hard House",
+      "color": "#e070ff"
     },
     "bounce": {
       "de": "Bounce",
-      "en": "Bounce"
+      "en": "Bounce",
+      "color": "#5ef2d6"
     },
     "breakbeat": {
       "de": "Breakbeat",
-      "en": "Breakbeat"
+      "en": "Breakbeat",
+      "color": "#a0ff3d"
     },
     "electro": {
       "de": "Electro",
-      "en": "Electro"
+      "en": "Electro",
+      "color": "#a5b4ff"
     },
     "tekk": {
       "de": "Tekk",
-      "en": "Tekk"
+      "en": "Tekk",
+      "color": "#ff4545"
     },
     "hardgroove": {
       "de": "Hardgroove",
-      "en": "Hardgroove"
+      "en": "Hardgroove",
+      "color": "#ffab5e"
     },
     "dubstep": {
       "de": "Dubstep",
-      "en": "Dubstep"
+      "en": "Dubstep",
+      "color": "#7cffcb"
     },
     "tech-house": {
       "de": "Tech House",
-      "en": "Tech House"
+      "en": "Tech House",
+      "color": "#ff9de2"
     }
   },
   "events": [
