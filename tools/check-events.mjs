@@ -13,9 +13,14 @@ import worker from '../worker/bassgeht-submit.mjs';
 // other genres are fine (for example "dubstep") and get their own filter automatically. This check
 // only lists genres that are neither here nor in the "genres" section, so a typo like "tecno" is easy to spot.
 // GENRE_ALIASES: other spellings of the same genre ("drum-and-bass" is "dnb"), see CLAUDE.md, "Genres".
-const { BASE_GENRES: KNOWN_GENRES, GENRE_ID, MAX_GENRES, GENRE_ALIASES, NOT_EXACT_PRICE, CITIES } = worker.rules;
+const { BASE_GENRES: KNOWN_GENRES, GENRE_ID, MAX_GENRES, GENRE_ALIASES, NOT_EXACT_PRICE, CITIES, THIRD_PARTY_HOSTS } = worker.rules;
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+// "https://de.ra.co/events/1" -> "de.ra.co" ('' when it is no link)
+function hostOf(url) {
+  try { return new URL(url).hostname.toLowerCase(); } catch (err) { return ''; }
+}
 
 // Returns the list of problems (empty when the file is fine). Genres that are neither known
 // nor in "genres" are added to newGenres.
@@ -77,6 +82,12 @@ export function checkEvents(data, newGenres = new Set()) {
     ['ticketUrl', 'sourceUrl'].forEach((k) => {
       if (e[k] && !/^https:\/\//.test(e[k])) problems.push(`${where}: "${k}" must start with https://`);
     });
+    // rule 4 in CLAUDE.md: the source is the club's or organizer's own page, never a third-party calendar.
+    // (ticketUrl is left alone: a club's own page sometimes links a big ticket shop such as Eventim.)
+    const host = hostOf(e.sourceUrl);
+    if (host && THIRD_PARTY_HOSTS.some((h) => host === h || host.endsWith('.' + h))) {
+      problems.push(`${where}: "sourceUrl" is on ${host}, a third-party site. Use the club's or organizer's own page (rule 4 in CLAUDE.md)`);
+    }
     if (e.lastChecked && !DATE.test(e.lastChecked)) problems.push(`${where}: "lastChecked" must look like 2026-12-31`);
   });
 

@@ -67,6 +67,12 @@ test('check-events refuses a city that is in no region', () => {
   assert.deepEqual(checkEvents({ events: [{ ...event, city: 'Mannheim' }] }), []);
 });
 
+test('check-events refuses a source on a third-party calendar, but not a big ticket shop', () => {
+  const event = { id: '2027-01-15-x', name: 'X', start: '2027-01-15T23:00', city: 'Mainz', venue: 'Y', genres: ['techno'], lineup: [], price: null, sourceName: 'x', sourceUrl: 'https://de.ra.co/events/123', lastChecked: '2026-12-12' };
+  assert.match(checkEvents({ events: [event] }).join('\n'), /"sourceUrl" is on de\.ra\.co, a third-party site/);
+  assert.deepEqual(checkEvents({ events: [{ ...event, sourceUrl: 'https://club.de/programm', ticketUrl: 'https://www.eventim.de/event/1' }] }), []);
+});
+
 test('dates too far ahead, end without start and bad times are refused', () => {
   const raw = goodNew();
   Object.assign(raw.fields, { date: '2028-06-01', startTime: '', endTime: '25:00' });

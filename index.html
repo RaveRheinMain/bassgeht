@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bassgeht Rhein-Main &amp; Rhein-Neckar</title>
-  <meta name="description" content="Alle kommenden Raves und Clubnächte in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach, Mannheim und Heidelberg. Filter nach Region, Genre, Stadt, Club und Datum.">
+  <meta name="description" content="Alle kommenden Raves und Clubnächte in Frankfurt, Mainz, Wiesbaden, Darmstadt, Offenbach, Hanau, Mannheim, Heidelberg und Ludwigshafen. Filter nach Region, Genre, Stadt, Club und Datum.">
   <meta name="theme-color" content="#0e0c12">
   <meta property="og:title" content="bassgeht Rhein-Main &amp; Rhein-Neckar">
   <meta property="og:description" content="Alle kommenden Raves in Rhein-Main und Rhein-Neckar, von der Clubnacht bis zum DIY-Rave.">
@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/rubik-mono-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=2026-12-20-smiley">
+  <link rel="stylesheet" href="assets/style.css?v=2026-12-20-review">
   <!-- Event form ("Event melden" / "Fehler melden"), see README → Event form.
        Address of the Cloudflare Worker and the Turnstile site key. While one is empty, the form buttons do not show. -->
   <meta name="bassgeht-form-endpoint" content="https://bassgeht-form.bassgeht.workers.dev">
@@ -60,7 +60,7 @@
   </header>
 
   <main>
-    <!-- Search and filters. The chips and the club list are filled by app.js. On phones the filters fold away behind the "Filter" button. -->
+    <!-- Search and filters ("Wann" first: on phones it is the one people need most). The chips and the club list are filled by app.js. On phones the filters fold away behind the "Filter" button. -->
     <section class="controls" aria-labelledby="controls-title">
       <h2 class="visually-hidden" id="controls-title" data-i18n="filterTitle">Filter</h2>
 
@@ -74,16 +74,6 @@
       </div>
 
       <div class="filter-body" id="filter-body">
-        <div class="filter-row">
-          <h3 class="filter-label" id="genre-label" data-i18n="genre">Genre</h3>
-          <div class="chips" id="genre-chips" role="group" aria-labelledby="genre-label"></div>
-        </div>
-
-        <div class="filter-row">
-          <h3 class="filter-label" id="city-label" data-i18n="city">Stadt</h3>
-          <div class="chips" id="city-chips" role="group" aria-labelledby="city-label"></div>
-        </div>
-
         <div class="filter-row">
           <h3 class="filter-label" id="when-label" data-i18n="when">Wann</h3>
           <div class="chips" id="when-chips" role="group" aria-labelledby="when-label"></div>
@@ -104,6 +94,16 @@
               <input type="date" id="date-to">
             </span>
           </label>
+        </div>
+
+        <div class="filter-row">
+          <h3 class="filter-label" id="genre-label" data-i18n="genre">Genre</h3>
+          <div class="chips" id="genre-chips" role="group" aria-labelledby="genre-label"></div>
+        </div>
+
+        <div class="filter-row">
+          <h3 class="filter-label" id="city-label" data-i18n="city">Stadt</h3>
+          <div class="chips" id="city-chips" role="group" aria-labelledby="city-label"></div>
         </div>
 
         <div class="filter-row">
@@ -156,7 +156,7 @@
 
   <noscript><p class="noscript">Diese Seite braucht JavaScript, um die Events anzuzeigen. / This site needs JavaScript to show events.</p></noscript>
 
-  <script src="assets/app.js?v=2026-12-20-rhein-neckar" defer></script>
+  <script src="assets/app.js?v=2026-12-20-review" defer></script>
   <script src="assets/form.js?v=2026-12-20-rhein-neckar" defer></script>
 </body>
 </html>

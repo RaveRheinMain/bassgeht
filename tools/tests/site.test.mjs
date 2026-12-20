@@ -315,6 +315,36 @@ test('the region stickers keep clear of the logo at every screen width', async (
   }
 });
 
+test('the logo keeps clear of the language button on small phones', async () => {
+  for (const width of [320, 340, 360, 375, 390]) {
+    const { page, close } = await openPage('', { viewport: { width, height: 700 } });
+    const gap = await page.evaluate(() => {
+      const letters = [...document.querySelectorAll('.logo span')].map((s) => s.getBoundingClientRect().right);
+      return document.getElementById('lang-toggle').getBoundingClientRect().left - Math.max(...letters);
+    });
+    assert.ok(gap >= 6, `${width}px wide: the logo ends ${gap.toFixed(1)} px before the EN button`);
+    await close();
+  }
+});
+
+test('the moving tape never runs out of cities, in every region', async () => {
+  // it loops at half its length, so half of it has to cover a 2560 px screen
+  for (const region of ['rhein-main', 'rhein-neckar', 'alle']) {
+    const { page, close } = await openPage(`?region=${region}`, { viewport: DESKTOP });
+    const half = await page.$eval('.tape-text', (t) => t.getBoundingClientRect().width / 2);
+    assert.ok(half >= 2560, `${region}: half the tape is only ${Math.round(half)} px`);
+    await close();
+  }
+});
+
+test('"Wann" is the first filter', async () => {
+  const { page, close } = await openPage();
+  await page.click('#filter-toggle');
+  const labels = await page.$$eval('#filter-body .filter-label', (ls) => ls.map((l) => l.id || l.getAttribute('for')));
+  assert.deepEqual(labels, ['when-label', 'genre-label', 'city-label', 'venue-select']);
+  await close();
+});
+
 test('a shared link to an event of the other region shows that region', async () => {
   const { page, close } = await openPage('?event=2027-03-12-zimmer-freitag');
   assert.equal(await detailOpen(page), true);

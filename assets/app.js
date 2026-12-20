@@ -35,8 +35,10 @@
     bass:       { de: 'Bass',        en: 'Bass',        color: '#29e6ff' }, // cyan
     other:      { de: 'Sonstiges',   en: 'Other',       color: '#ece6d6' }  // photocopy paper
   };
-  // bright colours that keep black text readable, used for new genres
-  var SPARE_COLOURS = ['#ffd23f', '#7cffcb', '#ff9de2', '#a0ff3d', '#ffb347', '#8fd3ff', '#ff7e7e', '#d4ff8a', '#f5a3ff', '#5ef2d6'];
+  // bright colours that keep black text readable, used for new genres without a colour of their own.
+  // A genre always gets the same one (picked by its id), skipping colours other genres already have.
+  var SPARE_COLOURS = ['#ffd23f', '#7cffcb', '#ff9de2', '#a0ff3d', '#ffb347', '#8fd3ff', '#ff7e7e', '#d4ff8a', '#f5a3ff', '#5ef2d6',
+    '#ffe08a', '#c2f0ff', '#ffc2a8', '#d9b8ff', '#b8ffd9', '#fff0b3', '#ffb8d1', '#e6ff9e'];
   // The regions and their cities, in the usual order of the city filters (a city only
   // gets a filter once it has events). The first five cities of a region are also its
   // tagline and tape when no events could be loaded. Keep the cities in sync with
@@ -52,6 +54,11 @@
   var ALL_REGIONS = 'alle'; // ?region=alle shows every region at once
   var CITIES = [].concat.apply([], REGIONS.map(function (r) { return r.cities; }));
   var DEFAULT_LENGTH_HOURS = 8; // used when an event has no end time
+  var NO_TIME_START_HOUR = 22;  // an event with only a date counts as starting at 22:00
+  // The moving tape repeats the city list until half of it is wider than a 2560 px screen
+  // (it loops at half its length), and moves at the same speed whatever its length.
+  var TAPE_MIN_CHARS = 448;     // about 11.5 px per character at the tape's 12 px font: half of it covers 2576 px
+  var TAPE_SECONDS_PER_CHAR = 40 / 448; // Rhein-Main's tape: 448 characters in 40 s, as in style.css
   var DATA_URL = 'data/events.json';
   var LINEUP_MAX_CHARS = 64;  // flyer line-up: roughly three lines on a phone
   var LINEUP_MAX_ARTISTS = 6;
@@ -198,6 +205,7 @@
   var cities = [];      // cities of upcoming events, in filter order (set once the events are loaded)
   var range = null;     // [from, until) of the "Wann" filter, worked out once per redraw
   var monthFormat = {}; // one date formatter per language, for the month headings
+  var loaded = false;   // the events are in; until then the list keeps showing "Lade Events …"
 
   function defaultState() {
     return {
@@ -301,12 +309,16 @@
     return g.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
   }
 
+  // A genre without a colour of its own gets a spare colour picked by its id, so it keeps it
+  // from day to day, and never one that a genre with its own colour has.
   function genreColor(g) {
     var info = genreInfo(g);
     if (info.color) return info.color;
-    var spare = genreList.filter(function (x) { return !genreInfo(x).color; }).indexOf(g);
-    if (spare === -1) spare = hash(g);
-    return SPARE_COLOURS[spare % SPARE_COLOURS.length];
+    var taken = Object.keys(GENRE_INFO).concat(Object.keys(meta.genres || {}))
+      .map(function (x) { return (genreInfo(x).color || '').toLowerCase(); });
+    var free = SPARE_COLOURS.filter(function (c) { return taken.indexOf(c) === -1; });
+    var list = free.length ? free : SPARE_COLOURS;
+    return list[hash(g) % list.length];
   }
 
   function cssColor(g) { return '--c:' + genreColor(g); }
@@ -379,6 +391,7 @@
   // drops past events, sorts by start and builds the genre filter order.
   function prepare(data) {
     meta = data || {};
+    loaded = true;
     var current = now();
     var list = (meta.events || []).map(function (e) {
       var ev = Object.assign({}, e);
@@ -386,8 +399,12 @@
       // "start" without a time (only "2027-01-22"): the club has not said when it starts.
       // Sort it into the evening and keep it visible until the next morning.
       ev._noTime = /^\d{4}-\d{2}-\d{2}$/.test(e.start || '');
-      if (ev._noTime && ev._start) ev._start = new Date(ev._start.getTime() + 22 * 3600e3);
-      ev._end = parseLocal(e.end) || (ev._start && new Date(ev._start.getTime() + DEFAULT_LENGTH_HOURS * 3600e3));
+      // Clock times, not hours added up, so the two nights the clocks change give the same
+      // times as tools/lib/event-time.mjs.
+      var s = ev._start;
+      if (ev._noTime && s) ev._start = s = new Date(s.getFullYear(), s.getMonth(), s.getDate(), NO_TIME_START_HOUR);
+      ev._end = parseLocal(e.end) ||
+        (s && new Date(s.getFullYear(), s.getMonth(), s.getDate(), s.getHours() + DEFAULT_LENGTH_HOURS, s.getMinutes()));
       ev.genres = (e.genres || []).map(function (g) { return slug(g); }).filter(Boolean)
         .filter(function (g, i, all) { return all.indexOf(g) === i; });
       if (!ev.genres.length) ev.genres = ['other'];
@@ -575,7 +592,7 @@
     var r = whenRange();
     range = r ? [r[0], r[1], now()] : null;
     renderFilters();
-    renderList();
+    if (loaded) renderList(); // before that, a tap on a region or the language keeps "Lade Events …"
     writeURL();
   }
 
@@ -606,8 +623,15 @@
       var r = regionById(state.region);
       shown = r ? r.cities.slice(0, 5) : REGIONS.map(function (x) { return x.cities[0]; });
     }
-    var tapeText = shown.map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
-    document.querySelector('[data-tape]').textContent = new Array(9).join(tapeText);
+    var unit = shown.map(function (c) { return c.toUpperCase() + ' ✶ '; }).join('');
+    var copies = Math.ceil(TAPE_MIN_CHARS / unit.length);
+    copies += copies % 2; // an even number, so the loop at half the length is seamless
+    var tape = document.querySelector('[data-tape]');
+    var tapeText = new Array(copies + 1).join(unit);
+    if (tape.textContent !== tapeText) {
+      tape.textContent = tapeText;
+      tape.style.animationDuration = (tapeText.length * TAPE_SECONDS_PER_CHAR).toFixed(1) + 's';
+    }
     $('tagline').textContent = t('tagline')(cityList(shown));
     renderRegions();
     var lt = $('lang-toggle');
