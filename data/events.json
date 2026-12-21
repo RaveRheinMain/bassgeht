@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -70,244 +70,6 @@
   },
   "events": [
     {
-      "id": "2026-12-19-the-final-impuls",
-      "name": "THE FINAL IMPULS",
-      "start": "2026-12-19",
-      "city": "Darmstadt",
-      "venue": "Schlosskeller",
-      "genres": [
-        "techno"
-      ],
-      "lineup": [],
-      "description": "Die letzte Ausgabe: Groovy Driving Techno im Mainfloor, Maschinentechno auf dem Secret Floor. Startzeit steht nicht auf der Website.",
-      "sourceName": "Schlosskeller",
-      "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-19",
-      "price": null
-    },
-    {
-      "id": "2026-12-19-rj-lifesaver",
-      "name": "Lifesaver Saturday",
-      "start": "2026-12-19",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "house",
-        "disco"
-      ],
-      "lineup": [
-        "Gerd Janson",
-        "Thomas Hammann"
-      ],
-      "description": "All night long. Startzeit steht nicht auf der Club-Website.",
-      "ticketUrl": "https://robertjohnson.ticket.io/6BZ9FaFy/",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-19",
-      "price": 23,
-      "priceNote": "VVK 23 €"
-    },
-    {
-      "id": "2026-12-19-pure-psy-sangoma-night",
-      "name": "P.U.R.E. Psy Sangoma Night",
-      "start": "2026-12-19",
-      "city": "Offenbach",
-      "venue": "MTW",
-      "address": "Nordring 131",
-      "genres": [
-        "psytrance"
-      ],
-      "description": "Psytrance-Nacht. Weitere Infos folgen, Startzeit steht noch nicht auf der Website.",
-      "sourceName": "MTW",
-      "sourceUrl": "https://www.mtwclub.de/p-u-r-e-psy-sangoma-night-19-12-26/",
-      "lineup": [],
-      "lastChecked": "2026-12-19",
-      "price": null
-    },
-    {
-      "id": "2026-12-19-einklang-open-session",
-      "name": "EinKlang Open Session",
-      "start": "2026-12-19T22:00",
-      "city": "Mainz",
-      "venue": "Schick",
-      "address": "Kaiserstraße 15",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "genresFromForm": true,
-      "lineup": [],
-      "price": null,
-      "promoter": "EinKlang e.V.",
-      "description": "Elektronische Clubnacht des gemeinnützigen Vereins EinKlang: Newcomer-DJs legen zusammen mit den Residents auf. Einlass ab 19:30, DJs ab 22 Uhr.",
-      "sourceName": "Schick auf Facebook",
-      "sourceUrl": "https://www.facebook.com/events/1554845802253881/",
-      "lastChecked": "2026-12-19"
-    },
-    {
-      "id": "2026-12-19-disco-boys",
-      "name": "The Disco Boys",
-      "start": "2026-12-19T22:30",
-      "city": "Darmstadt",
-      "venue": "Centralstation",
-      "genres": [
-        "house",
-        "disco"
-      ],
-      "lineup": [
-        "The Disco Boys",
-        "DJ Sonix"
-      ],
-      "description": "Disco-Klassiker und House.",
-      "sourceName": "Centralstation",
-      "sourceUrl": "https://centralstation-darmstadt.de/event/the-disco-boys/",
-      "lastChecked": "2026-12-19",
-      "price": null
-    },
-    {
-      "id": "2026-12-19-heat-schranz-sesh",
-      "name": "Heat Schranz Sesh",
-      "start": "2026-12-19T23:00",
-      "city": "Frankfurt",
-      "venue": "Adam Riese",
-      "address": "Mainzer Landstraße 229",
-      "genres": [
-        "hardtechno",
-        "techno"
-      ],
-      "lineup": [
-        "Neon Graveyard",
-        "Nachtigaller"
-      ],
-      "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://watxheat069.ticket.io/dHIVScXg/",
-      "sourceName": "WE ARE TOGETHER (Veranstalter)",
-      "sourceUrl": "https://www.we-are-together.net/event/heat-x-schranz-sesh-w-neon-graveyard-nachtigaller/",
-      "lastChecked": "2026-12-19",
-      "price": null
-    },
-    {
-      "id": "2026-12-19-we-are-one-hypertonie",
-      "name": "WE ARE ONE x HYPERTONIE",
-      "start": "2026-12-19T23:00",
-      "end": "2026-12-20T06:00",
-      "city": "Frankfurt",
-      "venue": "K39",
-      "address": "Kaiserstraße 39",
-      "genres": [
-        "trance",
-        "techno"
-      ],
-      "lineup": [
-        "Anabolic Impact",
-        "Detox",
-        "Drknss",
-        "Kanonenrohr",
-        "Ponsk",
-        "Sashmesh",
-        "Scar",
-        "Chiro",
-        "DJ Sidequest",
-        "Laserthommy",
-        "Vivs",
-        "Cutting Loops",
-        "Mascha",
-        "Mokra b2b Trusta",
-        "Wyzz",
-        "Calamity vs Viculjia",
-        "DJ Mey b2b MIA vs Ciki b2b Tapio",
-        "Emil Bunker vs Marco Sexy",
-        "Fratello vs Rizzy"
-      ],
-      "price": null,
-      "promoter": "WE ARE ONE",
-      "description": "4 Floors auf 3 Etagen.",
-      "ticketUrl": "https://weeztix.shop/urq3zmyg",
-      "sourceName": "WE ARE ONE (Veranstalter)",
-      "sourceUrl": "https://www.weareonekollektiv.de/events/2026/k39-19-12/",
-      "lastChecked": "2026-12-19"
-    },
-    {
-      "id": "2026-12-19-berliner-naechte",
-      "name": "BERLINER NAECHTE",
-      "start": "2026-12-19T23:00",
-      "city": "Frankfurt",
-      "venue": "Tanzhaus West",
-      "address": "Gutleutstraße 294",
-      "genres": [
-        "techno",
-        "house"
-      ],
-      "lineup": [
-        "Britta Arnold",
-        "Foolik",
-        "Pauli Pocket",
-        "Andrale",
-        "Christian Bott",
-        "Eingrooven",
-        "Lanka",
-        "Laurine & Don Andrés (live)",
-        "Anorak b2b Marcel Puntheller",
-        "Oriental Tropical feat. Chiara Caruso",
-        "S'leu b2b Zabazzim"
-      ],
-      "description": "Berliner und Frankfurter Club-Sound, dazu Downtempo im Café.",
-      "ticketUrl": "https://milchsackfabrik.ticket.io/bnDmVPQw/",
-      "sourceName": "Tanzhaus West",
-      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/berliner-naechte-26/",
-      "lastChecked": "2026-12-19",
-      "price": null
-    },
-    {
-      "id": "2026-12-19-slpfnk-tokonoma",
-      "name": "SLPFNK x TOKONOMA",
-      "start": "2026-12-19T23:00",
-      "end": "2026-12-20T09:00",
-      "city": "Frankfurt",
-      "venue": "Tokonoma Club",
-      "address": "Gutleutstraße 320",
-      "genres": [
-        "house",
-        "uk-garage"
-      ],
-      "lineup": [
-        "Samuel Deep",
-        "Doudou MD",
-        "dj senc",
-        "SAFA",
-        "Simon Carney"
-      ],
-      "price": 15,
-      "priceNote": "VVK 15 € / AK 20 €",
-      "sourceName": "Tokonoma",
-      "sourceUrl": "https://www.tokonoma.club/#/event/slpfnk-x-tokonoma/250370",
-      "lastChecked": "2026-12-19"
-    },
-    {
-      "id": "2026-12-19-back2bass",
-      "name": "BACK2BASS (2 Year Anniversary)",
-      "start": "2026-12-19T23:59",
-      "city": "Frankfurt",
-      "venue": "Silbergold",
-      "address": "Heiligkreuzgasse 22",
-      "genres": [
-        "bass",
-        "breakbeat"
-      ],
-      "lineup": [
-        "Kanucia",
-        "Buttmoney",
-        "QT-XTC"
-      ],
-      "price": 12,
-      "priceNote": "12 € / Studierende 7 €",
-      "description": "Global Club, Breakbeat und Booty Bass.",
-      "sourceName": "Silbergold",
-      "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-19"
-    },
-    {
       "id": "2026-12-24-rj-holy-amplifier",
       "name": "Holy Amplifier",
       "start": "2026-12-24",
@@ -324,11 +86,10 @@
         "Lovestoned",
         "Stella Zekri"
       ],
-      "description": "Startzeit steht nicht auf der Club-Website.",
       "ticketUrl": "https://robertjohnson.ticket.io/78p28m4y/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": 18,
       "priceNote": "VVK 18 €"
     },
@@ -346,7 +107,7 @@
       "lineup": [],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600514",
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -365,7 +126,7 @@
         "bock? b2b sem.tas",
         "adamo",
         "Mojo",
-        "Atenea b2b Valeria",
+        "Atenea",
         "kichi b2b Lolo Kontrollo",
         "Sigfrieder & Rü",
         "Poppins b2b Dr. Musmuki"
@@ -374,7 +135,7 @@
       "description": "Weihnachtsnacht mit DJs aus mehreren Crews der Region: Techno, House, Dub House, Breakbeat und Trance. Wer mag, zahlt ein Supporter-Ticket für 15 €.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/zweinachten-26",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-24-fuenfsinn-family-affair",
@@ -385,7 +146,8 @@
       "address": "Murnaustraße 1",
       "genres": [
         "techno",
-        "trance"
+        "trance",
+        "hardgroove"
       ],
       "lineup": [
         "DJ Dreckisch",
@@ -402,10 +164,9 @@
       "price": 20,
       "promoter": "Kollektiv Fünfsinn",
       "description": "Traditioneller Weihnachts-Rave im Kesselhaus auf zwei Floors: Techno, Groove und Bouncy Trance.",
-      "ticketUrl": "https://schlachthofwiesbaden.ticket.io/mKc8l3w2/391uc2/",
       "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/k5-xmas-2026",
-      "lastChecked": "2026-12-19"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-25-rj-holy-friday",
@@ -423,11 +184,10 @@
         "Ata",
         "Cinthie"
       ],
-      "description": "Startzeit steht nicht auf der Club-Website.",
       "ticketUrl": "https://robertjohnson.ticket.io/6pTzJqkS/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": 18,
       "priceNote": "VVK 18 €"
     },
@@ -444,10 +204,10 @@
       "lineup": [],
       "price": null,
       "promoter": "Brave Events",
-      "description": "Techno-Nacht an Weihnachten im MTW. Startzeit, Preis und Line-up stehen noch nicht auf der Club-Website.",
+      "description": "Techno-Nacht von Brave Events und Rambazamba am ersten Weihnachtstag, angekündigt mit hypnotischen Klängen für den Underground.",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/brave-x-rambazamba-weihnachts-special/",
-      "lastChecked": "2026-12-19"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-25-move-xmas-rave",
@@ -458,7 +218,7 @@
       "address": "Gutleutstraße 294",
       "genres": [
         "techno",
-        "house"
+        "tech-house"
       ],
       "lineup": [
         "Vero",
@@ -467,11 +227,11 @@
         "Redflag"
       ],
       "promoter": "MOVE",
-      "description": "16. Weihnachtsparty der MOVE-Crew: Techno und Tech House auf drei Floors.",
+      "description": "16. Weihnachtsparty der MOVE-Crew: Techno, Acid und Tech House auf drei Floors.",
       "ticketUrl": "https://move-events.stgdts.com/events/move-x-mas-rave-25-12-2026-16-tanzhaus-west-20261225-rT5pF",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/move-52/",
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -483,7 +243,9 @@
       "venue": "Pracht",
       "address": "Niddastraße 54",
       "genres": [
-        "house"
+        "house",
+        "tech-house",
+        "melodic-techno"
       ],
       "lineup": [
         "Dario Milkovic",
@@ -492,7 +254,7 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603963",
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -516,7 +278,7 @@
         "Cosmic Cherry",
         "Kim Swim"
       ],
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -541,7 +303,7 @@
       "description": "Das Fest für Eingeweihte am ersten Weihnachtstag: House die ganze Nacht mit Move D.",
       "sourceName": "halle02",
       "sourceUrl": "https://www.halle02.de/programm/cube-dez26/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-25-karlstorbahnhof-gitter-lucia-lu",
@@ -564,7 +326,7 @@
       "description": "Weihnachtsnacht im Klub K mit Techno und Breakbeat. 16 € an der Abendkasse, im Vorverkauf gibt es günstigere Ticketphasen.",
       "sourceName": "Karlstorbahnhof",
       "sourceUrl": "https://www.karlstorbahnhof.de/programm/veranstaltung/gitter-presents-lucia-lu/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-25-circle-winter-bloom",
@@ -587,7 +349,7 @@
       "price": null,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-winter-bloom-1/253317",
-      "lastChecked": "2026-12-19"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-25-hertz-standby069",
@@ -609,7 +371,7 @@
       "description": "Groove, Speedhouse und Hardhouse.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-19"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-26-rj-holy-saturday",
@@ -627,11 +389,10 @@
         "dj sweet6teen b2b Franziska Berns",
         "Porco Rosso"
       ],
-      "description": "Startzeit steht nicht auf der Club-Website.",
       "ticketUrl": "https://robertjohnson.ticket.io/J61jQlPm/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": 18,
       "priceNote": "VVK 18 €"
     },
@@ -646,12 +407,12 @@
         "hardtechno",
         "techno"
       ],
-      "description": "Dark Techno und Schranz in einer Nacht. Line-up wird noch bekannt gegeben, Startzeit steht noch nicht auf der Website.",
+      "description": "Dark Techno und Schranz in einer Nacht, dazu feiert VIPER Geburtstag.",
       "ticketUrl": "https://vvk-tickets.de/ticketshop/meihtnachten-26",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/die-meiht-tradition-lebt-weiter/",
       "lineup": [],
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -671,7 +432,7 @@
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/kabinett-der-kuriositaten-7/",
       "lineup": [],
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -692,7 +453,7 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600382",
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -706,11 +467,11 @@
       "genres": [
         "hardtechno"
       ],
-      "description": "„Weihnachten war gestern, jetzt wird’s hart!“ Line-up steht noch nicht auf der Seite.",
+      "description": "Nach den Feiertagen wird es im Bellini hart: Party bis 7 Uhr morgens.",
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1608029250652183/",
       "lineup": [],
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": 0,
       "priceNote": "frei bis 0 Uhr"
     },
@@ -732,7 +493,7 @@
         "Wolfram",
         "Thomas Hammann"
       ],
-      "lastChecked": "2026-12-19",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -771,7 +532,7 @@
       "description": "Jährliche Charity-Nacht, ein Teil der Einnahmen geht an krebskranke Kinder.",
       "sourceName": "ROOF 175 auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1104358079323469/",
-      "lastChecked": "2026-12-19"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-26-elfer-people-pleaser",
@@ -791,12 +552,13 @@
         "VEGO",
         "DJ Mey b2b MIA"
       ],
-      "price": null,
+      "price": 5,
+      "priceNote": "VVK 5 €",
       "description": "Charity-Rave am zweiten Weihnachtstag: Trance, Bounce und mehr. Weitere Acts folgen.",
       "ticketUrl": "https://peoplepleaser.ticket.io/6bUWzBoM/",
       "sourceName": "Elfer Club",
       "sourceUrl": "https://elferclub.de/events/a36a2ff8-b95b-4619-816f-ffb8d9f51e3f",
-      "lastChecked": "2026-12-19"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-26-disco-zwei-schwarz",
@@ -817,7 +579,7 @@
       "description": "Techno-Nacht der Reihe Schwarz. Nanzhen Yang holt den verschobenen Auftritt nach.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/schwarz-w-nanzhen-yang",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-26-zimmer-david-loehlein",
@@ -840,7 +602,7 @@
       "ticketUrl": "https://shop.paylogic.com/e17ad43a35e849dc877ac7ccd48b0783",
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event905/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-26-halle02-felix-kroecher",
@@ -860,7 +622,7 @@
       "description": "Techno im Club mit Felix Kröcher, eröffnet von Lottanza aus der Region.",
       "sourceName": "halle02",
       "sourceUrl": "https://www.halle02.de/programm/we-are-the-night-dez26/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-26-gruen-gold-going-nuts",
@@ -884,7 +646,7 @@
       "description": "Weihnachtsausgabe mit Drum & Bass, Jungle und Dubstep, neuen Tracks und Klassikern.",
       "sourceName": "Grün & Gold",
       "sourceUrl": "https://www.gruenundgold.de/details-registrierung/dubbing-panda-friends-presents-going-nuts-xmas-special",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-26-tanz-in-frankfurt-silbergold",
@@ -906,7 +668,7 @@
       "priceNote": "12 € / Studierende 7 €",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-19"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-28-centralstation-sonix-bojus",
@@ -925,7 +687,7 @@
       "description": "Underground House zwischen den Jahren in der Bar der Centralstation, Eintritt frei.",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/event/vater-mutter-kind-djs-von-gestern-und-morgen-sonix-bojus-2026-12-28/",
-      "lastChecked": "2026-12-18"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-30-ms-connexion-slvstr-hard",
@@ -975,11 +737,10 @@
         "Bennet b2b Naomi",
         "Inkasso b2b ZSZS"
       ],
-      "description": "Startzeit steht nicht auf der Club-Website.",
       "ticketUrl": "https://robertjohnson.ticket.io/DWgfSGNa/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-18",
+      "lastChecked": "2026-12-21",
       "price": 28,
       "priceNote": "VVK 28 €"
     },
@@ -1020,13 +781,14 @@
         "Matthias Olck",
         "Karamustan"
       ],
-      "price": null,
+      "price": 24,
+      "priceNote": "VVK 24 €",
       "promoter": "WE ARE ONE",
-      "description": "Silvester-Rave im MTW, weiteres Line-up folgt.",
+      "description": "Silvester-Rave von WE ARE ONE im MTW bis 8 Uhr morgens.",
       "ticketUrl": "https://shop.weeztix.com/c0ca6d25-60f2-11ed-aa54-6a57c78572ab/tickets?shop_code=urq3zmyg&event=92ec2457-884f-4f1b-8651-da84603183e0",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/we-are-one-x-mtw-nye/",
-      "lastChecked": "2026-12-18"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2026-12-31-tanzhaus-silwester",
@@ -1074,7 +836,7 @@
       "ticketUrl": "https://milchsackfabrik.ticket.io/nc4ZVYTC/",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/tanzhaus-silwester-2/",
-      "lastChecked": "2026-12-18",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -1097,7 +859,7 @@
       "description": "Ab 21.",
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600428",
-      "lastChecked": "2026-12-18",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -1121,7 +883,7 @@
       "price": null,
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2015142305817667/",
-      "lastChecked": "2026-12-18",
+      "lastChecked": "2026-12-21",
       "end": "2027-01-01T07:00",
       "address": "Rheinallee 159",
       "description": "Silvester mit den Residents des Bellini, melodisch treibender Techno bis 7 Uhr morgens."
@@ -1143,7 +905,7 @@
         "ATA",
         "Kurzweil Residents"
       ],
-      "lastChecked": "2026-12-18",
+      "lastChecked": "2026-12-21",
       "price": null
     },
     {
@@ -1169,7 +931,7 @@
       "description": "Einlass erst ab 0:30 Uhr in der Neujahrsnacht. Techno, Breaks und Electro.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-18"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2027-01-01-silvester-schlachthof",
@@ -1191,7 +953,7 @@
       "ticketUrl": "https://schlachthofwiesbaden.ticket.io/P1eSr0mP/391uc2/",
       "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/silvester-2027",
-      "lastChecked": "2026-12-18"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2027-01-01-circle-final-cut",
@@ -1217,7 +979,7 @@
       "price": 30,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/nye-circle-final-cut-1/244439",
-      "lastChecked": "2026-12-18"
+      "lastChecked": "2026-12-21"
     },
     {
       "id": "2027-01-01-zimmer-silvester-joscot",
