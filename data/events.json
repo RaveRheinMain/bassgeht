@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -89,7 +89,7 @@
       "ticketUrl": "https://robertjohnson.ticket.io/78p28m4y/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": 18,
       "priceNote": "VVK 18 €"
     },
@@ -107,7 +107,7 @@
       "lineup": [],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600514",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": null
     },
     {
@@ -135,7 +135,7 @@
       "description": "Weihnachtsnacht mit DJs aus mehreren Crews der Region: Techno, House, Dub House, Breakbeat und Trance. Wer mag, zahlt ein Supporter-Ticket für 15 €.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/zweinachten-26",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-24-fuenfsinn-family-affair",
@@ -166,7 +166,7 @@
       "description": "Traditioneller Weihnachts-Rave im Kesselhaus auf zwei Floors: Techno, Groove und Bouncy Trance.",
       "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/k5-xmas-2026",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-25-rj-holy-friday",
@@ -187,7 +187,7 @@
       "ticketUrl": "https://robertjohnson.ticket.io/6pTzJqkS/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": 18,
       "priceNote": "VVK 18 €"
     },
@@ -207,7 +207,7 @@
       "description": "Techno-Nacht von Brave Events und Rambazamba am ersten Weihnachtstag, angekündigt mit hypnotischen Klängen für den Underground.",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/brave-x-rambazamba-weihnachts-special/",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-25-move-xmas-rave",
@@ -254,7 +254,7 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2603963",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": null
     },
     {
@@ -278,7 +278,7 @@
         "Cosmic Cherry",
         "Kim Swim"
       ],
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": null
     },
     {
@@ -303,7 +303,7 @@
       "description": "Das Fest für Eingeweihte am ersten Weihnachtstag: House die ganze Nacht mit Move D.",
       "sourceName": "halle02",
       "sourceUrl": "https://www.halle02.de/programm/cube-dez26/",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-25-karlstorbahnhof-gitter-lucia-lu",
@@ -326,7 +326,7 @@
       "description": "Weihnachtsnacht im Klub K mit Techno und Breakbeat. 16 € an der Abendkasse, im Vorverkauf gibt es günstigere Ticketphasen.",
       "sourceName": "Karlstorbahnhof",
       "sourceUrl": "https://www.karlstorbahnhof.de/programm/veranstaltung/gitter-presents-lucia-lu/",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-25-circle-winter-bloom",
@@ -346,10 +346,11 @@
         "MAKL",
         "Dawit Asfaha"
       ],
-      "price": null,
+      "price": 15,
+      "priceNote": "VVK 15 € / AK 20 €",
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-winter-bloom-1/253317",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-25-hertz-standby069",
@@ -392,7 +393,7 @@
       "ticketUrl": "https://robertjohnson.ticket.io/J61jQlPm/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": 18,
       "priceNote": "VVK 18 €"
     },
@@ -412,7 +413,7 @@
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/die-meiht-tradition-lebt-weiter/",
       "lineup": [],
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": null
     },
     {
@@ -453,7 +454,7 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600382",
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": null
     },
     {
@@ -471,7 +472,7 @@
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1608029250652183/",
       "lineup": [],
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": 0,
       "priceNote": "frei bis 0 Uhr"
     },
@@ -493,7 +494,7 @@
         "Wolfram",
         "Thomas Hammann"
       ],
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "price": null
     },
     {
@@ -532,7 +533,7 @@
       "description": "Jährliche Charity-Nacht, ein Teil der Einnahmen geht an krebskranke Kinder.",
       "sourceName": "ROOF 175 auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1104358079323469/",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-26-elfer-people-pleaser",
@@ -558,7 +559,7 @@
       "ticketUrl": "https://peoplepleaser.ticket.io/6bUWzBoM/",
       "sourceName": "Elfer Club",
       "sourceUrl": "https://elferclub.de/events/a36a2ff8-b95b-4619-816f-ffb8d9f51e3f",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-26-disco-zwei-schwarz",
@@ -579,7 +580,7 @@
       "description": "Techno-Nacht der Reihe Schwarz. Nanzhen Yang holt den verschobenen Auftritt nach.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/schwarz-w-nanzhen-yang",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-26-zimmer-david-loehlein",
@@ -602,7 +603,7 @@
       "ticketUrl": "https://shop.paylogic.com/e17ad43a35e849dc877ac7ccd48b0783",
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event905/",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-26-halle02-felix-kroecher",
@@ -622,7 +623,7 @@
       "description": "Techno im Club mit Felix Kröcher, eröffnet von Lottanza aus der Region.",
       "sourceName": "halle02",
       "sourceUrl": "https://www.halle02.de/programm/we-are-the-night-dez26/",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-26-gruen-gold-going-nuts",
@@ -646,7 +647,7 @@
       "description": "Weihnachtsausgabe mit Drum & Bass, Jungle und Dubstep, neuen Tracks und Klassikern.",
       "sourceName": "Grün & Gold",
       "sourceUrl": "https://www.gruenundgold.de/details-registrierung/dubbing-panda-friends-presents-going-nuts-xmas-special",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-26-tanz-in-frankfurt-silbergold",
@@ -687,7 +688,7 @@
       "description": "Underground House zwischen den Jahren in der Bar der Centralstation, Eintritt frei.",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/event/vater-mutter-kind-djs-von-gestern-und-morgen-sonix-bojus-2026-12-28/",
-      "lastChecked": "2026-12-21"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-30-ms-connexion-slvstr-hard",
@@ -707,20 +708,42 @@
         "Seimen Dexter",
         "Jack Aura",
         "Poupinator",
-        "General Rush",
-        "Mark Mayu",
-        "Schranzmeier",
+        "Fouyou",
+        "Sally",
+        "Hudicev Hoof",
+        "Safi",
         "Teher",
         "Dead Sin",
+        "Sonair",
+        "Cptn Rdbrd",
+        "S.G.",
+        "KKZNB",
+        "CRASH:OUT",
+        "General Rush",
+        "Mark Mayu",
+        "Djane Poisen",
+        "Der Hutmann",
+        "Schranzmeier",
+        "Mr.Angelo",
         "Uptempo Rangers",
-        "Terrortempo"
+        "Get a Min",
+        "Haix",
+        "Basara",
+        "The Devils Army",
+        "MSD3R",
+        "Klatschhour",
+        "Crystal.S",
+        "Salacious",
+        "Terrortempo",
+        "Shoe Bee b2b Sebastian Bertsch",
+        "The Idiot Squat"
       ],
       "price": null,
       "description": "Fünf Floors vor Silvester: Hard und Industrial Techno, Drum & Bass, Schranz und Hardtechno sowie Hardcore.",
       "ticketUrl": "https://dexittechno.ditix.shop/event/59v1o9rw5hzm39ni",
       "sourceName": "MS Connexion Complex",
       "sourceUrl": "https://www.msconnexion.com/event/slvstr-hard-ins-neue-jahr-3.html",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-31-rj-nye",
@@ -764,7 +787,7 @@
       "ticketUrl": "https://watxheat069.ticket.io/VTgpx7bU/",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
-      "lastChecked": "2026-12-18"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2026-12-31-we-are-one-mtw-nye",
@@ -1007,7 +1030,7 @@
       "ticketUrl": "https://shop.paylogic.com/e2f98a9790204f61a664ad86decd8450",
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event894/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2027-01-05-disco-zwei-spontane-euphorie",
@@ -1028,7 +1051,7 @@
       "description": "Dienstagsnacht mit Bass, Techno, House, Breaks und Grime.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/spontane-euphorie-2027",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "2027-01-06-hard-feierabend",

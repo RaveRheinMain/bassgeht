@@ -130,8 +130,8 @@
       "howToRead": "browser",
       "notes": "Best single source: full program with times, genres, line-ups and prices on the home page. Regular DnB night PRESTO, bass night BACK2BASS, and (every two months or so) the hardcore jungle/DnB night Bass³ Saturnalia with DJ Stelze. On 14.12., 17.12. and 20.12.2026 the programme only went up to New Year. WebFetch works.",
       "dnb": true,
-      "status": "ok",
-      "lastChecked": "2026-12-20"
+      "status": "not-read",
+      "lastChecked": "2026-12-22"
     },
     {
       "name": "Robert Johnson",
@@ -143,7 +143,7 @@
       "howToRead": "club-site",
       "notes": "Program for months ahead, but no start times (shown as \"Uhrzeit folgt\"). Same address as MTW: Nordring 131. Read it in the browser (WebFetch only gets the menu); the programme sits in a frame, so use the page snapshot (innerText of the page is empty).",
       "status": "ok",
-      "lastChecked": "2026-12-17"
+      "lastChecked": "2026-12-22"
     },
     {
       "name": "Tanzhaus West",
@@ -155,8 +155,8 @@
       "howToRead": "club-site",
       "notes": "Program with one page per night (tanzhaus-west.de/veranstaltungen/...). Has nights RA does not list. Hosts KONKRETE (DnB) floors. Many nights are listed early with \"tba.\" and no music or line-up (on 20.12.2026: RAWK 9.1. (URL apex-23), MOVE PT.1 22.1. (move-54), MOVE PT.2 23.1. (move-53), APEX 29.1. (URL rawk-50), KUDDELMUDDEL 5.2.): add them once the night's page names the music. FORWARD (8.1., techno, MOVE's Stagedates shop) was added on 20.12.2026. The page slugs do not always match the night's name. \"Mensch & Maschine\" (20.2., Patrik Berg audiovisual live show, 20 Uhr) is a show/concert format and was left out. WebFetch reads the programme and the night pages.",
       "dnb": true,
-      "status": "ok",
-      "lastChecked": "2026-12-20"
+      "status": "not-read",
+      "lastChecked": "2026-12-22"
     },
     {
       "name": "Tokonoma Club",
