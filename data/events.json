@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -1287,28 +1287,6 @@
       "lastChecked": "2026-12-20"
     },
     {
-      "id": "2027-01-15-rj-pressure-traxx",
-      "name": "Pressure Traxx",
-      "start": "2027-01-15",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Arno",
-        "Cassy",
-        "Smickey & Bilderberger"
-      ],
-      "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-14",
-      "price": null
-    },
-    {
       "id": "2027-01-15-der-gebrochene-freitag",
       "name": "Der Gebrochene Freitag",
       "start": "2027-01-15T23:00",
@@ -1406,6 +1384,49 @@
       "lastChecked": "2026-12-20"
     },
     {
+      "id": "2027-01-15-rj-pressure-traxx",
+      "name": "Pressure Traxx",
+      "start": "2027-01-15T23:59",
+      "city": "Offenbach",
+      "venue": "Robert Johnson",
+      "address": "Nordring 131",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Arno",
+        "Cassy",
+        "Smicky & Bilderberger"
+      ],
+      "ticketUrl": "https://robertjohnson.ticket.io/ZGy1AMyg/",
+      "sourceName": "Robert Johnson",
+      "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-23",
+      "price": 18,
+      "priceNote": "VVK 18 €"
+    },
+    {
+      "id": "2027-01-16-rj-lifesaver",
+      "name": "Lifesaver Saturday",
+      "start": "2027-01-16",
+      "city": "Offenbach",
+      "venue": "Robert Johnson",
+      "address": "Nordring 131",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "The Tunegirl (live)",
+        "Elli Acula"
+      ],
+      "description": "Lifesaver-Samstag mit einem Live-Set von The Tunegirl.",
+      "sourceName": "Robert Johnson",
+      "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-23",
+      "price": null
+    },
+    {
       "id": "2027-01-16-techno-pride",
       "name": "TECHNO PRIDE",
       "start": "2027-01-16",
@@ -1421,10 +1442,10 @@
         "DJ Goldilocks b2b Bass Enchanter",
         "BEATCHBOYBEN"
       ],
-      "description": "Queerer Rave auf zwei Floors. Startzeit steht nicht auf der Website.",
+      "description": "Queerer Rave auf zwei Floors.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2026-12-23",
       "price": null
     },
     {
@@ -1531,27 +1552,6 @@
       "priceNote": "VVK 5 €"
     },
     {
-      "id": "2027-01-22-rj-electric-friday",
-      "name": "Electric Friday",
-      "start": "2027-01-22",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Âme Dj",
-        "JAMIIE"
-      ],
-      "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-14",
-      "price": null
-    },
-    {
       "id": "2027-01-22-gruen-gold-felina",
       "name": "FELINA Vol. 1",
       "start": "2027-01-22T22:00",
@@ -1600,6 +1600,28 @@
       "lastChecked": "2026-12-20"
     },
     {
+      "id": "2027-01-22-rj-electric-friday",
+      "name": "Electric Friday",
+      "start": "2027-01-22T23:59",
+      "city": "Offenbach",
+      "venue": "Robert Johnson",
+      "address": "Nordring 131",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Âme Dj",
+        "JAMIIE"
+      ],
+      "ticketUrl": "https://robertjohnson.ticket.io/SxV8QFFE/",
+      "sourceName": "Robert Johnson",
+      "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-23",
+      "price": 26,
+      "priceNote": "VVK 26 €"
+    },
+    {
       "id": "2027-01-23-beat-stay-love",
       "name": "BEAT.STAY.LOVE x Night on Earth",
       "start": "2027-01-23",
@@ -1612,10 +1634,10 @@
         "uk-garage"
       ],
       "lineup": [],
-      "description": "Zwei Floors mit Drum & Bass, Tech House, Techno und UK Garage. Startzeit steht nicht auf der Website.",
+      "description": "Zwei Floors mit Drum & Bass, Tech House, Techno und UK Garage.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-23",
       "price": null
     },
     {
@@ -1694,26 +1716,24 @@
       "price": null
     },
     {
-      "id": "2027-01-29-rj-electric-friday",
-      "name": "Electric Friday",
-      "start": "2027-01-29",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
+      "id": "2027-01-23-kurzweil-we-are-one-hangover",
+      "name": "WE ARE ONE x HANGOVER – Locals Out Loud",
+      "start": "2027-01-23T23:00",
+      "end": "2027-01-24T06:30",
+      "city": "Darmstadt",
+      "venue": "Galerie Kurzweil",
+      "address": "Bismarckstraße 133A",
       "genres": [
-        "house",
         "techno"
       ],
-      "lineup": [
-        "Benwal",
-        "DJ Gigola",
-        "q nani"
-      ],
-      "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-14",
-      "price": null
+      "lineup": [],
+      "price": null,
+      "promoter": "WE ARE ONE",
+      "description": "Techno-Nacht von WE ARE ONE und Hangover unter dem Motto „Locals Out Loud“.",
+      "ticketUrl": "https://weeztix.shop/urq3zmyg",
+      "sourceName": "WE ARE ONE (Veranstalter)",
+      "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hangover-kurzweil-01-23/",
+      "lastChecked": "2026-12-23"
     },
     {
       "id": "2027-01-29-zimmer-anna-reusch",
@@ -1736,6 +1756,55 @@
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event909/",
       "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-01-29-rj-electric-friday",
+      "name": "Electric Friday",
+      "start": "2027-01-29T23:59",
+      "city": "Offenbach",
+      "venue": "Robert Johnson",
+      "address": "Nordring 131",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Benwal",
+        "DJ Gigola",
+        "q nani"
+      ],
+      "ticketUrl": "https://robertjohnson.ticket.io/VCZg3L6Y/",
+      "sourceName": "Robert Johnson",
+      "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-23",
+      "price": 23,
+      "priceNote": "VVK 23 €"
+    },
+    {
+      "id": "2027-01-30-technoclub-winter-classix",
+      "name": "Technoclub Winter Classix Rave",
+      "start": "2027-01-30T21:00",
+      "city": "Wiesbaden",
+      "venue": "Euro Palace (Mainz-Kastel)",
+      "address": "Peter-Sander-Straße 39",
+      "genres": [
+        "techno",
+        "trance"
+      ],
+      "lineup": [
+        "Pulsedriver",
+        "Talla 2XLC",
+        "Woody van Eyden",
+        "Taucher",
+        "Sakin & Friends"
+      ],
+      "price": null,
+      "promoter": "Technoclub",
+      "description": "Techno- und Trance-Klassiker der 90er und 2000er mit Talla 2XLC, Pulsedriver und Woody van Eyden.",
+      "ticketUrl": "https://technoclub.ticket.io/F1t2WVvF/",
+      "sourceName": "Technoclub (Veranstalter)",
+      "sourceUrl": "https://technoclub.ticket.io/F1t2WVvF/",
+      "lastChecked": "2026-12-23"
     },
     {
       "id": "2027-01-30-dexit-industrial-cathedral",
@@ -1919,35 +1988,6 @@
       "priceNote": "VVK 5 €"
     },
     {
-      "id": "2027-02-05-eddyction-feuervogel",
-      "name": "EDDYCTION x Adam Riese with DJ Achim Feuervogel",
-      "start": "2027-02-05",
-      "city": "Frankfurt",
-      "venue": "Adam Riese",
-      "address": "Mainzer Landstraße 229",
-      "genres": [
-        "techno",
-        "trance",
-        "bounce"
-      ],
-      "lineup": [
-        "DJ Achim Feuervogel",
-        "DJ Bierbauch",
-        "DJ Clumsy",
-        "Eddytude",
-        "Marco Sexyy",
-        "Pau",
-        "Vego"
-      ],
-      "price": null,
-      "promoter": "Eddytude",
-      "description": "Techno, Trance und Bounce, ein Slot geht an einen Newcomer. Startzeit steht noch nicht im Ticketshop.",
-      "ticketUrl": "https://eddytude.ticket.io/PCSDyTk0/",
-      "sourceName": "Eddytude & Friends (Veranstalter)",
-      "sourceUrl": "https://eddytude.ticket.io/PCSDyTk0/",
-      "lastChecked": "2026-12-14"
-    },
-    {
       "id": "2027-02-05-fluid-chris-liebing",
       "name": "FLUID x Chris Liebing + Anna Reusch",
       "start": "2027-02-05T22:00",
@@ -1967,6 +2007,35 @@
       "sourceUrl": "https://zoomfrankfurt.com/programm/fluid-x-chris-liebing-anna-reusch-2027",
       "lastChecked": "2026-12-14",
       "ticketUrl": "https://www.eventim.de/noapp/event/fluid-x-chris-liebing-anna-reusch-zoom-22450598/"
+    },
+    {
+      "id": "2027-02-05-eddyction-feuervogel",
+      "name": "EDDYCTION x Adam Riese with DJ Achim Feuervogel",
+      "start": "2027-02-05T23:00",
+      "city": "Frankfurt",
+      "venue": "Adam Riese",
+      "address": "Mainzer Landstraße 229",
+      "genres": [
+        "techno",
+        "trance",
+        "bounce"
+      ],
+      "lineup": [
+        "DJ Achim Feuervogel",
+        "DJ Bierbauch",
+        "DJ Clumsy",
+        "Eddytude",
+        "Marco Sexyy",
+        "Pau",
+        "Vego"
+      ],
+      "price": null,
+      "promoter": "Eddytude",
+      "description": "Techno, Trance und Bounce, ein Slot geht an einen Newcomer.",
+      "ticketUrl": "https://eddytude.ticket.io/PCSDyTk0/",
+      "sourceName": "Eddytude & Friends (Veranstalter)",
+      "sourceUrl": "https://eddytude.ticket.io/PCSDyTk0/",
+      "lastChecked": "2026-12-23"
     },
     {
       "id": "2027-02-05-zimmer-in-verruf",
@@ -2040,26 +2109,26 @@
       "lastChecked": "2026-12-14"
     },
     {
-      "id": "2027-02-12-rj-electric-friday",
-      "name": "Electric Friday",
-      "start": "2027-02-12",
+      "id": "2027-02-06-rj-lifesaver",
+      "name": "Lifesaver Saturday",
+      "start": "2027-02-06T23:59",
       "city": "Offenbach",
       "venue": "Robert Johnson",
       "address": "Nordring 131",
       "genres": [
-        "house",
         "techno"
       ],
       "lineup": [
-        "Gabbs",
-        "Priku",
-        "SAFA"
+        "Cecilia Tosh",
+        "FJAAK",
+        "Vincent Neumann"
       ],
-      "price": null,
-      "description": "Startzeit steht nicht auf der Club-Website.",
+      "ticketUrl": "https://robertjohnson.ticket.io/0Vw19jGt/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2026-12-23",
+      "price": 23,
+      "priceNote": "VVK 23 €"
     },
     {
       "id": "2027-02-12-dexit-toxic-turbine",
@@ -2102,6 +2171,29 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "id": "2027-02-12-rj-electric-friday",
+      "name": "Electric Friday",
+      "start": "2027-02-12T23:59",
+      "city": "Offenbach",
+      "venue": "Robert Johnson",
+      "address": "Nordring 131",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Gabbs",
+        "Priku",
+        "SAFA"
+      ],
+      "price": 18,
+      "priceNote": "VVK 18 €",
+      "ticketUrl": "https://robertjohnson.ticket.io/W9Q19uBm/",
+      "sourceName": "Robert Johnson",
+      "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-23"
+    },
+    {
       "id": "2027-02-13-krone-bloodmoon",
       "name": "Bloodmoon",
       "start": "2027-02-13T22:00",
@@ -2138,28 +2230,6 @@
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-02-17/",
       "lastChecked": "2026-12-14",
       "priceNote": "VVK 5 €"
-    },
-    {
-      "id": "2027-02-19-rj-sunday-service",
-      "name": "sunday service.",
-      "start": "2027-02-19",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Kuyateh",
-        "Olga Korol",
-        "Prâslea"
-      ],
-      "price": null,
-      "description": "Startzeit steht nicht auf der Club-Website.",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-14"
     },
     {
       "id": "2027-02-19-heat-half-night-long",
@@ -2215,6 +2285,29 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "id": "2027-02-19-rj-sunday-service",
+      "name": "sunday service.",
+      "start": "2027-02-19T23:59",
+      "city": "Offenbach",
+      "venue": "Robert Johnson",
+      "address": "Nordring 131",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Kuyateh",
+        "Olga Korol",
+        "Prâslea"
+      ],
+      "price": 21,
+      "priceNote": "VVK 21 €",
+      "ticketUrl": "https://robertjohnson.ticket.io/GhPjykfx/",
+      "sourceName": "Robert Johnson",
+      "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-23"
+    },
+    {
       "id": "2027-02-20-einklang-open-session",
       "name": "EinKlang Open Session",
       "start": "2027-02-20T22:00",
@@ -2232,6 +2325,32 @@
       "sourceName": "Schick auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1086556310471644/",
       "lastChecked": "2026-12-14"
+    },
+    {
+      "id": "2027-02-20-technoclub-generations",
+      "name": "Technoclub Generations – The Trance Experience",
+      "start": "2027-02-20T22:00",
+      "city": "Darmstadt",
+      "venue": "Galerie Kurzweil",
+      "address": "Bismarckstraße 133A",
+      "genres": [
+        "trance"
+      ],
+      "lineup": [
+        "Talla 2XLC",
+        "Sean Tyas",
+        "Ghost DE",
+        "Wenyx",
+        "Bluefire",
+        "DJ Taucher"
+      ],
+      "price": null,
+      "promoter": "Technoclub",
+      "description": "Trance-Nacht von Technoclub; auf dem zweiten Floor spielt DJ Taucher zu seinem Geburtstag die ganze Nacht.",
+      "ticketUrl": "https://technoclub.ticket.io/xKXjvkse/",
+      "sourceName": "Technoclub (Veranstalter)",
+      "sourceUrl": "https://technoclub.ticket.io/xKXjvkse/",
+      "lastChecked": "2026-12-23"
     },
     {
       "id": "2027-02-20-klanglos-bellini",
