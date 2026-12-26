@@ -70,6 +70,10 @@
     "hardstyle": {
       "de": "Hardstyle",
       "en": "Hardstyle"
+    },
+    "schranz": {
+      "de": "Schranz",
+      "en": "Schranz"
     }
   },
   "events": [
@@ -1053,6 +1057,33 @@
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event910/",
       "lastChecked": "2026-12-25"
+    },
+    {
+      "id": "2027-01-08-endless-energy-rave-001",
+      "name": "Endless Energy Rave 001",
+      "start": "2027-01-08T23:00",
+      "end": "2027-01-09T07:00",
+      "city": "Mainz",
+      "venue": "Roof 175",
+      "address": "Rheinallee 175",
+      "genres": [
+        "techno",
+        "melodic-techno",
+        "hardgroove",
+        "schranz"
+      ],
+      "genresFromForm": true,
+      "lineup": [
+        "ZÖ",
+        "Penelope",
+        "Andrenalin",
+        "Albrecht",
+        "Eastwood"
+      ],
+      "price": 15,
+      "sourceName": "Roof 175 auf Instagram",
+      "sourceUrl": "https://www.instagram.com/p/DfSTnfXvFmm/?dmpr=MXN5dGFlaWY3cjd5aQ==",
+      "lastChecked": "2026-12-26"
     },
     {
       "id": "2027-01-08-silbergold-phantom-frequencies",
