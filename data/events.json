@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -66,67 +66,13 @@
       "de": "Tech House",
       "en": "Tech House",
       "color": "#ff9de2"
+    },
+    "hardstyle": {
+      "de": "Hardstyle",
+      "en": "Hardstyle"
     }
   },
   "events": [
-    {
-      "id": "2026-12-24-disco-zwei-zweinachten",
-      "name": "zweinachten",
-      "start": "2026-12-24T23:00",
-      "city": "Mannheim",
-      "venue": "Disco Zwei",
-      "genres": [
-        "techno",
-        "house",
-        "breakbeat",
-        "trance"
-      ],
-      "lineup": [
-        "bock? b2b sem.tas",
-        "adamo",
-        "Mojo",
-        "Atenea",
-        "kichi b2b Lolo Kontrollo",
-        "Sigfrieder & Rü",
-        "Poppins b2b Dr. Musmuki"
-      ],
-      "price": 12,
-      "description": "Weihnachtsnacht mit DJs aus mehreren Crews der Region: Techno, House, Dub House, Breakbeat und Trance. Wer mag, zahlt ein Supporter-Ticket für 15 €.",
-      "sourceName": "Disco Zwei",
-      "sourceUrl": "https://www.discozwei.de/program/zweinachten-26",
-      "lastChecked": "2026-12-24"
-    },
-    {
-      "id": "2026-12-24-fuenfsinn-family-affair",
-      "name": "Kollektiv Fünfsinn pres. Family Affair",
-      "start": "2026-12-24T23:59",
-      "city": "Wiesbaden",
-      "venue": "Schlachthof",
-      "address": "Murnaustraße 1",
-      "genres": [
-        "techno",
-        "trance",
-        "hardgroove"
-      ],
-      "lineup": [
-        "DJ Dreckisch",
-        "Eurodance2000",
-        "Franzi Dries",
-        "HENI",
-        "TiDo",
-        "DJ Cardiosession",
-        "DJ Mey",
-        "Fraud aka F-17",
-        "PAU",
-        "VEGO"
-      ],
-      "price": 20,
-      "promoter": "Kollektiv Fünfsinn",
-      "description": "Traditioneller Weihnachts-Rave im Kesselhaus auf zwei Floors: Techno, Groove und Bouncy Trance.",
-      "sourceName": "Schlachthof Wiesbaden",
-      "sourceUrl": "https://schlachthof-wiesbaden.de/events/k5-xmas-2026",
-      "lastChecked": "2026-12-24"
-    },
     {
       "id": "2026-12-25-rj-holy-friday",
       "name": "Holy Friday",
@@ -190,29 +136,6 @@
       "ticketUrl": "https://move-events.stgdts.com/events/move-x-mas-rave-25-12-2026-16-tanzhaus-west-20261225-rT5pF",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/move-52/",
-      "lastChecked": "2026-12-25",
-      "price": null
-    },
-    {
-      "id": "2026-12-25-pracht-xmas-resident",
-      "name": "X-MAS Resident Nacht",
-      "start": "2026-12-25T22:00",
-      "end": "2026-12-26T05:00",
-      "city": "Frankfurt",
-      "venue": "Pracht",
-      "address": "Niddastraße 54",
-      "genres": [
-        "house",
-        "tech-house",
-        "melodic-techno"
-      ],
-      "lineup": [
-        "Dario Milkovic",
-        "Benja Asima",
-        "Clavia."
-      ],
-      "sourceName": "Pracht",
-      "sourceUrl": "https://pracht.bar/event/2603963",
       "lastChecked": "2026-12-25",
       "price": null
     },
@@ -1047,13 +970,14 @@
         "tekk"
       ],
       "lineup": [],
-      "price": null,
+      "price": 5,
+      "priceNote": "VVK 5 €",
       "promoter": "WE ARE ONE",
       "description": "Feierabend-Rave unter der Woche mit Bounce, Hardtechno und Tekk. Line-up folgt.",
       "ticketUrl": "https://weareone.ticket.io/JnEzekgr/",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-01-06/",
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2026-12-26"
     },
     {
       "id": "2027-01-08-technophil",
@@ -1290,6 +1214,27 @@
       "lastChecked": "2026-12-20"
     },
     {
+      "id": "2027-01-09-silbergold-zimt",
+      "name": "ZIMT",
+      "start": "2027-01-09T23:59",
+      "city": "Frankfurt",
+      "venue": "Silbergold",
+      "address": "Heiligkreuzgasse 22",
+      "genres": [
+        "house"
+      ],
+      "lineup": [
+        "Tereza",
+        "Matthias Vogt"
+      ],
+      "price": 12,
+      "priceNote": "12 € / Studierende 7 €",
+      "description": "House-Nacht mit Tereza und Matthias Vogt.",
+      "sourceName": "Silbergold",
+      "sourceUrl": "https://silbergold-club.de/",
+      "lastChecked": "2026-12-26"
+    },
+    {
       "id": "2027-01-15-der-gebrochene-freitag",
       "name": "Der Gebrochene Freitag",
       "start": "2027-01-15T23:00",
@@ -1410,6 +1355,28 @@
       "priceNote": "VVK 18 €"
     },
     {
+      "id": "2027-01-15-silbergold-upgrade",
+      "name": "UPGRADE",
+      "start": "2027-01-15T23:59",
+      "city": "Frankfurt",
+      "venue": "Silbergold",
+      "address": "Heiligkreuzgasse 22",
+      "genres": [
+        "electro"
+      ],
+      "lineup": [
+        "Arwed",
+        "q-Bit",
+        "Kaotika b2b Denis Burg"
+      ],
+      "price": 12,
+      "priceNote": "12 € / Studierende 7 €",
+      "description": "Electro-Nacht.",
+      "sourceName": "Silbergold",
+      "sourceUrl": "https://silbergold-club.de/",
+      "lastChecked": "2026-12-26"
+    },
+    {
       "id": "2027-01-16-rj-lifesaver",
       "name": "Lifesaver Saturday",
       "start": "2027-01-16",
@@ -1469,6 +1436,28 @@
       "sourceName": "Schick auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/27835933149406062/",
       "lastChecked": "2026-12-14"
+    },
+    {
+      "id": "2027-01-16-bellini-tng-meets-index",
+      "name": "TNG meets INDEX",
+      "start": "2027-01-16T22:00",
+      "end": "2027-01-17T07:00",
+      "city": "Mainz",
+      "venue": "Bellini Club",
+      "address": "Rheinallee 159",
+      "genres": [
+        "hardtechno",
+        "bounce",
+        "trance"
+      ],
+      "lineup": [],
+      "price": 0,
+      "priceNote": "frei bis 0 Uhr",
+      "promoter": "TNG x INDEX",
+      "description": "Zwei Crews treffen sich mit zwölf DJs in sechs B2B-Sets: Hardtechno, Hardbounce, Trance und Schranz. Danach 10 € an der Abendkasse.",
+      "sourceName": "Bellini Club auf Facebook",
+      "sourceUrl": "https://www.facebook.com/events/1186192934119105/",
+      "lastChecked": "2026-12-26"
     },
     {
       "id": "2027-01-16-colours-14-jahre",
@@ -1531,6 +1520,29 @@
       "sourceName": "Grün & Gold",
       "sourceUrl": "https://www.gruenundgold.de/details-registrierung/hive-x-qzb",
       "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-01-16-silbergold-rush",
+      "name": "RUSH",
+      "start": "2027-01-16T23:59",
+      "city": "Frankfurt",
+      "venue": "Silbergold",
+      "address": "Heiligkreuzgasse 22",
+      "genres": [
+        "trance",
+        "techno"
+      ],
+      "lineup": [
+        "Suki",
+        "Nikush",
+        "Boltcore"
+      ],
+      "price": 12,
+      "priceNote": "12 € / Studierende 7 €",
+      "description": "Hardtrance und Techno.",
+      "sourceName": "Silbergold",
+      "sourceUrl": "https://silbergold-club.de/",
+      "lastChecked": "2026-12-26"
     },
     {
       "id": "2027-01-20-hard-feierabend",
@@ -1623,6 +1635,28 @@
       "lastChecked": "2026-12-23",
       "price": 26,
       "priceNote": "VVK 26 €"
+    },
+    {
+      "id": "2027-01-22-silbergold-blank-state",
+      "name": "BLANK STATE",
+      "start": "2027-01-22T23:59",
+      "city": "Frankfurt",
+      "venue": "Silbergold",
+      "address": "Heiligkreuzgasse 22",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Max Best",
+        "Matteo Manzini"
+      ],
+      "price": 12,
+      "priceNote": "12 € / Studierende 7 €",
+      "description": "House und Techno.",
+      "sourceName": "Silbergold",
+      "sourceUrl": "https://silbergold-club.de/",
+      "lastChecked": "2026-12-26"
     },
     {
       "id": "2027-01-23-beat-stay-love",
@@ -1739,6 +1773,27 @@
       "lastChecked": "2026-12-23"
     },
     {
+      "id": "2027-01-23-silbergold-zaunreiter",
+      "name": "ZAUNREITER",
+      "start": "2027-01-23T23:59",
+      "city": "Frankfurt",
+      "venue": "Silbergold",
+      "address": "Heiligkreuzgasse 22",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Barbad",
+        "Cosmo"
+      ],
+      "price": 12,
+      "priceNote": "12 € / Studierende 7 €",
+      "description": "Techno-Nacht.",
+      "sourceName": "Silbergold",
+      "sourceUrl": "https://silbergold-club.de/",
+      "lastChecked": "2026-12-26"
+    },
+    {
       "id": "2027-01-29-zimmer-anna-reusch",
       "name": "Anna Reusch",
       "start": "2027-01-29T23:00",
@@ -1782,6 +1837,29 @@
       "lastChecked": "2026-12-23",
       "price": 23,
       "priceNote": "VVK 23 €"
+    },
+    {
+      "id": "2027-01-29-silbergold-girly-bounce",
+      "name": "GIRLY BOUNCE",
+      "start": "2027-01-29T23:59",
+      "city": "Frankfurt",
+      "venue": "Silbergold",
+      "address": "Heiligkreuzgasse 22",
+      "genres": [
+        "trance",
+        "bounce"
+      ],
+      "lineup": [
+        "Helski",
+        "JD Deew",
+        "Aufmischen"
+      ],
+      "price": 12,
+      "priceNote": "12 € / Studierende 7 €",
+      "description": "Hardtrance und Bounce.",
+      "sourceName": "Silbergold",
+      "sourceUrl": "https://silbergold-club.de/",
+      "lastChecked": "2026-12-26"
     },
     {
       "id": "2027-01-30-technoclub-winter-classix",
@@ -1948,6 +2026,29 @@
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event916/",
       "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-01-30-silbergold-hiccups",
+      "name": "HICCUPS",
+      "start": "2027-01-30T23:59",
+      "city": "Frankfurt",
+      "venue": "Silbergold",
+      "address": "Heiligkreuzgasse 22",
+      "genres": [
+        "techno",
+        "house"
+      ],
+      "lineup": [
+        "Cosima",
+        "Hallux",
+        "MVZ"
+      ],
+      "price": 12,
+      "priceNote": "12 € / Studierende 7 €",
+      "description": "Techno und House.",
+      "sourceName": "Silbergold",
+      "sourceUrl": "https://silbergold-club.de/",
+      "lastChecked": "2026-12-26"
     },
     {
       "id": "2027-01-30-circle",
@@ -2288,6 +2389,40 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "id": "2027-02-19-zero-six-nine",
+      "name": "069 ZERO SIX NINE Vol. VII",
+      "start": "2027-02-19T23:00",
+      "city": "Frankfurt",
+      "venue": "Tanzhaus West",
+      "address": "Gutleutstraße 294",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Edna b2b Paranormila",
+        "Etienne b2b DeGuzman",
+        "Josh Yob. b2b Majo",
+        "Ployzz b2b Penelope",
+        "Viculjia b2b La Medica",
+        "Beamin",
+        "Belgii",
+        "Fratello",
+        "JD Deew",
+        "Julchen",
+        "Ness",
+        "Sarkasm",
+        "Seena",
+        "Totmatot"
+      ],
+      "price": null,
+      "promoter": "WE ARE ONE x HARD BOCK DRAUF",
+      "description": "Siebte Ausgabe der Techno-Reihe von WE ARE ONE und HARD BOCK DRAUF, mit vielen B2B-Sets.",
+      "ticketUrl": "https://stagedates.com/events/zero-six-nine-vol-vii-tanzhaus-west-20270219-P1C7f",
+      "sourceName": "WE ARE ONE (Veranstalter)",
+      "sourceUrl": "https://www.weareonekollektiv.de/events/2027/069-tanzhaus-02-19/",
+      "lastChecked": "2026-12-26"
+    },
+    {
       "id": "2027-02-19-rj-sunday-service",
       "name": "sunday service.",
       "start": "2027-02-19T23:59",
@@ -2396,6 +2531,40 @@
       "lastChecked": "2026-12-14"
     },
     {
+      "id": "2027-02-20-colours",
+      "name": "COLOURS",
+      "start": "2027-02-20T23:00",
+      "city": "Frankfurt",
+      "venue": "Tanzhaus West",
+      "address": "Gutleutstraße 294",
+      "genres": [
+        "house",
+        "techno"
+      ],
+      "lineup": [
+        "Mark Dekoda",
+        "Sylvie Miles",
+        "Daryl Johnson",
+        "Flo Circus",
+        "Ginger",
+        "La Medica",
+        "LWYR",
+        "Mano Lorenzo",
+        "Nic Lorenz",
+        "Randandi",
+        "Tom Schön",
+        "Who Cares",
+        "Yannick Möbius"
+      ],
+      "price": null,
+      "promoter": "Colours Frankfurt",
+      "description": "Drei dekorierte Floors von groovigem House über treibenden Techno bis zu schnelleren Sounds, mit Residents und lokalen DJs.",
+      "ticketUrl": "https://stgdts.com/f42069",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/colours-41/",
+      "lastChecked": "2026-12-26"
+    },
+    {
       "id": "2027-02-26-zimmer-cara-elizabeth",
       "name": "Cara Elizabeth",
       "start": "2027-02-26T23:00",
@@ -2437,6 +2606,118 @@
       "sourceName": "Beben auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1327070992841073/",
       "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-03-03-hard-feierabend",
+      "name": "HARD FEIERABEND.",
+      "start": "2027-03-03T21:00",
+      "city": "Frankfurt",
+      "venue": "Pracht",
+      "address": "Niddastraße 54",
+      "genres": [
+        "hardtechno",
+        "bounce",
+        "tekk"
+      ],
+      "lineup": [],
+      "price": 5,
+      "priceNote": "VVK 5 €",
+      "promoter": "WE ARE ONE",
+      "description": "Feierabend-Rave unter der Woche mit Bounce, Hardtechno und Tekk. Line-up folgt.",
+      "ticketUrl": "https://weareone.ticket.io/4GNAphRS/",
+      "sourceName": "WE ARE ONE (Veranstalter)",
+      "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-03-03/",
+      "lastChecked": "2026-12-26"
+    },
+    {
+      "id": "2027-03-06-apex-mannheim",
+      "name": "APEX",
+      "start": "2027-03-06T17:00",
+      "end": "2027-03-07T05:00",
+      "city": "Mannheim",
+      "venue": "Maimarkthalle",
+      "address": "Xaver-Fuhr-Straße 101",
+      "genres": [
+        "hardstyle"
+      ],
+      "lineup": [
+        "B-Front b2b Rejecta",
+        "D-Block & S-te-Fan",
+        "Dimitri K b2b Lekker Faces",
+        "Dual Damage b2b The Saints",
+        "Galactixx",
+        "Krowdexx",
+        "Malua",
+        "MELO-3",
+        "Noisecontrollers",
+        "Ran-D b2b Vertile",
+        "Rebelion",
+        "Sub Zero Project",
+        "A.N.I. b2b Rooler",
+        "Adaro b2b Regain",
+        "Broken Element",
+        "Chapter V b2b Devin Wild",
+        "Coone b2b DJ Isaac",
+        "Crypsis",
+        "Fraw b2b Yoshiko",
+        "Restrictless",
+        "Riot Shift",
+        "Zelecter"
+      ],
+      "price": null,
+      "promoter": "Musical Madness",
+      "description": "Indoor-Event für Hardstyle und härtere Styles auf zwei Areas (Halle und Club), auch mit Classics.",
+      "ticketUrl": "https://musicalmadness.ticket.io/yOqshjPf/",
+      "sourceName": "APEX (Veranstalter)",
+      "sourceUrl": "https://www.apexfest.de/",
+      "lastChecked": "2026-12-26"
+    },
+    {
+      "id": "2027-03-06-heat-schranz-sesh",
+      "name": "Heat x Adam Riese Schranz Sesh",
+      "start": "2027-03-06T23:00",
+      "city": "Frankfurt",
+      "venue": "Adam Riese",
+      "address": "Mainzer Landstraße 229",
+      "genres": [
+        "hardtechno"
+      ],
+      "lineup": [
+        "Nachtigaller",
+        "Ryx",
+        "Vlace",
+        "Misha"
+      ],
+      "price": 22,
+      "priceNote": "VVK 22 €",
+      "promoter": "We Are Together Frankfurt",
+      "description": "Schranz-Nacht von Heat im Adam Riese.",
+      "ticketUrl": "https://watxheat069.ticket.io/UIsKsCEQ/",
+      "sourceName": "WE ARE TOGETHER (Veranstalter)",
+      "sourceUrl": "https://www.we-are-together.net/event/heat-x-adam-riese-schranz-sesh-w-nachtigaller-ryx-vlace/",
+      "lastChecked": "2026-12-26"
+    },
+    {
+      "id": "2027-03-06-we-are-one-signal",
+      "name": "WE ARE ONE x K39 – SIGNAL",
+      "start": "2027-03-06T23:00",
+      "end": "2027-03-07T06:00",
+      "city": "Frankfurt",
+      "venue": "K39",
+      "address": "Kaiserstraße 39",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "AMBAM"
+      ],
+      "price": null,
+      "promoter": "WE ARE ONE",
+      "description": "Techno-Nacht von WE ARE ONE im K39 mit AMBAM.",
+      "ticketUrl": "https://weeztix.shop/urq3zmyg",
+      "sourceName": "WE ARE ONE (Veranstalter)",
+      "sourceUrl": "https://www.weareonekollektiv.de/events/2027/signal/",
+      "lastChecked": "2026-12-26"
     }
   ]
 }
