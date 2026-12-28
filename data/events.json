@@ -78,189 +78,6 @@
   },
   "events": [
     {
-      "id": "2026-12-26-rj-holy-saturday",
-      "name": "Holy Saturday",
-      "start": "2026-12-26",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Bodin b2b Manon",
-        "dj sweet6teen b2b Franziska Berns",
-        "Porco Rosso"
-      ],
-      "ticketUrl": "https://robertjohnson.ticket.io/J61jQlPm/",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-25",
-      "price": 18,
-      "priceNote": "VVK 18 €"
-    },
-    {
-      "id": "2026-12-26-meihtnachten",
-      "name": "MEIHTNACHTEN 26 & VIPER XXL Birthday",
-      "start": "2026-12-26",
-      "city": "Offenbach",
-      "venue": "MTW",
-      "address": "Nordring 131",
-      "genres": [
-        "hardtechno",
-        "techno"
-      ],
-      "description": "Dark Techno und Schranz in einer Nacht, dazu feiert VIPER Geburtstag.",
-      "ticketUrl": "https://vvk-tickets.de/ticketshop/meihtnachten-26",
-      "sourceName": "MTW",
-      "sourceUrl": "https://www.mtwclub.de/die-meiht-tradition-lebt-weiter/",
-      "lineup": [],
-      "lastChecked": "2026-12-25",
-      "price": null
-    },
-    {
-      "id": "2026-12-26-in-to-hard",
-      "name": "IN TO HARD",
-      "start": "2026-12-26T22:00",
-      "end": "2026-12-27T07:00",
-      "city": "Mainz",
-      "venue": "Bellini Club",
-      "address": "Rheinallee 159",
-      "genres": [
-        "hardtechno"
-      ],
-      "description": "Nach den Feiertagen wird es im Bellini hart: Party bis 7 Uhr morgens.",
-      "sourceName": "Bellini auf Facebook",
-      "sourceUrl": "https://www.facebook.com/events/1608029250652183/",
-      "lineup": [],
-      "lastChecked": "2026-12-25",
-      "price": 0,
-      "priceNote": "frei bis 0 Uhr"
-    },
-    {
-      "city": "Darmstadt",
-      "venue": "Galerie Kurzweil",
-      "address": "Bismarckstraße 133A",
-      "sourceName": "Galerie Kurzweil",
-      "sourceUrl": "https://www.krzwl.de/",
-      "id": "2026-12-26-kurzweil-xmas-spezial",
-      "name": "X-MAS Spezial",
-      "start": "2026-12-26T22:00",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Roman Flügel",
-        "Wolfram",
-        "Thomas Hammann"
-      ],
-      "lastChecked": "2026-12-25",
-      "price": null
-    },
-    {
-      "id": "2026-12-26-rough-cure-charity",
-      "name": "rouGh cure: Charity under the Mistletoe",
-      "start": "2026-12-26T23:00",
-      "city": "Mainz",
-      "venue": "ROOF 175",
-      "address": "Rheinallee 175",
-      "genres": [
-        "trance",
-        "techno"
-      ],
-      "lineup": [
-        "DeGuzman",
-        "AMVN",
-        "Ann-Lux",
-        "Calamity",
-        "Daro",
-        "Josh Yob.",
-        "Kacy",
-        "Kinematic",
-        "Leo",
-        "Majo",
-        "Naturtalent",
-        "Nisha",
-        "Nomi",
-        "Paranormila",
-        "Penelope",
-        "T.G.R",
-        "Totmatot",
-        "Vishy"
-      ],
-      "price": null,
-      "promoter": "DeGuzman",
-      "description": "Jährliche Charity-Nacht, ein Teil der Einnahmen geht an krebskranke Kinder.",
-      "sourceName": "ROOF 175 auf Facebook",
-      "sourceUrl": "https://www.facebook.com/events/1104358079323469/",
-      "lastChecked": "2026-12-25"
-    },
-    {
-      "id": "2026-12-26-disco-zwei-schwarz",
-      "name": "Schwarz w/ Nanzhen Yang, Ceasul, Jörg Lüttringhaus",
-      "start": "2026-12-26T23:00",
-      "city": "Mannheim",
-      "venue": "Disco Zwei",
-      "genres": [
-        "techno"
-      ],
-      "lineup": [
-        "Nanzhen Yang",
-        "Ceasul",
-        "Jörg Lüttringhaus"
-      ],
-      "price": 10,
-      "priceNote": "10 € / ab 0 Uhr 13 €",
-      "description": "Techno-Nacht der Reihe Schwarz. Nanzhen Yang holt den verschobenen Auftritt nach.",
-      "sourceName": "Disco Zwei",
-      "sourceUrl": "https://www.discozwei.de/program/schwarz-w-nanzhen-yang",
-      "lastChecked": "2026-12-25"
-    },
-    {
-      "id": "2026-12-26-halle02-felix-kroecher",
-      "name": "Felix Kröcher – We Are The Night",
-      "start": "2026-12-26T23:00",
-      "city": "Heidelberg",
-      "venue": "halle02",
-      "address": "Zollhofgarten 2",
-      "genres": [
-        "techno"
-      ],
-      "lineup": [
-        "Felix Kröcher",
-        "Lottanza"
-      ],
-      "price": null,
-      "description": "Techno im Club mit Felix Kröcher, eröffnet von Lottanza aus der Region.",
-      "sourceName": "halle02",
-      "sourceUrl": "https://www.halle02.de/programm/we-are-the-night-dez26/",
-      "lastChecked": "2026-12-25"
-    },
-    {
-      "id": "2026-12-26-tanz-in-frankfurt-silbergold",
-      "name": "Tanz in Frankfurt",
-      "start": "2026-12-26T23:59",
-      "city": "Frankfurt",
-      "venue": "Silbergold",
-      "address": "Heiligkreuzgasse 22",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "alex&tony",
-        "Jannis Brinkmann",
-        "Q'uwa"
-      ],
-      "price": 12,
-      "priceNote": "12 € / Studierende 7 €",
-      "sourceName": "Silbergold",
-      "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-25"
-    },
-    {
       "id": "2026-12-28-centralstation-sonix-bojus",
       "name": "Vater, Mutter, Kind: Sonix & Bojus",
       "start": "2026-12-28T19:00",
@@ -277,13 +94,35 @@
       "description": "Underground House zwischen den Jahren in der Bar der Centralstation, Eintritt frei.",
       "sourceName": "Centralstation",
       "sourceUrl": "https://centralstation-darmstadt.de/event/vater-mutter-kind-djs-von-gestern-und-morgen-sonix-bojus-2026-12-28/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-28"
+    },
+    {
+      "id": "2026-12-31-heat-nye",
+      "name": "Heat New Years Eve",
+      "start": "2026-12-31T21:00",
+      "end": "2027-01-01T09:00",
+      "city": "Frankfurt",
+      "venue": "Adam Riese",
+      "address": "Mainzer Landstraße 229",
+      "genres": [
+        "trance",
+        "techno"
+      ],
+      "lineup": [
+        "Secret Line-up"
+      ],
+      "price": null,
+      "promoter": "We Are Together Frankfurt",
+      "ticketUrl": "https://watxheat069.ticket.io/VTgpx7bU/",
+      "sourceName": "WE ARE TOGETHER (Veranstalter)",
+      "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2026-12-30-ms-connexion-slvstr-hard",
       "name": "SLVSTR – Hard ins neue Jahr",
-      "start": "2026-12-30T23:00",
-      "end": "2026-12-31T11:00",
+      "start": "2026-12-31T22:00",
+      "end": "2027-01-01T10:00",
       "city": "Mannheim",
       "venue": "MS Connexion Complex",
       "address": "Angelstraße 33",
@@ -328,55 +167,11 @@
         "The Idiot Squat"
       ],
       "price": null,
-      "description": "Fünf Floors vor Silvester: Hard und Industrial Techno, Drum & Bass, Schranz und Hardtechno sowie Hardcore.",
+      "description": "Fünf Floors in der Silvesternacht: Hard und Industrial Techno, Drum & Bass, Schranz und Hardtechno, Hardcore und ein Bonus-Floor.",
       "ticketUrl": "https://dexittechno.ditix.shop/event/59v1o9rw5hzm39ni",
       "sourceName": "MS Connexion Complex",
       "sourceUrl": "https://www.msconnexion.com/event/slvstr-hard-ins-neue-jahr-3.html",
-      "lastChecked": "2026-12-27"
-    },
-    {
-      "id": "2026-12-31-rj-nye",
-      "name": "New Years Eve",
-      "start": "2026-12-31",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "house"
-      ],
-      "lineup": [
-        "Alinka",
-        "Bennet b2b Naomi",
-        "Inkasso b2b ZSZS"
-      ],
-      "ticketUrl": "https://robertjohnson.ticket.io/DWgfSGNa/",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-27",
-      "price": 28,
-      "priceNote": "VVK 28 €"
-    },
-    {
-      "id": "2026-12-31-heat-nye",
-      "name": "Heat New Years Eve",
-      "start": "2026-12-31T21:00",
-      "end": "2027-01-01T09:00",
-      "city": "Frankfurt",
-      "venue": "Adam Riese",
-      "address": "Mainzer Landstraße 229",
-      "genres": [
-        "trance",
-        "techno"
-      ],
-      "lineup": [
-        "Secret Line-up"
-      ],
-      "price": null,
-      "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://watxheat069.ticket.io/VTgpx7bU/",
-      "sourceName": "WE ARE TOGETHER (Veranstalter)",
-      "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2026-12-31-we-are-one-mtw-nye",
@@ -400,7 +195,7 @@
       "ticketUrl": "https://shop.weeztix.com/c0ca6d25-60f2-11ed-aa54-6a57c78572ab/tickets?shop_code=urq3zmyg&event=92ec2457-884f-4f1b-8651-da84603183e0",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/we-are-one-x-mtw-nye/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2026-12-31-tanzhaus-silwester",
@@ -448,7 +243,7 @@
       "ticketUrl": "https://milchsackfabrik.ticket.io/nc4ZVYTC/",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/tanzhaus-silwester-2/",
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "price": null
     },
     {
@@ -470,7 +265,7 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600428",
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "price": null
     },
     {
@@ -494,7 +289,7 @@
       "price": null,
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2015142305817667/",
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "end": "2027-01-01T07:00",
       "address": "Rheinallee 159",
       "description": "Silvester mit den Residents des Bellini, melodisch treibender Techno bis 7 Uhr morgens."
@@ -516,8 +311,30 @@
         "ATA",
         "Kurzweil Residents"
       ],
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "price": null
+    },
+    {
+      "id": "2026-12-31-rj-nye",
+      "name": "New Years Eve",
+      "start": "2026-12-31T23:59",
+      "city": "Offenbach",
+      "venue": "Robert Johnson",
+      "address": "Nordring 131",
+      "genres": [
+        "house"
+      ],
+      "lineup": [
+        "Alinka",
+        "Bennet b2b Naomi",
+        "Inkasso b2b ZSZS"
+      ],
+      "ticketUrl": "https://robertjohnson.ticket.io/DWgfSGNa/",
+      "sourceName": "Robert Johnson",
+      "sourceUrl": "https://www.robert-johnson.de/",
+      "lastChecked": "2026-12-28",
+      "price": 28,
+      "priceNote": "VVK 28 €"
     },
     {
       "id": "2027-01-01-aquarium-silvester",
@@ -542,7 +359,7 @@
       "description": "Einlass erst ab 0:30 Uhr in der Neujahrsnacht. Techno, Breaks und Electro.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2027-01-01-silvester-schlachthof",
@@ -564,7 +381,7 @@
       "ticketUrl": "https://schlachthofwiesbaden.ticket.io/P1eSr0mP/391uc2/",
       "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/silvester-2027",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2027-01-01-circle-final-cut",
@@ -590,7 +407,7 @@
       "price": 30,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/nye-circle-final-cut-1/244439",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2027-01-01-zimmer-silvester-joscot",
@@ -618,7 +435,7 @@
       "ticketUrl": "https://shop.paylogic.com/e2f98a9790204f61a664ad86decd8450",
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event894/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2027-01-02-silbergold-fachmann-friends",
@@ -640,7 +457,7 @@
       "description": "Techno-Nacht mit Fachmann und Gästen.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2027-01-05-disco-zwei-spontane-euphorie",
@@ -683,7 +500,7 @@
       "ticketUrl": "https://weareone.ticket.io/JnEzekgr/",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-01-06/",
-      "lastChecked": "2026-12-26"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2027-01-08-technophil",
@@ -782,10 +599,10 @@
         "Albrecht",
         "Eastwood"
       ],
-      "price": 15,
-      "sourceName": "Roof 175 auf Instagram",
-      "sourceUrl": "https://www.instagram.com/p/DfSTnfXvFmm/?dmpr=MXN5dGFlaWY3cjd5aQ==",
-      "lastChecked": "2026-12-26"
+      "price": null,
+      "sourceName": "Endless Energy auf Instagram",
+      "sourceUrl": "https://www.instagram.com/p/DfSTnfXvFmm/",
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2027-01-08-silbergold-phantom-frequencies",
@@ -965,7 +782,7 @@
       "description": "House-Nacht mit Tereza und Matthias Vogt.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-26"
+      "lastChecked": "2026-12-28"
     },
     {
       "id": "2027-01-15-der-gebrochene-freitag",
