@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -77,25 +77,6 @@
     }
   },
   "events": [
-    {
-      "id": "2026-12-28-centralstation-sonix-bojus",
-      "name": "Vater, Mutter, Kind: Sonix & Bojus",
-      "start": "2026-12-28T19:00",
-      "city": "Darmstadt",
-      "venue": "Centralstation",
-      "genres": [
-        "house"
-      ],
-      "lineup": [
-        "Sonix",
-        "Bojus"
-      ],
-      "price": 0,
-      "description": "Underground House zwischen den Jahren in der Bar der Centralstation, Eintritt frei.",
-      "sourceName": "Centralstation",
-      "sourceUrl": "https://centralstation-darmstadt.de/event/vater-mutter-kind-djs-von-gestern-und-morgen-sonix-bojus-2026-12-28/",
-      "lastChecked": "2026-12-28"
-    },
     {
       "id": "2026-12-31-heat-nye",
       "name": "Heat New Years Eve",
@@ -757,11 +738,12 @@
         "Blue Eyes"
       ],
       "promoter": "Stoffwechsel",
-      "price": 12,
+      "price": 7,
+      "priceNote": "7 € / ab 0 Uhr 12 €",
       "description": "Die Stoffwechsel-Crew mit Gästen: bouncy House.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/stoffwechsel-in-der-zwei",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-29"
     },
     {
       "id": "2027-01-09-silbergold-zimt",
@@ -783,6 +765,27 @@
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
       "lastChecked": "2026-12-28"
+    },
+    {
+      "id": "2027-01-15-halle02-bergheim-calling",
+      "name": "Bergheim Calling",
+      "start": "2027-01-15T22:00",
+      "end": "2027-01-16T03:00",
+      "city": "Heidelberg",
+      "venue": "halle02 (Saal 2)",
+      "address": "Zollhofgarten 2",
+      "genres": [
+        "techno",
+        "house"
+      ],
+      "lineup": [],
+      "promoter": "Fachschaften Soziologie, PoWi und VWL",
+      "price": 8,
+      "priceNote": "VVK 8 €",
+      "description": "Die Fachschaften Soziologie, PoWi und VWL übernehmen die halle02 für eine Nacht mit lauter elektronischer Musik, Techno und House. Ab 18, nur Kartenzahlung.",
+      "sourceName": "halle02",
+      "sourceUrl": "https://www.halle02.de/programm/bergheim-calling-jan27/",
+      "lastChecked": "2026-12-29"
     },
     {
       "id": "2027-01-15-der-gebrochene-freitag",
@@ -1785,6 +1788,24 @@
       "priceNote": "VVK 23 €"
     },
     {
+      "id": "2027-02-12-der-gebrochene-freitag-kreativfabrik",
+      "name": "Der gebrochene Freitag",
+      "start": "2027-02-12T22:00",
+      "end": "2027-02-13T04:00",
+      "city": "Wiesbaden",
+      "venue": "Kreativfabrik",
+      "genres": [
+        "dnb"
+      ],
+      "lineup": [],
+      "price": 5,
+      "priceNote": "5 € / ab 23 Uhr 10 €",
+      "description": "Die erste DGF-Nacht des Jahres nach der Fastnacht zurück in der Kreativfabrik: Drum & Bass mit Residents, Gästen und Visuals. Nur Abendkasse.",
+      "sourceName": "Kreativfabrik",
+      "sourceUrl": "https://kreativfabrik-wiesbaden.de/veranstaltung/der-gebrochene-freitag-17/",
+      "lastChecked": "2026-12-29"
+    },
+    {
       "id": "2027-02-12-dexit-toxic-turbine",
       "name": "DEXIT TECHNO – Toxic Turbine",
       "start": "2027-02-12T22:00",
@@ -2156,6 +2177,50 @@
       "sourceName": "Beben auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1327070992841073/",
       "lastChecked": "2026-12-20"
+    },
+    {
+      "id": "2027-02-26-heat-natte-visstick",
+      "name": "Heat w/ Natte Visstick, A.N.I & Kotorri",
+      "start": "2027-02-26T23:00",
+      "city": "Frankfurt",
+      "venue": "ZOOM",
+      "address": "Carl-Benz-Straße 21",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "A.N.I.",
+        "Kotorri",
+        "Natte Visstick",
+        "Étienne & Musti"
+      ],
+      "promoter": "We Are Together / Heat",
+      "price": 33,
+      "priceNote": "VVK 33 €",
+      "description": "Heat-Nacht im ZOOM mit dem Berliner DJ A.N.I., Natte Visstick und Kotorri.",
+      "ticketUrl": "https://watxheat069.ticket.io/yKYbFGP7/",
+      "sourceName": "ZOOM",
+      "sourceUrl": "https://zoomfrankfurt.com/programm/we-are-together-heat-natte-visstick-2027",
+      "lastChecked": "2026-12-29"
+    },
+    {
+      "id": "2027-02-26-circle-not-from-this-earth",
+      "name": "CIRCLE x NOT FROM THIS EARTH",
+      "start": "2027-02-26T23:59",
+      "end": "2027-02-27T09:00",
+      "city": "Frankfurt",
+      "venue": "Tokonoma Club",
+      "address": "Gutleutstraße 320",
+      "genres": [
+        "house"
+      ],
+      "lineup": [],
+      "promoter": "Not From This Earth",
+      "price": null,
+      "description": "Tokonomas eigene Reihe Circle teilt die Nacht mit der lokalen Crew Not From This Earth: treibender House und federnder Bass.",
+      "sourceName": "Tokonoma Club",
+      "sourceUrl": "https://www.tokonoma.club/#/event/circle-x-not-from-this-earth/258235",
+      "lastChecked": "2026-12-29"
     },
     {
       "id": "2027-03-03-hard-feierabend",
