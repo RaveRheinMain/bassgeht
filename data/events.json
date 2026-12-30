@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -97,7 +97,7 @@
       "ticketUrl": "https://watxheat069.ticket.io/VTgpx7bU/",
       "sourceName": "WE ARE TOGETHER (Veranstalter)",
       "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2026-12-30-ms-connexion-slvstr-hard",
@@ -152,7 +152,7 @@
       "ticketUrl": "https://dexittechno.ditix.shop/event/59v1o9rw5hzm39ni",
       "sourceName": "MS Connexion Complex",
       "sourceUrl": "https://www.msconnexion.com/event/slvstr-hard-ins-neue-jahr-3.html",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2026-12-31-we-are-one-mtw-nye",
@@ -176,7 +176,7 @@
       "ticketUrl": "https://shop.weeztix.com/c0ca6d25-60f2-11ed-aa54-6a57c78572ab/tickets?shop_code=urq3zmyg&event=92ec2457-884f-4f1b-8651-da84603183e0",
       "sourceName": "MTW",
       "sourceUrl": "https://www.mtwclub.de/we-are-one-x-mtw-nye/",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2026-12-31-tanzhaus-silwester",
@@ -224,7 +224,7 @@
       "ticketUrl": "https://milchsackfabrik.ticket.io/nc4ZVYTC/",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/tanzhaus-silwester-2/",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "price": null
     },
     {
@@ -246,7 +246,7 @@
       ],
       "sourceName": "Pracht",
       "sourceUrl": "https://pracht.bar/event/2600428",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "price": null
     },
     {
@@ -270,7 +270,7 @@
       "price": null,
       "sourceName": "Bellini auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2015142305817667/",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "end": "2027-01-01T07:00",
       "address": "Rheinallee 159",
       "description": "Silvester mit den Residents des Bellini, melodisch treibender Techno bis 7 Uhr morgens."
@@ -292,7 +292,7 @@
         "ATA",
         "Kurzweil Residents"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "price": null
     },
     {
@@ -313,7 +313,7 @@
       "ticketUrl": "https://robertjohnson.ticket.io/DWgfSGNa/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "price": 28,
       "priceNote": "VVK 28 €"
     },
@@ -340,7 +340,7 @@
       "description": "Einlass erst ab 0:30 Uhr in der Neujahrsnacht. Techno, Breaks und Electro.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-01-silvester-schlachthof",
@@ -362,7 +362,7 @@
       "ticketUrl": "https://schlachthofwiesbaden.ticket.io/P1eSr0mP/391uc2/",
       "sourceName": "Schlachthof Wiesbaden",
       "sourceUrl": "https://schlachthof-wiesbaden.de/events/silvester-2027",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-01-circle-final-cut",
@@ -388,7 +388,7 @@
       "price": 30,
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/nye-circle-final-cut-1/244439",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-01-zimmer-silvester-joscot",
@@ -416,7 +416,7 @@
       "ticketUrl": "https://shop.paylogic.com/e2f98a9790204f61a664ad86decd8450",
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event894/",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-02-silbergold-fachmann-friends",
@@ -438,7 +438,7 @@
       "description": "Techno-Nacht mit Fachmann und Gästen.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-05-disco-zwei-spontane-euphorie",
@@ -459,7 +459,7 @@
       "description": "Dienstagsnacht mit Bass, Techno, House, Breaks und Grime.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/spontane-euphorie-2027",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-06-hard-feierabend",
@@ -481,7 +481,7 @@
       "ticketUrl": "https://weareone.ticket.io/JnEzekgr/",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-01-06/",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-08-technophil",
@@ -505,7 +505,7 @@
       "description": "Melodic, Tech Trance und Hard Techno. Line-up folgt auf Instagram.",
       "sourceName": "Beben auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2543480649504982/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-08-tanzhaus-forward",
@@ -531,7 +531,7 @@
       "ticketUrl": "https://move-events.stgdts.com/events/b648cc8c-8dbc-4343-a0b4-0d611872cbef",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/forward-8/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-08-zimmer-gerd-janson",
@@ -556,7 +556,7 @@
       "ticketUrl": "https://shop.paylogic.com/8ee95e749c60413cb4d43bcf41036870",
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event910/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-08-endless-energy-rave-001",
@@ -583,7 +583,7 @@
       "price": null,
       "sourceName": "Endless Energy auf Instagram",
       "sourceUrl": "https://www.instagram.com/p/DfSTnfXvFmm/",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-08-silbergold-phantom-frequencies",
@@ -605,7 +605,7 @@
       "description": "Techno mit Groove.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-30"
     },
     {
       "city": "Darmstadt",
@@ -621,11 +621,8 @@
       "price": 6,
       "description": "Bounce, Schranz, Hardtechno und Industrial im Saal. Ab 16 nur mit Muttizettel und volljähriger Begleitung.",
       "sourceUrl": "https://www.goldene-krone.de/veranstaltung/new-years-rave/",
-      "lineup": [
-        "DJ Marlodee"
-      ],
-      "lastChecked": "2026-12-27",
-      "end": "2027-01-10T05:00",
+      "lineup": [],
+      "lastChecked": "2026-12-30",
       "ticketUrl": "https://www.eventim-light.com/de/a/699c48b12a1b6440e5b4722c/e/6b19876cc29714bfdbaefb58"
     },
     {
@@ -645,7 +642,7 @@
       "description": "Das Mainzer Kollektiv spielt deepe elektronische Musik von Deep House über Dub Techno bis Detroit. Einlass ab 19:30, DJs ab 22 Uhr.",
       "sourceName": "Schick auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1361098549137778/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-09-krone-jost-kw",
@@ -664,8 +661,7 @@
       "description": "House in der Rockybar der Goldenen Krone, Einlass ab 18.",
       "sourceName": "Goldene Krone",
       "sourceUrl": "https://www.goldene-krone.de/veranstaltung/jost-kw/",
-      "lastChecked": "2026-12-27",
-      "end": "2027-01-10T05:00",
+      "lastChecked": "2026-12-30",
       "ticketUrl": "https://www.eventim-light.com/de/a/699c48b12a1b6440e5b4722c/e/6b19876cc29714bfdbaefb58"
     },
     {
@@ -694,7 +690,7 @@
       "description": "Freerave zum Jahresstart mit melodischem und treibendem Techno der Bellini-Residents. Später Abendkasse.",
       "sourceName": "Bellini Club auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/4684251508485736/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-09-halle02-electrolegacy",
@@ -718,7 +714,7 @@
       "description": "Die Rave-Reihe Electrolegacy meldet sich zurück: House, Elektro und Techno.",
       "sourceName": "halle02",
       "sourceUrl": "https://www.halle02.de/programm/electrolegacy-jan27/",
-      "lastChecked": "2026-12-27"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-09-disco-zwei-stoffwechsel",
@@ -764,7 +760,7 @@
       "description": "House-Nacht mit Tereza und Matthias Vogt.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-28"
+      "lastChecked": "2026-12-30"
     },
     {
       "id": "2027-01-15-halle02-bergheim-calling",
