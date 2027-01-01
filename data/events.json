@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -224,28 +224,6 @@
       "ticketUrl": "https://milchsackfabrik.ticket.io/nc4ZVYTC/",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/tanzhaus-silwester-2/",
-      "lastChecked": "2026-12-31",
-      "price": null
-    },
-    {
-      "id": "2026-12-31-pracht-silvester",
-      "name": "Silvester mit Niconé",
-      "start": "2026-12-31T22:00",
-      "end": "2027-01-01T05:00",
-      "city": "Frankfurt",
-      "venue": "Pracht",
-      "address": "Niddastraße 54",
-      "genres": [
-        "house"
-      ],
-      "lineup": [
-        "Niconé",
-        "Claudius",
-        "Johann Starck",
-        "Ms. Romanow"
-      ],
-      "sourceName": "Pracht",
-      "sourceUrl": "https://pracht.bar/event/2600428",
       "lastChecked": "2026-12-31",
       "price": null
     },
@@ -744,6 +722,29 @@
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/stoffwechsel-in-der-zwei",
       "lastChecked": "2026-12-31"
+    },
+    {
+      "id": "2027-01-09-tanzhaus-rawk",
+      "name": "RAWK pres. Dasstudach & Ornella",
+      "start": "2027-01-09T23:00",
+      "city": "Frankfurt",
+      "venue": "Tanzhaus West",
+      "address": "Gutleutstraße 294",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "Dasstudach",
+        "Ornella",
+        "RAWK Residents"
+      ],
+      "price": null,
+      "promoter": "RAWK",
+      "description": "Die RAWK-Reihe im Tanzhaus West mit Dasstudach, Ornella und den eigenen Residents.",
+      "ticketUrl": "https://rawk.ticket.io/8jK1MtBj/",
+      "sourceName": "Tanzhaus West",
+      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/apex-23/",
+      "lastChecked": "2027-01-01"
     },
     {
       "id": "2027-01-09-silbergold-zimt",
@@ -1616,10 +1617,10 @@
       ],
       "lineup": [],
       "price": null,
-      "description": "Line-up noch nicht bekannt.",
+      "description": "Tokonomas Hausformat: eine Nacht auf mehreren Floors, ohne Rangordnung zwischen den Räumen.",
       "sourceName": "Tokonoma",
       "sourceUrl": "https://www.tokonoma.club/#/event/circle-46/255886",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2027-01-01",
       "end": "2027-01-31T09:00"
     },
     {
@@ -2223,6 +2224,28 @@
       "lastChecked": "2026-12-29"
     },
     {
+      "id": "2027-03-05-gruen-gold-parallax-vision",
+      "name": "Parallax 01: Vision",
+      "start": "2027-03-05T22:00",
+      "end": "2027-03-06T04:00",
+      "city": "Heidelberg",
+      "venue": "Grün & Gold",
+      "address": "Am Karlstor 1",
+      "genres": [
+        "hardhouse",
+        "trance",
+        "bounce",
+        "hardtechno"
+      ],
+      "lineup": [],
+      "promoter": "Parallax Theory",
+      "price": null,
+      "description": "Erstes Kapitel der neuen Heidelberger Reihe Parallax Theory: Hard House, Groove, Trance, Hardbounce und Hardtechno, dazu optische Illusionen und Visuals.",
+      "sourceName": "Grün & Gold",
+      "sourceUrl": "https://www.gruenundgold.de/details-registrierung/parallax-01-vision",
+      "lastChecked": "2027-01-01"
+    },
+    {
       "id": "2027-03-03-hard-feierabend",
       "name": "HARD FEIERABEND.",
       "start": "2027-03-03T21:00",
@@ -2333,6 +2356,28 @@
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/signal/",
       "lastChecked": "2026-12-26"
+    },
+    {
+      "id": "2027-03-12-zimmer-marron",
+      "name": "MARRØN",
+      "start": "2027-03-12T23:00",
+      "end": "2027-03-13T05:00",
+      "city": "Mannheim",
+      "venue": "Das Zimmer",
+      "address": "Q5 14-22 (Q5-Passage)",
+      "genres": [
+        "techno"
+      ],
+      "lineup": [
+        "MARRØN"
+      ],
+      "price": 16,
+      "promoter": "Shifted Grooves",
+      "description": "Shifted Grooves präsentiert MARRØN im Zimmer. Studierende bekommen ermäßigte Tickets.",
+      "ticketUrl": "https://shop.paylogic.com/e9eaea61fa7e4c85b566c26dc7c7f3e3",
+      "sourceName": "Das Zimmer",
+      "sourceUrl": "https://www.daszimmer.com/programm/event913/",
+      "lastChecked": "2027-01-01"
     }
   ]
 }
