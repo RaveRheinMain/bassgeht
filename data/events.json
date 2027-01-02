@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "note": "Echte Events aus der Recherche am 10.12.2026. Drin ist nur, was der Club oder der Veranstalter selbst ankündigt (Website, Instagram oder Facebook). Events, die nur auf Drittseiten wie ra.co oder regioactive stehen, bleiben draußen. Quellenliste: data/sources.json.",
   "genres": {
     "psytrance": {
@@ -78,325 +78,6 @@
   },
   "events": [
     {
-      "id": "2026-12-31-heat-nye",
-      "name": "Heat New Years Eve",
-      "start": "2026-12-31T21:00",
-      "end": "2027-01-01T09:00",
-      "city": "Frankfurt",
-      "venue": "Adam Riese",
-      "address": "Mainzer Landstraße 229",
-      "genres": [
-        "trance",
-        "techno"
-      ],
-      "lineup": [
-        "Secret Line-up"
-      ],
-      "price": null,
-      "promoter": "We Are Together Frankfurt",
-      "ticketUrl": "https://watxheat069.ticket.io/VTgpx7bU/",
-      "sourceName": "WE ARE TOGETHER (Veranstalter)",
-      "sourceUrl": "https://www.we-are-together.net/event/heat-new-years-eve-2026/",
-      "lastChecked": "2026-12-31"
-    },
-    {
-      "id": "2026-12-30-ms-connexion-slvstr-hard",
-      "name": "SLVSTR – Hard ins neue Jahr",
-      "start": "2026-12-31T22:00",
-      "end": "2027-01-01T10:00",
-      "city": "Mannheim",
-      "venue": "MS Connexion Complex",
-      "address": "Angelstraße 33",
-      "genres": [
-        "hardtechno",
-        "dnb",
-        "hardcore",
-        "techno"
-      ],
-      "lineup": [
-        "Seimen Dexter",
-        "Jack Aura",
-        "Poupinator",
-        "Fouyou",
-        "Sally",
-        "Hudicev Hoof",
-        "Safi",
-        "Teher",
-        "Dead Sin",
-        "Sonair",
-        "Cptn Rdbrd",
-        "S.G.",
-        "KKZNB",
-        "CRASH:OUT",
-        "General Rush",
-        "Mark Mayu",
-        "Djane Poisen",
-        "Der Hutmann",
-        "Schranzmeier",
-        "Mr.Angelo",
-        "Uptempo Rangers",
-        "Get a Min",
-        "Haix",
-        "Basara",
-        "The Devils Army",
-        "MSD3R",
-        "Klatschhour",
-        "Crystal.S",
-        "Salacious",
-        "Terrortempo",
-        "Shoe Bee b2b Sebastian Bertsch",
-        "The Idiot Squat"
-      ],
-      "price": null,
-      "description": "Fünf Floors in der Silvesternacht: Hard und Industrial Techno, Drum & Bass, Schranz und Hardtechno, Hardcore und ein Bonus-Floor.",
-      "ticketUrl": "https://dexittechno.ditix.shop/event/59v1o9rw5hzm39ni",
-      "sourceName": "MS Connexion Complex",
-      "sourceUrl": "https://www.msconnexion.com/event/slvstr-hard-ins-neue-jahr-3.html",
-      "lastChecked": "2026-12-31"
-    },
-    {
-      "id": "2026-12-31-we-are-one-mtw-nye",
-      "name": "WE ARE ONE x MTW – NYE",
-      "start": "2026-12-31T22:00",
-      "end": "2027-01-01T08:00",
-      "city": "Offenbach",
-      "venue": "MTW",
-      "address": "Nordring 131",
-      "genres": [
-        "hardtechno"
-      ],
-      "lineup": [
-        "Matthias Olck",
-        "Karamustan"
-      ],
-      "price": 28,
-      "priceNote": "VVK 28 €",
-      "promoter": "WE ARE ONE",
-      "description": "Silvester-Rave von WE ARE ONE im MTW bis 8 Uhr morgens.",
-      "ticketUrl": "https://shop.weeztix.com/c0ca6d25-60f2-11ed-aa54-6a57c78572ab/tickets?shop_code=urq3zmyg&event=92ec2457-884f-4f1b-8651-da84603183e0",
-      "sourceName": "MTW",
-      "sourceUrl": "https://www.mtwclub.de/we-are-one-x-mtw-nye/",
-      "lastChecked": "2026-12-31"
-    },
-    {
-      "id": "2026-12-31-tanzhaus-silwester",
-      "name": "TANZHAUS silWESTer",
-      "start": "2026-12-31T22:00",
-      "end": "2027-01-01T10:00",
-      "city": "Frankfurt",
-      "venue": "Tanzhaus West",
-      "address": "Gutleutstraße 294",
-      "genres": [
-        "techno",
-        "house",
-        "trance",
-        "dnb"
-      ],
-      "lineup": [
-        "Hyperaktivist",
-        "Klaps",
-        "felix",
-        "MARCEY99",
-        "Peter Eilmes",
-        "Lola Palmer",
-        "Peter Schumann",
-        "Frau Laura",
-        "J Shape",
-        "Laurine Philippe",
-        "Otis b2b Joel Gross",
-        "Porco Rosso",
-        "Quentin069",
-        "Steffen Scheuermann",
-        "DJ Bling b2b KFM",
-        "DJ Textor b2b Nikush",
-        "Kakuzi",
-        "Trendy Andy",
-        "UNЯUH",
-        "DJ MEY",
-        "KIMMO",
-        "La Medica",
-        "LSDAVE",
-        "Originaler Nusser",
-        "PAULPIRAT",
-        "VIPEOUT"
-      ],
-      "description": "Vier Floors mit den Crews von Tanzhaus, LUCID und KONKRETE: Techno, House, Hardgroove, Bounce, Trance und Drum & Bass.",
-      "ticketUrl": "https://milchsackfabrik.ticket.io/nc4ZVYTC/",
-      "sourceName": "Tanzhaus West",
-      "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/tanzhaus-silwester-2/",
-      "lastChecked": "2026-12-31",
-      "price": null
-    },
-    {
-      "id": "2026-12-31-bellini-silvesterrave",
-      "name": "Silvesterrave",
-      "start": "2026-12-31T22:00",
-      "city": "Mainz",
-      "venue": "Bellini Club",
-      "genres": [
-        "techno",
-        "melodic-techno"
-      ],
-      "lineup": [
-        "Christopher Robin",
-        "Andy Düx",
-        "Cheapest_therapy",
-        "Tebe203",
-        "SanTra",
-        "TinkerYelle"
-      ],
-      "price": null,
-      "sourceName": "Bellini auf Facebook",
-      "sourceUrl": "https://www.facebook.com/events/2015142305817667/",
-      "lastChecked": "2026-12-31",
-      "end": "2027-01-01T07:00",
-      "address": "Rheinallee 159",
-      "description": "Silvester mit den Residents des Bellini, melodisch treibender Techno bis 7 Uhr morgens."
-    },
-    {
-      "city": "Darmstadt",
-      "venue": "Galerie Kurzweil",
-      "address": "Bismarckstraße 133A",
-      "sourceName": "Galerie Kurzweil",
-      "sourceUrl": "https://www.krzwl.de/",
-      "id": "2026-12-31-kurzweil-nye",
-      "name": "NYE at Kurzweil",
-      "start": "2026-12-31T23:59",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "ATA",
-        "Kurzweil Residents"
-      ],
-      "lastChecked": "2026-12-31",
-      "price": null
-    },
-    {
-      "id": "2027-01-01-aquarium-silvester",
-      "name": "AQUARIUM Silvester",
-      "start": "2027-01-01T00:30",
-      "city": "Frankfurt",
-      "venue": "Silbergold",
-      "address": "Heiligkreuzgasse 22",
-      "genres": [
-        "techno",
-        "breakbeat",
-        "electro"
-      ],
-      "lineup": [
-        "Jenne",
-        "Gustav",
-        "BenediktMontielMathews",
-        "Schallschutzmauer",
-        "Fred-D2000"
-      ],
-      "price": 12,
-      "description": "Einlass erst ab 0:30 Uhr in der Neujahrsnacht. Techno, Breaks und Electro.",
-      "sourceName": "Silbergold",
-      "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-31"
-    },
-    {
-      "id": "2027-01-01-silvester-schlachthof",
-      "name": "Silvester im Schlachthof",
-      "start": "2027-01-01T00:30",
-      "city": "Wiesbaden",
-      "venue": "Schlachthof",
-      "address": "Murnaustraße 1",
-      "genres": [
-        "techno",
-        "house"
-      ],
-      "lineup": [
-        "Acoustic Shock Music",
-        "R1-Kollektiv"
-      ],
-      "price": null,
-      "description": "Drei Floors: Hits in der Halle, bouncy Techno, Groove und House vom R1-Kollektiv in Kesselhaus und Box. Einlass 0:30 Uhr.",
-      "ticketUrl": "https://schlachthofwiesbaden.ticket.io/P1eSr0mP/391uc2/",
-      "sourceName": "Schlachthof Wiesbaden",
-      "sourceUrl": "https://schlachthof-wiesbaden.de/events/silvester-2027",
-      "lastChecked": "2026-12-31"
-    },
-    {
-      "id": "2026-12-31-rj-nye",
-      "name": "New Years Eve",
-      "start": "2027-01-01T01:00",
-      "city": "Offenbach",
-      "venue": "Robert Johnson",
-      "address": "Nordring 131",
-      "genres": [
-        "house"
-      ],
-      "lineup": [
-        "Alinka",
-        "Bennet b2b Naomi",
-        "Inkasso b2b ZSZS"
-      ],
-      "ticketUrl": "https://robertjohnson.ticket.io/DWgfSGNa/",
-      "sourceName": "Robert Johnson",
-      "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-31",
-      "price": 28,
-      "priceNote": "VVK 28 €"
-    },
-    {
-      "id": "2027-01-01-circle-final-cut",
-      "name": "(NYE) Circle: Final Cut",
-      "start": "2027-01-01T01:00",
-      "end": "2027-01-01T12:00",
-      "city": "Frankfurt",
-      "venue": "Tokonoma Club",
-      "address": "Gutleutstraße 320",
-      "genres": [
-        "house",
-        "techno"
-      ],
-      "lineup": [
-        "Demuja",
-        "Lorenzo Lacchesi",
-        "Tom Ries",
-        "Cryptofauna",
-        "Cristi Cons",
-        "Barbara Preisinger",
-        "Nizar Sarakbi"
-      ],
-      "price": null,
-      "sourceName": "Tokonoma",
-      "sourceUrl": "https://www.tokonoma.club/#/event/nye-circle-final-cut-1/244439",
-      "lastChecked": "2026-12-31"
-    },
-    {
-      "id": "2027-01-01-zimmer-silvester-joscot",
-      "name": "Silvester im Zimmer presented by JOSCOT",
-      "start": "2027-01-01T01:00",
-      "end": "2027-01-01T09:00",
-      "city": "Mannheim",
-      "venue": "Das Zimmer",
-      "address": "Q5 14-22 (Q5-Passage)",
-      "genres": [
-        "bounce",
-        "trance",
-        "hardgroove"
-      ],
-      "lineup": [
-        "DR.DIEMAH",
-        "L.S.RAW",
-        "LENSCH",
-        "POSTMANN",
-        "TLNMR"
-      ],
-      "promoter": "JOSCOT",
-      "price": 10,
-      "description": "Neujahrsnacht ab 1 Uhr mit Bounce, Trance und Hardgroove. Ab 5 Uhr gibt es Early-Morning-Tickets.",
-      "ticketUrl": "https://shop.paylogic.com/e2f98a9790204f61a664ad86decd8450",
-      "sourceName": "Das Zimmer",
-      "sourceUrl": "https://www.daszimmer.com/programm/event894/",
-      "lastChecked": "2026-12-31"
-    },
-    {
       "id": "2027-01-02-silbergold-fachmann-friends",
       "name": "Fachmann & Friends",
       "start": "2027-01-02T23:59",
@@ -416,7 +97,7 @@
       "description": "Techno-Nacht mit Fachmann und Gästen.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-31"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-05-disco-zwei-spontane-euphorie",
@@ -437,7 +118,7 @@
       "description": "Dienstagsnacht mit Bass, Techno, House, Breaks und Grime.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/spontane-euphorie-2027",
-      "lastChecked": "2026-12-31"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-06-hard-feierabend",
@@ -454,7 +135,9 @@
       "lineup": [
         "DJ MEY",
         "JUANDOBAILANDO",
-        "VICULJIA"
+        "VICULJIA",
+        "MAYRAZE",
+        "ØZATA"
       ],
       "price": 5,
       "priceNote": "VVK 5 €",
@@ -463,7 +146,7 @@
       "ticketUrl": "https://weareone.ticket.io/JnEzekgr/",
       "sourceName": "WE ARE ONE (Veranstalter)",
       "sourceUrl": "https://www.weareonekollektiv.de/events/2027/hardfeierabend-01-06/",
-      "lastChecked": "2026-12-31"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-08-technophil",
@@ -487,7 +170,7 @@
       "description": "Melodic, Tech Trance und Hard Techno. Line-up folgt auf Instagram.",
       "sourceName": "Beben auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2543480649504982/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-08-tanzhaus-forward",
@@ -513,7 +196,7 @@
       "ticketUrl": "https://move-events.stgdts.com/events/b648cc8c-8dbc-4343-a0b4-0d611872cbef",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/forward-8/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-08-zimmer-gerd-janson",
@@ -533,12 +216,12 @@
         "Masha Iva b2b Nomis",
         "Mariush b2b Alessio Troncone b2b Mvchacho"
       ],
-      "price": 15,
+      "price": null,
       "description": "Verlängerte Nacht bis 7 Uhr mit House, Disco, Classic House und Minimal.",
       "ticketUrl": "https://shop.paylogic.com/8ee95e749c60413cb4d43bcf41036870",
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event910/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-08-endless-energy-rave-001",
@@ -565,7 +248,7 @@
       "price": null,
       "sourceName": "Endless Energy auf Instagram",
       "sourceUrl": "https://www.instagram.com/p/DfSTnfXvFmm/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-08-silbergold-phantom-frequencies",
@@ -587,7 +270,7 @@
       "description": "Techno mit Groove.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "city": "Darmstadt",
@@ -604,7 +287,7 @@
       "description": "Bounce, Schranz, Hardtechno und Industrial im Saal. Ab 16 nur mit Muttizettel und volljähriger Begleitung.",
       "sourceUrl": "https://www.goldene-krone.de/veranstaltung/new-years-rave/",
       "lineup": [],
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2027-01-02",
       "ticketUrl": "https://www.eventim-light.com/de/a/699c48b12a1b6440e5b4722c/e/6b19876cc29714bfdbaefb58"
     },
     {
@@ -624,7 +307,7 @@
       "description": "Das Mainzer Kollektiv spielt deepe elektronische Musik von Deep House über Dub Techno bis Detroit. Einlass ab 19:30, DJs ab 22 Uhr.",
       "sourceName": "Schick auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1361098549137778/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-09-krone-jost-kw",
@@ -643,7 +326,7 @@
       "description": "House in der Rockybar der Goldenen Krone, Einlass ab 18.",
       "sourceName": "Goldene Krone",
       "sourceUrl": "https://www.goldene-krone.de/veranstaltung/jost-kw/",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2027-01-02",
       "ticketUrl": "https://www.eventim-light.com/de/a/699c48b12a1b6440e5b4722c/e/6b19876cc29714bfdbaefb58"
     },
     {
@@ -672,7 +355,7 @@
       "description": "Freerave zum Jahresstart mit melodischem und treibendem Techno der Bellini-Residents. Später Abendkasse.",
       "sourceName": "Bellini Club auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/4684251508485736/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-09-halle02-electrolegacy",
@@ -696,7 +379,7 @@
       "description": "Die Rave-Reihe Electrolegacy meldet sich zurück: House, Elektro und Techno.",
       "sourceName": "halle02",
       "sourceUrl": "https://www.halle02.de/programm/electrolegacy-jan27/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-09-disco-zwei-stoffwechsel",
@@ -721,7 +404,7 @@
       "description": "Die Stoffwechsel-Crew mit Gästen: bouncy House.",
       "sourceName": "Disco Zwei",
       "sourceUrl": "https://www.discozwei.de/program/stoffwechsel-in-der-zwei",
-      "lastChecked": "2026-12-31"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-09-tanzhaus-rawk",
@@ -744,7 +427,7 @@
       "ticketUrl": "https://rawk.ticket.io/8jK1MtBj/",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/apex-23/",
-      "lastChecked": "2027-01-01"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-09-silbergold-zimt",
@@ -765,7 +448,7 @@
       "description": "House-Nacht mit Tereza und Matthias Vogt.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-30"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-15-halle02-bergheim-calling",
@@ -786,7 +469,7 @@
       "description": "Die Fachschaften Soziologie, PoWi und VWL übernehmen die halle02 für eine Nacht mit lauter elektronischer Musik, Techno und House. Ab 18, nur Kartenzahlung.",
       "sourceName": "halle02",
       "sourceUrl": "https://www.halle02.de/programm/bergheim-calling-jan27/",
-      "lastChecked": "2026-12-29"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-15-der-gebrochene-freitag",
@@ -799,16 +482,19 @@
         "dnb"
       ],
       "lineup": [
+        "RipsDJ",
+        "Maria B",
         "Flatline",
         "Tigger",
-        "Nicolas Dorwig"
+        "Nicolas Dorwig",
+        "MC CartE"
       ],
       "price": 0,
-      "priceNote": "frei bis 0 Uhr",
-      "description": "Drum & Bass mit Visuals, Mainzer Ausgabe der Reihe aus der Kreativfabrik. Volles Line-up auf Instagram @dergebrochenefreitag.",
+      "priceNote": "0 € / ab 0 Uhr 8 €",
+      "description": "Jungle und Drum & Bass zum Jahresauftakt: erstes internationales Booking mit RipsDJ, Maria B und MC CartE vom Londoner Label Informal Records, dazu die Residents.",
       "sourceName": "Beben auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/2105198326731800/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2027-01-02"
     },
     {
       "city": "Wiesbaden",
@@ -828,7 +514,7 @@
       "description": "Dunkle elektronische Musik aus fünf Jahrzehnten, Retro trifft Zukunft. Nur Abendkasse.",
       "sourceName": "Kreativfabrik",
       "sourceUrl": "https://kreativfabrik-wiesbaden.de/veranstaltung/dunkle-dizko-axion-3/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-15-hard-bock-drauf",
@@ -862,7 +548,7 @@
       "ticketUrl": "https://stagedates.com/events/hard-bock-drauf-tanzhaus-west-20270115-boUlU",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/hard-bock-drauf-49/",
-      "lastChecked": "2026-12-17"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-15-zimmer-druck",
@@ -876,14 +562,18 @@
         "dnb"
       ],
       "lineup": [
-        "Silent b.o.b."
+        "AKOV",
+        "Gourski",
+        "K-Fray",
+        "SILENT B.O.B.",
+        "VYU"
       ],
-      "price": 13,
-      "description": "DRUCK ist zurück und bringt Drum & Bass ins Zimmer.",
+      "price": null,
+      "description": "DRUCK ist zurück mit Drum & Bass: AKOV aus UK bringt die dunkle Seite des Genres, dazu vier weitere DJs mit schnellen Breaks und schwerem Bass.",
       "ticketUrl": "https://shop.paylogic.com/c8616c3673084d6eacf1ab6659b29d19",
       "sourceName": "Das Zimmer",
       "sourceUrl": "https://www.daszimmer.com/programm/event912/",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-15-rj-pressure-traxx",
@@ -904,7 +594,7 @@
       "ticketUrl": "https://robertjohnson.ticket.io/ZGy1AMyg/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2027-01-02",
       "price": 18,
       "priceNote": "VVK 18 €"
     },
@@ -928,12 +618,12 @@
       "description": "Electro-Nacht.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-26"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-16-rj-lifesaver",
       "name": "Lifesaver Saturday",
-      "start": "2027-01-16",
+      "start": "2027-01-16T23:59",
       "city": "Offenbach",
       "venue": "Robert Johnson",
       "address": "Nordring 131",
@@ -945,10 +635,12 @@
         "Elli Acula"
       ],
       "description": "Lifesaver-Samstag mit einem Live-Set von The Tunegirl.",
+      "ticketUrl": "https://robertjohnson.ticket.io/gtdKqvXV/",
       "sourceName": "Robert Johnson",
       "sourceUrl": "https://www.robert-johnson.de/",
-      "lastChecked": "2026-12-23",
-      "price": null
+      "lastChecked": "2027-01-02",
+      "price": 23,
+      "priceNote": "VVK 23 €"
     },
     {
       "id": "2027-01-16-techno-pride",
@@ -969,7 +661,7 @@
       "description": "Queerer Rave auf zwei Floors.",
       "sourceName": "Schlosskeller",
       "sourceUrl": "https://www.schlosskeller-darmstadt.de/",
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2027-01-02",
       "price": null
     },
     {
@@ -989,7 +681,7 @@
       "description": "Elektronische Clubnacht des Vereins EinKlang mit Newcomer-DJs und Residents.",
       "sourceName": "Schick auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/27835933149406062/",
-      "lastChecked": "2026-12-14"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-16-bellini-tng-meets-index",
@@ -1002,22 +694,22 @@
       "genres": [
         "hardtechno",
         "bounce",
-        "trance"
+        "trance",
+        "schranz"
       ],
       "lineup": [],
       "price": 0,
-      "priceNote": "frei bis 0 Uhr",
+      "priceNote": "0 € / ab 0 Uhr 10 €",
       "promoter": "TNG x INDEX",
-      "description": "Zwei Crews treffen sich mit zwölf DJs in sechs B2B-Sets: Hardtechno, Hardbounce, Trance und Schranz. Danach 10 € an der Abendkasse.",
+      "description": "Zwei Crews treffen sich mit zwölf DJs in sechs B2B-Sets: Hardtechno, Hardbounce, Trance und Schranz.",
       "sourceName": "Bellini Club auf Facebook",
       "sourceUrl": "https://www.facebook.com/events/1186192934119105/",
-      "lastChecked": "2026-12-26"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-16-colours-14-jahre",
       "name": "COLOURS 14 Jahre",
       "start": "2027-01-16T23:00",
-      "end": "2027-01-17T10:00",
       "city": "Frankfurt",
       "venue": "Tanzhaus West",
       "address": "Gutleutstraße 294",
@@ -1046,7 +738,7 @@
       "ticketUrl": "https://stgdts.com/d3b95c",
       "sourceName": "Tanzhaus West",
       "sourceUrl": "https://tanzhaus-west.de/veranstaltungen/colours-40/",
-      "lastChecked": "2026-12-14",
+      "lastChecked": "2027-01-02",
       "price": null
     },
     {
@@ -1073,7 +765,7 @@
       "description": "Deeper, minimalistischer Drum & Bass mit Rollers und Breaks: QZB auf Tour, dazu die HIVE-Residents.",
       "sourceName": "Grün & Gold",
       "sourceUrl": "https://www.gruenundgold.de/details-registrierung/hive-x-qzb",
-      "lastChecked": "2026-12-20"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-16-silbergold-rush",
@@ -1096,7 +788,7 @@
       "description": "Hardtrance und Techno.",
       "sourceName": "Silbergold",
       "sourceUrl": "https://silbergold-club.de/",
-      "lastChecked": "2026-12-26"
+      "lastChecked": "2027-01-02"
     },
     {
       "id": "2027-01-20-hard-feierabend",
